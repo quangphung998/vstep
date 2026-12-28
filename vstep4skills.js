@@ -343,7 +343,7 @@ To stay productive, experts recommend creating a quiet workspace and keeping a r
       </div>
       <!-- iPhone: 1 cột | iPad landscape: 2 cột song song đọc đề & trả lời -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 lg:sticky lg:top-40">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 vstep-sticky-panel">
           <div class="text-xs font-bold text-indigo-600 uppercase tracking-wide mb-1">${escapeHtml(cur.part)}</div>
           <h3 class="text-lg font-extrabold text-slate-900 mb-3">${escapeHtml(cur.title)}</h3>
           <div class="text-sm leading-relaxed text-slate-700 whitespace-pre-line">${escapeHtml(cur.passage)}</div>
@@ -363,7 +363,7 @@ To stay productive, experts recommend creating a quiet workspace and keeping a r
         ${LISTENING_SETS.map(l => `<button onclick="window.vstepPickListening('${l.id}')" class="px-3.5 py-2 min-h-[40px] rounded-xl border text-xs font-bold transition ${l.id === cur.id ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${escapeHtml(l.part)}</button>`).join('')}
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 lg:sticky lg:top-40 space-y-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 vstep-sticky-panel space-y-3">
           <div class="text-xs font-bold text-emerald-600 uppercase tracking-wide">${escapeHtml(cur.part)}</div>
           <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(cur.title)}</h3>
           <p class="text-xs text-slate-500">Mẹo: Nghe trước 1–2 lần rồi mới mở transcript. Bạn có thể chỉnh tốc độ (0.75x / 0.9x / 1.0x) ở thanh phía trên.</p>

@@ -23,10 +23,31 @@
             padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
         }
         /* Safe area cho iPhone (tai thỏ / Dynamic Island) & iPad */
+        :root {
+            --sticky-top: calc(1rem + env(safe-area-inset-top, 0px));
+        }
         header.ios-safe-header {
             padding-top: env(safe-area-inset-top, 0px);
             padding-left: env(safe-area-inset-left, 0px);
             padding-right: env(safe-area-inset-right, 0px);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        header.ios-safe-header.header-hidden {
+            transform: translateY(-105%);
+            pointer-events: none;
+        }
+        .vstep-sticky-panel {
+            transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @media (min-width: 1024px) {
+            .vstep-sticky-panel {
+                position: sticky;
+                top: var(--sticky-top);
+            }
+            body.header-is-hidden .vstep-sticky-panel {
+                top: calc(1rem + env(safe-area-inset-top, 0px));
+            }
         }
         main#main-content {
             padding-left: max(1rem, env(safe-area-inset-left, 0px));
@@ -2112,6 +2133,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             saveState();
             renderNavTabs();
             renderMainContent();
+            if (typeof window.showStickyHeader === 'function') window.showStickyHeader();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -2887,6 +2909,75 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
         // =========================================================================
         // 13. INITIALIZATION
         // =========================================================================
+        function initAutoHideHeader() {
+            const header = document.querySelector('header.ios-safe-header');
+            if (!header) return;
+            let lastY = Math.max(0, window.scrollY || 0);
+            let ticking = false;
+
+            const syncHeaderHeight = () => {
+                const h = Math.round(header.getBoundingClientRect().height || 140);
+                document.documentElement.style.setProperty('--sticky-top', `${h + 12}px`);
+            };
+            syncHeaderHeight();
+            window.addEventListener('resize', syncHeaderHeight, { passive: true });
+            window.addEventListener('orientationchange', () => setTimeout(syncHeaderHeight, 200), { passive: true });
+
+            const setHidden = (hide) => {
+                header.classList.toggle('header-hidden', hide);
+                document.body.classList.toggle('header-is-hidden', hide);
+            };
+            window.showStickyHeader = () => {
+                setHidden(false);
+                syncHeaderHeight();
+                lastY = Math.max(0, window.scrollY || 0);
+            };
+
+            const onScroll = () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    ticking = false;
+                    const y = Math.max(0, window.scrollY || 0);
+                    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+                    // Bỏ qua khi đang mở modal hoặc đang thao tác trong thanh công cụ
+                    const modal = document.getElementById('ai-settings-modal');
+                    const modalOpen = modal && !modal.classList.contains('hidden');
+                    const focusInHeader = header.contains(document.activeElement) && /^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement?.tagName || '').toUpperCase());
+                    if (modalOpen || focusInHeader) {
+                        setHidden(false);
+                        lastY = y;
+                        return;
+                    }
+
+                    // Ở gần đầu trang luôn hiện lại thanh công cụ
+                    if (y <= 50) {
+                        setHidden(false);
+                        lastY = y;
+                        return;
+                    }
+
+                    // Tránh nháy do hiệu ứng đàn hồi (rubber-band) cuối trang trên iOS/iPadOS Safari
+                    if (y >= maxScroll - 20) {
+                        lastY = y;
+                        return;
+                    }
+
+                    const delta = y - lastY;
+                    if (delta > 8 && y > 80) {
+                        setHidden(true);
+                        lastY = y;
+                    } else if (delta < -6) {
+                        setHidden(false);
+                        lastY = y;
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+        }
+
         window.onload = function () {
             restoreSession(appState.session);
             syncAudioControlsUI();
@@ -2894,6 +2985,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             renderNavTabs();
             renderMainContent();
             renderQuickChat();
+            initAutoHideHeader();
             if ('serviceWorker' in navigator && location.protocol !== 'file:') {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
             }
