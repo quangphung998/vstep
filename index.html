@@ -649,6 +649,7 @@ Minh`
             speakingNotes: {},
             masteredWriteWords: [],
             customQuestions: [],
+            review: {},
             audioSource: 'online', // 'online' | 'device'
             audioAccent: 'en-US',
             audioRate: 0.9,
@@ -739,7 +740,6 @@ Minh`
                 }
             });
         }
-        restoreSession(appState.session);
 
         function exportBackup() {
             saveState();
@@ -763,6 +763,187 @@ Minh`
             } finally {
                 input.value = '';
             }
+        }
+
+        // ===== ÔN NGẮT QUÃNG, SỔ LỖI, NGHE CHÉP, CẤU TRÚC CÂU =====
+        const REVIEW_DAYS = [1, 3, 7];
+        let reviewMsg = '', dictation = null, dictationMsg = '';
+        const dayKey = (plus = 0) => { const d = new Date(); d.setDate(d.getDate() + plus); return d.toLocaleDateString('sv'); };
+        const normalize = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+        // ok = false: vào sổ lỗi, làm lại từ đầu. ok = true: giãn lịch 1 → 3 → 7 ngày
+        function schedule(key, data, ok, isNewAllowed = true) {
+            appState.review ||= {};
+            let it = appState.review[key];
+            if (!it) {
+                if (!isNewAllowed) return;
+                it = appState.review[key] = { ...data, step: 0, right: 0, wrong: false };
+                if (ok) { it.step = 1; it.due = dayKey(1); return; }
+            } else if (ok) {
+                if (it.due > dayKey()) return;
+                it.right++;
+                if (it.right >= 2) it.wrong = false;
+                if (++it.step > REVIEW_DAYS.length) { delete appState.review[key]; return; }
+                it.due = dayKey(REVIEW_DAYS[it.step - 1]);
+                return;
+            }
+            Object.assign(it, { step: 0, right: 0, wrong: true, due: dayKey(1) });
+        }
+
+        function answerReview(key, value) {
+            const it = appState.review[key];
+            if (!it) return;
+            const typedText = it.type === 'q' && typeof value === 'string';
+            const ok = it.type === 'w' ? normalize(value) === normalize(it.word)
+                : typedText ? normalize(value) === normalize(it.options[it.answer]) : value === it.answer;
+            const answer = it.type === 'w' ? it.word : it.options[it.answer];
+            if (it.type === 'q' && it.skill) {
+                logAnswer(it, ok ? it.answer : typedText ? -1 : value, false);
+                if (typedText && !ok) appState.history.at(-1).chosen = value;
+            }
+            reviewMsg = `${ok ? '✅ Đúng' : '❌ Sai'}. Đáp án: ${answer}. ${it.explain || ''}`;
+            schedule(key, it, ok);
+            renderMainContent();
+        }
+
+        function checkDictation(e) {
+            e.preventDefault();
+            const ok = normalize(document.getElementById('dictation-input').value) === normalize(dictation.example);
+            dictationMsg = `${ok ? '✅ Chính xác' : '❌ Chưa đúng'}: ${dictation.example}`;
+            renderMainContent();
+        }
+
+        function newDictation() {
+            dictation = shuffle(COURSE_DATA.vocab)[0];
+            dictationMsg = '';
+            renderMainContent();
+            speakText(dictation.example);
+        }
+
+        function renderReview() {
+            const all = Object.entries(appState.review || {});
+            const due = all.filter(([, v]) => v.due <= dayKey());
+            const wrong = all.filter(([, v]) => v.wrong);
+            const card = 'bg-white p-4 rounded-2xl border border-slate-200 mb-4 text-sm';
+            const btn = 'px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold';
+            const field = 'w-full p-2.5 my-2 rounded-xl border border-slate-300';
+            let task = '<p>Hôm nay không còn gì cần ôn. Câu làm sai và từ đã luyện viết sẽ tự quay lại đây từ ngày mai.</p>';
+            if (due.length) {
+                const [key, it] = due[0];
+                const k = escapeHtml(key);
+                const typed = it.type === 'q' && it.right >= 2 && /_{3,}/.test(it.q) && it.options[it.answer].split(/\s+/).length <= 3;
+                task = typed
+                    ? `<p class="font-bold whitespace-pre-line">${escapeHtml(it.q)}</p>
+                       <form data-key="${k}" onsubmit="event.preventDefault(); if (this.elements.a.value.trim()) answerReview(this.dataset.key, this.elements.a.value)">
+                       <input name="a" autocomplete="off" spellcheck="false" placeholder="Tự gõ đáp án (bắt đầu bằng “${escapeHtml(it.options[it.answer][0])}”)" class="${field}"><button class="${btn}">Kiểm tra</button></form>`
+                    : it.type === 'w'
+                    ? `<p class="font-bold">${escapeHtml(it.meaning)}</p>
+                       <form data-key="${k}" onsubmit="event.preventDefault(); answerReview(this.dataset.key, this.elements.w.value)">
+                       <input name="w" autocomplete="off" spellcheck="false" placeholder="Gõ từ tiếng Anh" class="${field}"><button class="${btn}">Kiểm tra</button></form>`
+                    : `<p class="font-bold whitespace-pre-line">${escapeHtml(it.q)}</p>` + it.options.map((o, i) =>
+                       `<button data-key="${k}" onclick="answerReview(this.dataset.key, ${i})" class="block w-full text-left mt-2 px-3 py-2 rounded-xl border border-slate-200">${escapeHtml(o)}</button>`).join('');
+            }
+            return `
+            <section class="${card}"><h3 class="font-extrabold mb-2">Cần ôn hôm nay: ${due.length}</h3>
+                ${reviewMsg ? `<p class="mb-3 p-3 rounded-xl bg-slate-100">${escapeHtml(reviewMsg)}</p>` : ''}${task}</section>
+            <section class="${card}"><h3 class="font-extrabold mb-2">Sổ lỗi sai: ${wrong.length} (đang chờ ôn: ${all.length - due.length})</h3>
+                ${wrong.map(([, v]) => `<p class="py-1 border-t border-slate-100">${escapeHtml(v.q || v.meaning)} <span class="text-slate-500">(đúng ${v.right}/2, ôn ${v.due})</span></p>`).join('')}</section>
+            <section class="${card}"><h3 class="font-extrabold mb-2">Nghe chép chính tả</h3>
+                <button onclick="newDictation()" class="${btn}">Câu mới</button>
+                ${dictation ? `<button onclick="speakText(dictation.example)" class="${btn}">Nghe lại</button>
+                <form onsubmit="checkDictation(event)"><input id="dictation-input" autocomplete="off" spellcheck="false" placeholder="Gõ lại câu vừa nghe" class="${field}"><button class="${btn}">Kiểm tra</button></form>
+                <p>${escapeHtml(dictationMsg)}</p>` : ''}</section>
+            <section class="${card} leading-relaxed"><h3 class="font-extrabold mb-2">Bài gốc: cấu trúc câu và từ loại</h3>
+                <p><b>Bản chất:</b> một câu trả lời câu hỏi “ai (S) làm gì (V) với cái gì (O)”. Câu nào cũng cần chủ ngữ và động từ (câu mệnh lệnh thì ẩn chủ ngữ).</p>
+                <p><b>Từ loại:</b> danh từ gọi tên, động từ chỉ hành động hoặc trạng thái, tính từ tả danh từ, trạng từ bổ nghĩa cho động từ, tính từ hoặc cả câu.</p>
+                <p><b>Vị trí:</b> a <i>careful</i> driver (tính từ trước danh từ); he is <i>careful</i> (sau be); he drives <i>carefully</i> (trạng từ tả động từ).</p>
+                <p><b>Cách nhớ:</b> “Ai – làm gì – cái gì – thế nào”. Đuôi -tion, -ment thường là danh từ; -ful, -ous thường là tính từ; -ly thường là trạng từ (ngoại lệ: friendly là tính từ).</p>
+                <details class="mt-2"><summary class="font-bold cursor-pointer">Tự kiểm tra 3 câu</summary>
+                <p>1. She speaks English ___ (fluent). 2. It was an ___ trip (enjoy). 3. We need your ___ (decide).</p>
+                <details><summary class="cursor-pointer">Xem đáp án</summary><p>fluently, enjoyable, decision</p></details></details></section>`;
+        }
+
+        // ===== ĐÁNH GIÁ CÁ NHÂN =====
+        let personalNote = '', analyzing = false;
+
+        function toggleGuess(el) {
+            appState.guesses ||= {};
+            const q = el.dataset.q;
+            if (appState.guesses[q]) delete appState.guesses[q]; else appState.guesses[q] = true;
+            renderMainContent();
+        }
+
+        function guessButton(q, done) {
+            const on = !!appState.guesses?.[q];
+            if (done) return '';
+            return `<button data-q="${escapeHtml(q)}" onclick="toggleGuess(this)" aria-pressed="${on}" class="mt-2 px-3 py-1.5 rounded-lg border text-xs font-bold ${on ? 'bg-amber-500 border-amber-500 text-white' : 'bg-white border-slate-300 text-slate-600'}">🤔 Mình đoán</button>`;
+        }
+
+        function logAnswer(item, choice, guess) {
+            appState.history ||= [];
+            appState.history.push({ d: dayKey(), skill: item.skill, ok: choice === item.answer, guess,
+                q: item.q, chosen: item.options[choice], correct: item.options[item.answer] });
+            appState.history = appState.history.slice(-600);
+        }
+
+        // Đúng do đoán không được tính là đã nắm
+        function assessSkills() {
+            const weekAgo = dayKey(-7);
+            return Object.entries(SKILL_META).map(([key, meta]) => {
+                const rows = (appState.history || []).filter(h => h.skill === key).slice(-20);
+                const pct = rows.length ? Math.round(rows.filter(h => h.ok && !h.guess).length / rows.length * 100) : 0;
+                let level = 'Chưa chắc', rank = 2;
+                if (rows.length < 5) { level = 'Chưa đủ dữ liệu'; rank = 1; }
+                else if (pct < 60) { level = 'Yếu'; rank = 0; }
+                else if (pct > 80 && rows.at(-1).d >= weekAgo && new Set(rows.map(h => h.d)).size > 1) { level = 'Vững'; rank = 3; }
+                return { key, label: meta.label, pct, n: rows.length, level, rank };
+            }).sort((a, b) => a.rank - b.rank || a.pct - b.pct);
+        }
+
+        const recentMistakes = () => (appState.history || []).filter(h => !h.ok || h.guess).slice(-8)
+            .map(h => `- [${h.skill}] ${h.q} | chọn: ${h.chosen} | đúng: ${h.correct}${h.guess ? ' | có đoán' : ''}`).join('\n');
+
+        async function myQuiz() {
+            if (extraIsGenerating) return;
+            const targets = assessSkills().slice(0, 3).map(s => s.key);
+            personalNote = `\n\nCÁ NHÂN HÓA: khoảng 6 câu vào "${targets[0]}", "${targets[1]}", "${targets[2]}" (ưu tiên theo thứ tự); 3 câu kiểm tra lại đúng kiểu nhầm bên dưới bằng tình huống mới; 1 câu khó hơn.\n${recentMistakes()}`;
+            appState.activeTab = 'extra-practice';
+            extraSubTab = 'generator';
+            extraTopic = 'all';
+            extraCount = 10;
+            renderNavTabs();
+            await generateExtraQuiz(Object.keys(SKILL_META));
+            personalNote = '';
+        }
+
+        async function analyzeMistakes() {
+            const list = recentMistakes();
+            if (!list) return showToast('Chưa có câu sai hay câu đoán để phân tích.');
+            if (analyzing) return;
+            analyzing = true;
+            renderMainContent();
+            try {
+                const data = await callGeminiWithRetry({ contents: [{ parts: [{ text: `Đây là các câu tôi làm sai hoặc phải đoán:\n${list}\nChỉ ra tối đa 3 kiểu nhầm lặp lại, mỗi kiểu có bản chất và cách nhớ. Trả lời ngắn bằng tiếng Việt, văn bản thuần. Nếu dữ liệu chưa đủ để kết luận thì nói rõ.` }] }] });
+                appState.analysis = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'AI chưa trả lời.';
+            } catch (e) {
+                showToast('Không gọi được AI. Kiểm tra API key trong Cài đặt AI.', 'error');
+            } finally {
+                analyzing = false;
+                renderMainContent();
+            }
+        }
+
+        function renderAssessment() {
+            const list = assessSkills();
+            const next = list.find(s => s.level === 'Yếu') || list[0];
+            return `<section class="bg-white p-4 rounded-2xl border border-slate-200 mb-4 text-sm">
+                <h3 class="font-extrabold mb-1">Đánh giá của bạn</h3>
+                <p class="mb-2">Hôm nay nên học: <b>${escapeHtml(next.label)}</b></p>
+                ${list.map(s => `<p class="flex justify-between gap-3 py-1 border-t border-slate-100"><span>${escapeHtml(s.label)}</span><b class="shrink-0">${s.level}${s.n ? ` (${s.pct}%, ${s.n} câu)` : ''}</b></p>`).join('')}
+                <button onclick="myQuiz()" class="mt-3 mr-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Đề dành cho tôi</button>
+                <button onclick="analyzeMistakes()" class="mt-3 px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">${analyzing ? 'Đang phân tích...' : 'Phân tích lỗi của tôi'}</button>
+                ${appState.analysis ? `<p class="mt-3 whitespace-pre-line">${escapeHtml(appState.analysis)}</p>` : ''}
+            </section>`;
         }
 
         // Timers
@@ -1176,7 +1357,7 @@ ${skillDesc}
 ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔNG lặp lại tình huống tương tự):\n${avoidList}` : ''}`;
 
             const payload = {
-                contents: [{ parts: [{ text: userPrompt }] }],
+                contents: [{ parts: [{ text: userPrompt + personalNote }] }],
                 systemInstruction: { parts: [{ text: systemPrompt }] },
                 generationConfig: {
                     responseMimeType: 'application/json',
@@ -1259,6 +1440,9 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             questions.forEach((item, idx) => {
                 const sk = SKILL_META[item.skill] ? item.skill : 'tenses_prep';
                 const isRight = selections[idx] === item.answer;
+                const guess = !!appState.guesses?.[item.q];
+                logAnswer(item, selections[idx], guess);
+                if (guess) delete appState.guesses[item.q];
                 if (!sessionBreakdown[sk]) sessionBreakdown[sk] = { correct: 0, total: 0 };
                 sessionBreakdown[sk].total++;
                 if (isRight) sessionBreakdown[sk].correct++;
@@ -1266,6 +1450,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 if (!appState.skillStats[sk]) appState.skillStats[sk] = { correct: 0, total: 0 };
                 appState.skillStats[sk].total++;
                 if (isRight) appState.skillStats[sk].correct++;
+                schedule('q:' + item.q + '|' + item.options[item.answer], { type: 'q', q: item.q, options: item.options, answer: item.answer, explain: item.explain, skill: sk }, isRight && !guess, !isRight || guess);
             });
             saveState();
             return sessionBreakdown;
@@ -1674,6 +1859,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             if (!val) return;
 
             const isCorrect = val.toLowerCase() === current.word.toLowerCase();
+            schedule('w:' + current.id, { type: 'w', word: current.word, meaning: current.meaning, explain: current.ipa }, isCorrect);
             if (isCorrect) {
                 writeStreak++;
                 writeLastFeedback = { correct: true, userVal: val, expected: current.word };
@@ -1826,11 +2012,11 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
         // =========================================================================
         function updateProgressUI() {
             const done = appState.completedDays.length;
-            const pct = Math.round((done / 7) * 100);
+            const pct = Math.round((done / COURSE_DATA.days.length) * 100);
             const bar = document.getElementById('overall-progress-bar');
             const txt = document.getElementById('overall-progress-text');
             if (bar) bar.style.width = `${pct}%`;
-            if (txt) txt.textContent = `${done}/7 ngày (${pct}%)`;
+            if (txt) txt.textContent = `${done}/${COURSE_DATA.days.length} ngày (${pct}%)`;
         }
 
         function switchTab(tabId) {
@@ -1874,6 +2060,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             const isExtra = appState.activeTab === 'extra-practice';
 
             nav.innerHTML = `
+                <button onclick="switchTab('review')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap border ${appState.activeTab === 'review' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 border-slate-200'}">Ôn hôm nay</button>
                 ${dayTabs}
                 <button onclick="switchTab('vocab-bank')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition border ${isVocab ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">
                     📚 Kho Từ Vựng & IPA
@@ -2037,7 +2224,8 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                                                 `;
                                             }).join('')}
                                         </div>
-                                        ${submitted ? renderDetailedExplanationBox(item, userChoice, `Câu ${qIdx + 1}`) : ''}
+                                        ${guessButton(item.q, submitted)}
+                                    ${submitted ? renderDetailedExplanationBox(item, userChoice, `Câu ${qIdx + 1}`) : ''}
                                     </div>
                                 `;
                             }).join('')}
@@ -2048,6 +2236,9 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                                 <button onclick="submitDayQuiz(${dayId})" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition shadow-sm">
                                     ✅ Chấm điểm & Đánh giá điểm yếu
                                 </button>
+                            <button onclick="generateMoreDayQuiz(${dayId})" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm">
+                                ✨ Tạo đề mới
+                            </button>
                             ` : `
                                 <button onclick="resetDayQuiz(${dayId})" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition">
                                     ↺ Làm lại bài này
@@ -2168,7 +2359,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             let html = `
                 <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-5 sm:p-6 rounded-2xl shadow-md mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold mb-2">Lộ trình B1 VSTEP • Tuần 1</span>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold mb-2">Lộ trình B1 VSTEP • Tuần ${dayId > 7 ? 2 : 1}</span>
                         <h2 class="text-lg sm:text-2xl font-extrabold leading-snug">${escapeHtml(day.title)}</h2>
                         <p class="text-xs sm:text-sm text-indigo-100 mt-1">${escapeHtml(day.subtitle)}</p>
                     </div>
@@ -2305,7 +2496,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 <div class="space-y-5">
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-xl font-extrabold text-slate-900">📚 Kho Từ Vựng Cốt Lõi B1 VSTEP & IPA (40 từ)</h2>
+                            <h2 class="text-xl font-extrabold text-slate-900">📚 Kho Từ Vựng Cốt Lõi B1 VSTEP & IPA (${COURSE_DATA.vocab.length} từ)</h2>
                             <p class="text-xs text-slate-500 mt-1">Luyện phát âm, lật Flashcard 3D và gõ mặt chữ để nhớ sâu.</p>
                         </div>
                         <div class="flex flex-wrap gap-1.5">
@@ -2318,7 +2509,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                     <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
                         ${topics.map(t => `
                             <button onclick="setVocabTopicFilter('${escapeHtml(t)}')" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${vocabFilterTopic === t ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
-                                ${t === 'all' ? 'Tất cả (40)' : escapeHtml(t)}
+                                ${t === 'all' ? `Tất cả (${COURSE_DATA.vocab.length})` : escapeHtml(t)}
                             </button>
                         `).join('')}
                     </div>
@@ -2464,7 +2655,8 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                                                 `;
                                             }).join('')}
                                         </div>
-                                        ${extraSubmitted ? renderDetailedExplanationBox(item, userChoice, `Câu ${qIdx + 1}`) : ''}
+                                        ${guessButton(item.q, extraSubmitted)}
+                                    ${extraSubmitted ? renderDetailedExplanationBox(item, userChoice, `Câu ${qIdx + 1}`) : ''}
                                     </div>
                                 `;
                             }).join('')}
@@ -2566,7 +2758,9 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             if (!container) return;
             saveState();
 
-            if (appState.activeTab === 'vocab-bank') {
+            if (appState.activeTab === 'review') {
+                container.innerHTML = renderAssessment() + renderReview();
+            } else if (appState.activeTab === 'vocab-bank') {
                 container.innerHTML = renderVocabBank();
             } else if (appState.activeTab === 'extra-practice') {
                 container.innerHTML = renderExtraPractice();
@@ -2584,6 +2778,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
         // 13. INITIALIZATION
         // =========================================================================
         window.onload = function () {
+            restoreSession(appState.session);
             syncAudioControlsUI();
             updateProgressUI();
             renderNavTabs();
@@ -2591,5 +2786,6 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             renderQuickChat();
         };
     </script>
+    <script src="week2.js"></script>
 </body>
 </html>
