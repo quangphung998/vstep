@@ -139,27 +139,61 @@ for (const d of COURSE_DATA.days) {
 14|produce|/prəˈdʒuːs/|v|sản xuất|Coffee is produced in Vietnam.
 14|invite|/ɪnˈvaɪt/|v|mời|We were invited to the wedding.
 14|publish|/ˈpʌb.lɪʃ/|v|xuất bản|The article was published online.
+14|construct|/kənˈstrʌkt/|v|xây dựng|A new library is being constructed downtown.
+14|recycle|/ˌriːˈsaɪ.kəl/|v|tái chế|Plastic bottles should be recycled.
+14|export|/ɪkˈspɔːt/|v|xuất khẩu|Rice is exported to many countries.
+14|inspect|/ɪnˈspekt/|v|kiểm tra, thanh tra|The bridge is inspected every year.
+14|announce|/əˈnaʊns/|v|thông báo|The winners were announced yesterday.
 15|neighbor|/ˈneɪ.bər/|n|hàng xóm|My neighbor is very friendly.
 15|colleague|/ˈkɒl.iːɡ/|n|đồng nghiệp|He is the colleague who helped me.
 15|recommend|/ˌrek.əˈmend/|v|giới thiệu, khuyên dùng|Can you recommend a good book?
 15|location|/ləʊˈkeɪ.ʃən/|n|địa điểm|The hotel is in a great location.
 15|device|/dɪˈvaɪs/|n|thiết bị|This device is easy to use.
+15|landlord|/ˈlænd.lɔːd/|n|chủ nhà|The landlord who owns this house is kind.
+15|architect|/ˈɑː.kɪ.tekt/|n|kiến trúc sư|That is the architect who designed the museum.
+15|gadget|/ˈɡædʒ.ɪt/|n|đồ công nghệ nhỏ|It is a useful gadget which saves time.
+15|venue|/ˈven.juː/|n|địa điểm tổ chức|This is the venue where we held the party.
+15|resident|/ˈrez.ɪ.dənt/|n|cư dân|The residents who live here love the park.
 16|convenient|/kənˈviː.ni.ənt/|adj|tiện lợi|Online learning is very convenient.
 16|affordable|/əˈfɔː.də.bəl/|adj|giá phải chăng|They offer affordable courses.
 16|crowded|/ˈkraʊ.dɪd/|adj|đông đúc|The bus is crowded in the morning.
 16|efficient|/ɪˈfɪʃ.ənt/|adj|hiệu quả|This method is more efficient.
 16|compare|/kəmˈpeər/|v|so sánh|Compare the two options carefully.
+16|spacious|/ˈspeɪ.ʃəs/|adj|rộng rãi|This apartment is more spacious than mine.
+16|modern|/ˈmɒd.ən/|adj|hiện đại|The new campus is very modern.
+16|pollution|/pəˈluː.ʃən/|n|sự ô nhiễm|Air pollution is worse in big cities.
+16|traffic|/ˈtræf.ɪk/|n|giao thông|Traffic is heavier on Monday mornings.
+16|reliable|/rɪˈlaɪ.ə.bəl/|adj|đáng tin cậy|Trains are more reliable than buses.
 17|opportunity|/ˌɒp.əˈtʃuː.nə.ti/|n|cơ hội|It is a great opportunity to learn.
 17|unless|/ənˈles/|conj|trừ khi|Unless you try, you will not know.
 17|achieve|/əˈtʃiːv/|v|đạt được|She worked hard to achieve her goal.
 17|confident|/ˈkɒn.fɪ.dənt/|adj|tự tin|Feel confident when you speak.
 17|environment|/ɪnˈvaɪ.rən.mənt/|n|môi trường|We must protect the environment.
+17|scholarship|/ˈskɒl.ə.ʃɪp/|n|học bổng|If I study well, I will get a scholarship.
+17|challenge|/ˈtʃæl.ɪndʒ/|n|thử thách|Learning a language is an exciting challenge.
+17|solution|/səˈluː.ʃən/|n|giải pháp|We need a simple solution to this problem.
+17|consequence|/ˈkɒn.sɪ.kwəns/|n|hậu quả|Every action has a consequence.
+17|protect|/prəˈtekt/|v|bảo vệ|If we plant trees, we will protect nature.
 18|forbidden|/fəˈbɪd.ən/|adj|bị cấm|Parking here is forbidden.
 18|necessary|/ˈnes.ə.sər.i/|adj|cần thiết|Sleep is necessary for good health.
 18|permission|/pəˈmɪʃ.ən/|n|sự cho phép|You need permission to enter.
 18|manage|/ˈmæn.ɪdʒ/|v|xoay xở, quản lý|I can manage my time well.
-18|advice|/ədˈvaɪs/|n|lời khuyên|Thank you for your useful advice.`.split('\n').forEach((line, i) => {
+18|advice|/ədˈvaɪs/|n|lời khuyên|Thank you for your useful advice.
+18|regulation|/ˌreɡ.jʊˈleɪ.ʃən/|n|quy định|Students must follow school regulations.
+18|optional|/ˈɒp.ʃən.əl/|adj|không bắt buộc, tự chọn|This afternoon class is optional.
+18|allow|/əˈlaʊ/|v|cho phép|Phones are not allowed in the exam room.
+18|suggest|/səˈdʒest/|v|đề xuất, gợi ý|I suggest studying 30 minutes every day.
+18|responsibility|/rɪˌspɒn.səˈbɪl.ə.ti/|n|trách nhiệm|It is our responsibility to keep it clean.`.split('\n').forEach((line, i) => {
   const [day, word, ipa, pos, meaning, example] = line.split('|');
-  COURSE_DATA.vocab.push({ id: 70 + i, day: Number(day), topic: 'Tuần 3', word, ipa, pos, meaning, example, note: '' });
+  // Preserve IDs 70-94 for original 25 words; use 301+ for newly added words
+  const existingMap = {
+    deliver: 70, repair: 71, produce: 72, invite: 73, publish: 74,
+    neighbor: 75, colleague: 76, recommend: 77, location: 78, device: 79,
+    convenient: 80, affordable: 81, crowded: 82, efficient: 83, compare: 84,
+    opportunity: 85, unless: 86, achieve: 87, confident: 88, environment: 89,
+    forbidden: 90, necessary: 91, permission: 92, manage: 93, advice: 94
+  };
+  const id = existingMap[word] || (301 + i);
+  COURSE_DATA.vocab.push({ id, day: Number(day), topic: 'Tuần 3', word, ipa, pos, meaning, example, note: '' });
 });
 })();

@@ -64,27 +64,61 @@ for (const d of COURSE_DATA.days) if (d.id > 7) LOCAL_FALLBACK_POOL.push(...d.qu
 8|carry|/ˈkær.i/|v|mang, xách|Can you carry this bag?
 8|currently|/ˈkʌr.ənt.li/|adv|hiện tại|She is currently busy.
 8|quiet|/ˈkwaɪ.ət/|adj|yên lặng|The library is quiet.
+8|suitcase|/ˈsuːt.keɪs/|n|va-li|He is carrying a heavy suitcase.
+8|queue|/kjuː/|n|hàng chờ|People are standing in a long queue.
+8|uniform|/ˈjuː.nɪ.fɔːm/|n|đồng phục|She is wearing a blue uniform today.
+8|loud|/laʊd/|adj|ồn ào, to tiếng|The music next door is too loud.
+8|interrupt|/ˌɪn.təˈrʌpt/|v|làm gián đoạn|Please do not interrupt the speaker.
 9|usually|/ˈjuː.ʒu.ə.li/|adv|thường|I usually get up early.
 9|temporary|/ˈtem.pər.ər.i/|adj|tạm thời|This is a temporary job.
 9|borrow|/ˈbɒr.əʊ/|v|mượn|May I borrow your pen?
 9|need|/niːd/|v|cần|I need more time.
 9|believe|/bɪˈliːv/|v|tin|I believe you.
+9|rarely|/ˈreə.li/|adv|hiếm khi|She rarely drinks coffee at night.
+9|seldom|/ˈsel.dəm/|adv|ít khi|We seldom eat fast food.
+9|permanent|/ˈpɜː.mə.nənt/|adj|lâu dài, cố định|He is looking for a permanent job.
+9|prefer|/prɪˈfɜːr/|v|thích hơn|I prefer tea to coffee.
+9|understand|/ˌʌn.dəˈstænd/|v|hiểu|Do you understand this rule?
 10|already|/ɔːlˈred.i/|adv|đã rồi|We have already eaten.
 10|recently|/ˈriː.sənt.li/|adv|gần đây|I have recently moved.
 10|abroad|/əˈbrɔːd/|adv|ở nước ngoài|Have you ever studied abroad?
 10|visit|/ˈvɪz.ɪt/|v|thăm|I want to visit Hue.
 10|finish|/ˈfɪn.ɪʃ/|v|hoàn thành|I must finish this today.
+10|journey|/ˈdʒɜː.ni/|n|hành trình|It was the longest journey of my life.
+10|accomplish|/əˈkʌm.plɪʃ/|v|đạt được, hoàn tất|We have accomplished our main goal.
+10|award|/əˈwɔːd/|n|giải thưởng|She has won a teaching award.
+10|discover|/dɪˈskʌv.ər/|v|khám phá|Scientists have discovered a new plant.
+10|ever|/ˈev.ər/|adv|đã từng|Have you ever seen snow?
 11|since|/sɪns/|prep|từ (mốc)|I have been here since Monday.
 11|during|/ˈdʒʊə.rɪŋ/|prep|trong suốt|He slept during the film.
 11|ago|/əˈɡəʊ/|adv|cách đây|I left an hour ago.
 11|move|/muːv/|v|chuyển|They will move next month.
 11|company|/ˈkʌm.pə.ni/|n|công ty|She works for a big company.
+11|duration|/djʊəˈreɪ.ʃən/|n|khoảng thời gian|The duration of the test is two hours.
+11|decade|/ˈdek.eɪd/|n|thập kỷ|The city has changed over the past decade.
+11|career|/kəˈrɪər/|n|sự nghiệp|He started his career as a doctor.
+11|relocate|/ˌriː.ləʊˈkeɪt/|v|chuyển chỗ ở/làm việc|The office will relocate next year.
+11|branch|/brɑːntʃ/|n|chi nhánh|They opened a new branch in Hanoi.
 12|decision|/dɪˈsɪʒ.ən/|n|quyết định|It was a hard decision.
 12|careful|/ˈkeə.fəl/|adj|cẩn thận|Be careful on the road.
 12|helpful|/ˈhelp.fəl/|adj|hữu ích|The advice was helpful.
 12|fluently|/ˈfluː.ənt.li/|adv|trôi chảy|She speaks fluently.
-12|success|/səkˈses/|n|thành công|The plan was a success.`.split('\n').forEach((line, i) => {
+12|success|/səkˈses/|n|thành công|The plan was a success.
+12|creative|/kriˈeɪ.tɪv/|adj|sáng tạo|She has many creative ideas.
+12|attractive|/əˈtræk.tɪv/|adj|hấp dẫn, thu hút|The park looks very attractive in spring.
+12|dangerous|/ˈdeɪn.dʒər.əs/|adj|nguy hiểm|Driving too fast is dangerous.
+12|carelessly|/ˈkeə.ləs.li/|adv|bất cẩn|He drove carelessly in the rain.
+12|development|/dɪˈvel.əp.mənt/|n|sự phát triển|Education is key to personal development.`.split('\n').forEach((line, i) => {
   const [day, word, ipa, pos, meaning, example] = line.split('|');
-  COURSE_DATA.vocab.push({ id: 41 + i, day: Number(day), topic: 'Tuần 2', word, ipa, pos, meaning, example, note: '' });
+  // Preserve IDs 41-65 for original 25 words; use 201+ for newly added words
+  const existingMap = {
+    wait: 41, wear: 42, carry: 43, currently: 44, quiet: 45,
+    usually: 46, temporary: 47, borrow: 48, need: 49, believe: 50,
+    already: 51, recently: 52, abroad: 53, visit: 54, finish: 55,
+    since: 56, during: 57, ago: 58, move: 59, company: 60,
+    decision: 61, careful: 62, helpful: 63, fluently: 64, success: 65
+  };
+  const id = existingMap[word] || (201 + i);
+  COURSE_DATA.vocab.push({ id, day: Number(day), topic: 'Tuần 2', word, ipa, pos, meaning, example, note: '' });
 });
 })();
