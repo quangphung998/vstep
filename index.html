@@ -1455,24 +1455,33 @@ Minh`
             const skillDesc = targetSkills.map(k => `- "${k}": ${SKILL_META[k]?.label || k}`).join('\n');
             const avoidList = extraRecentStems.slice(-25).map((s, i) => `${i + 1}. ${s}`).join('\n');
 
+            const includesReading = targetSkills.includes('reading');
             const realExamRule = appState.aiRealExamStyle !== false
-                ? `QUY TẮC RA ĐỀ CHUẨN B1 VSTEP THỰC TẾ (BẮT BUỘC):
-1. Ngôn ngữ đề bài: 100% câu hỏi (q) và 4 đáp án (options) phải bằng tiếng Anh tự nhiên trình độ B1 VSTEP (KHÔNG viết tiếng Việt trong đề bài hay đáp án).
-2. Bối cảnh phòng thi thật: Lồng câu hỏi vào email công việc, thông báo (NOTICE/ANNOUNCEMENT), hội thoại ngắn 2 lượt hoặc câu hoàn cảnh đời thực.
-3. Với kỹ năng "reading": Viết 1 thông báo/email ngắn 2-3 câu bằng tiếng Anh rồi đặt câu hỏi đọc hiểu dùng từ đồng nghĩa (paraphrase), tránh chép nguyên văn từ trong bài vào đáp án đúng.
-4. Ba đáp án nhiễu phải đánh đúng các bẫy thí sinh Việt Nam hay mắc (nhầm thì, nhầm chủ động/bị động, nhầm mustn't/don't have to, nhầm -ed/-ing, nhầm Although/Despite).`
-                : `Viết câu hỏi trắc nghiệm B1 rõ ràng, dễ hiểu cho người đang vá gốc ngữ pháp và từ vựng.`;
+                ? `=== QUY TẮC BẮT BUỘC VỀ NGỮ CẢNH & TỪ VỰNG ===
+1. Ngôn ngữ: 100% câu hỏi (q) và 4 đáp án (options) phải bằng tiếng Anh tự nhiên trình độ A2–B1 (KHÔNG viết tiếng Việt trong q hay options).
+2. CẤM hoàn toàn phong cách đề TOEIC văn phòng: KHÔNG thêm nhãn mở đầu kiểu "NOTICE:", "MEMO:", "EMAIL:", "DIRECTOR:", KHÔNG dùng từ vựng doanh nghiệp nặng (như headquarters, board of directors, revised contract, promotion).
+3. BẮT BUỘC đặt câu trong các chủ đề đời sống quen thuộc của VSTEP B1: gia đình, bạn bè, học tập, sức khỏe, thói quen hằng ngày, du lịch, ăn uống, thời tiết, công nghệ, môi trường, viết thư thân mật/bán trang trọng.
+4. Độ dài câu vừa phải (10–18 từ), từ vựng chỉ nằm trong mức A2–B1 cơ bản để người học không bị đánh đố bởi từ mới mà tập trung 100% vào cấu trúc ngữ pháp.
+5. Câu phải có tính ứng dụng cao: người học có thể bắt chước cấu trúc đó để dùng ngay vào phần Writing (viết thư, viết luận) và Speaking B1.
 
-            const systemPrompt = `Bạn là chuyên gia ra đề thi Tiếng Anh B1 VSTEP tại Việt Nam.
+=== QUY TẮC THIẾT KẾ CÂU HỎI & ĐÁP ÁN NHIỄU ===
+- Mỗi câu chỉ có ĐÚNG 1 chỗ trống (______) và kiểm tra rõ ràng 1 điểm ngữ pháp dễ nhầm của người Việt (ví dụ: quên "to be" trong bị động, nhầm quá khứ đơn với hiện tại hoàn thành, nhầm in/on/at, nhầm tính từ -ed/-ing, nhầm because/because of, nhầm although/despite, nhầm mustn't/don't have to).
+- Mỗi câu phải cài sẵn 1 "từ khóa tín hiệu" tự nhiên (dấu hiệu thì, giới từ đi kèm, chủ ngữ chỉ vật/người...) để người học tư duy theo logic chứ không đoán mò.
+- 4 phương án A, B, C, D phải là các biến thể ngữ pháp dễ gây nhầm lẫn thực sự, có độ dài và cấu trúc tương đương nhau; phân bổ đều đáp án đúng ở cả 4 vị trí 0, 1, 2, 3.${includesReading ? `
+- Riêng kỹ năng "reading": viết 1 đoạn ngắn đời sống 2–4 câu bằng tiếng Anh (không dùng nhãn NOTICE/MEMO công sở), câu hỏi kiểm tra ý chính/chi tiết/paraphrase; đáp án đúng BẮT BUỘC paraphrase (không copy-paste nguyên văn), đáp án nhiễu hợp lý và có độ dài tương đương.` : ''}`
+                : `Viết câu hỏi trắc nghiệm B1 rõ ràng, dễ hiểu cho người đang vá gốc ngữ pháp và từ vựng. 100% câu hỏi và 4 đáp án bằng tiếng Anh, tránh từ vựng văn phòng khó.`;
+
+            const systemPrompt = `Bạn là chuyên gia biên soạn đề thi VSTEP bậc 3–5 (tập trung thực chiến B1) theo đúng định dạng chuẩn của Bộ Giáo dục & Đào tạo Việt Nam.
 ${realExamRule}
 QUY TẮC GIẢI THÍCH (BẮT BUỘC BẰNG TIẾNG VIỆT):
-- Trường "explain": Phân tích trực tiếp câu này, vì sao đáp án đúng và loại trừ bẫy. Kèm phiên âm IPA chuẩn (ví dụ: /ɪmˈpruːv/) cho các từ khóa B1 quan trọng.
-- Trường "essence": Giải thích ngắn gọn bản chất ngữ pháp/tư duy cốt lõi đằng sau câu hỏi.
+- Trường "explain": Chỉ rõ "từ khóa tín hiệu" trong câu, giải thích vì sao đáp án đúng và loại trừ từng bẫy còn lại. Kèm phiên âm IPA chuẩn (ví dụ: /ɪmˈpruːv/) cho 1–2 từ khóa B1 quan trọng.
+- Trường "essence": Giải thích ngắn gọn bản chất ngữ pháp/tư duy cốt lõi đằng sau câu hỏi (1 câu).
 - Trường "tip": 1 mẹo nhớ nhanh trong 1 câu để làm đúng ngay trong phòng thi.
 - Trường "skill": Bắt buộc thuộc danh sách khóa hợp lệ sau: ${targetSkills.join(', ')}.`;
 
-            const userPrompt = `Hãy sáng tác đúng ${count} câu hỏi trắc nghiệm B1 VSTEP hoàn toàn mới (Vòng luyện tập số ${roundNumber} — đổi mới hoàn toàn nhân vật, địa điểm và tình huống) tập trung vào các chuyên đề sau:
+            const userPrompt = `Hãy sáng tác đúng ${count} câu hỏi trắc nghiệm B1 VSTEP hoàn toàn mới (Vòng luyện tập số ${roundNumber} — đổi mới hoàn toàn nhân vật, địa điểm và tình huống đời sống) tập trung vào các chuyên đề sau:
 ${skillDesc}
+Lưu ý: Không thêm nhãn NOTICE:/MEMO:/EMAIL:/DIRECTOR:, giữ mỗi câu ngữ pháp 10–18 từ và phân bổ đều vị trí đáp án đúng (0, 1, 2, 3).
 ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔNG lặp lại tình huống tương tự):\n${avoidList}` : ''}`;
 
             const payload = {
@@ -1508,15 +1517,25 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             const valid = parsed.filter(item => item && item.q && Array.isArray(item.options) && item.options.length === 4
                 && Number.isInteger(item.answer) && item.answer >= 0 && item.answer < 4);
             if (!valid.length) throw new Error('AI trả về câu hỏi không hợp lệ');
-            return valid.map(item => ({
-                q: String(item.q || '').trim(),
-                options: item.options.map(String),
-                answer: item.answer,
-                skill: SKILL_META[item.skill] ? item.skill : (targetSkills[0] || 'tenses_prep'),
-                explain: String(item.explain || ''),
-                essence: String(item.essence || ''),
-                tip: String(item.tip || '')
-            }));
+            // Phân bổ đều vị trí đáp án đúng A, B, C, D bằng cách hoán vị có cân bằng
+            const targetSlots = shuffle(Array.from({ length: valid.length }, (_, i) => i % 4));
+            return valid.map((item, i) => {
+                const opts = item.options.map(String);
+                const correctText = opts[item.answer];
+                const distractors = shuffle(opts.filter((_, idx) => idx !== item.answer));
+                const slot = targetSlots[i];
+                const reordered = [...distractors];
+                reordered.splice(slot, 0, correctText);
+                return {
+                    q: String(item.q || '').trim(),
+                    options: reordered,
+                    answer: slot,
+                    skill: SKILL_META[item.skill] ? item.skill : (targetSkills[0] || 'tenses_prep'),
+                    explain: String(item.explain || ''),
+                    essence: String(item.essence || ''),
+                    tip: String(item.tip || '')
+                };
+            });
         }
 
         function buildLocalFallbackPool(topicId, skillKeys) {
