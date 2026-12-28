@@ -1488,6 +1488,8 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 contents: [{ parts: [{ text: userPrompt + personalNote }] }],
                 systemInstruction: { parts: [{ text: systemPrompt }] },
                 generationConfig: {
+                    temperature: 0.7,
+                    maxOutputTokens: 4096,
                     responseMimeType: 'application/json',
                     responseSchema: {
                         type: 'ARRAY',
@@ -1526,16 +1528,34 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 const slot = targetSlots[i];
                 const reordered = [...distractors];
                 reordered.splice(slot, 0, correctText);
+                const sk = SKILL_META[item.skill] ? item.skill : (targetSkills[0] || 'tenses_prep');
+                const meta = SKILL_META[sk] || {};
                 return {
                     q: String(item.q || '').trim(),
                     options: reordered,
                     answer: slot,
-                    skill: SKILL_META[item.skill] ? item.skill : (targetSkills[0] || 'tenses_prep'),
-                    explain: String(item.explain || ''),
-                    essence: String(item.essence || ''),
-                    tip: String(item.tip || '')
+                    skill: sk,
+                    explain: sanitizeAIText(item.explain, 500) || '',
+                    essence: sanitizeAIText(item.essence, 240) || meta.essence || '',
+                    tip: sanitizeAIText(item.tip, 200) || meta.tip || ''
                 };
             });
+        }
+
+        function sanitizeAIText(str, maxLen = 400) {
+            let s = String(str || '').replace(/\s+/g, ' ').trim();
+            if (!s) return '';
+            // Phát hiện và cắt vòng lặp cụm từ bất thường từ AI (ví dụ: "bạn tôi ơi bạn tôi ơi ...")
+            const loopMatch = s.match(/(.{4,60}?)\s*(?:\1\s*){2,}/i);
+            if (loopMatch && loopMatch.index !== undefined) {
+                s = s.slice(0, loopMatch.index + loopMatch[1].length).trim();
+            }
+            if (s.length > maxLen) {
+                const cut = s.slice(0, maxLen);
+                const lastStop = Math.max(cut.lastIndexOf('.'), cut.lastIndexOf('!'), cut.lastIndexOf('?'));
+                s = (lastStop > maxLen * 0.5 ? cut.slice(0, lastStop + 1) : cut.trim() + '…');
+            }
+            return s;
         }
 
         function buildLocalFallbackPool(topicId, skillKeys) {
@@ -1652,9 +1672,9 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
         function renderDetailedExplanationBox(item, userChoiceIdx, questionLabel) {
             const isCorrect = userChoiceIdx === item.answer;
             const skMeta = SKILL_META[item.skill] || SKILL_META.tenses_prep;
-            const analysis = item.explain || 'Xem lại cấu trúc câu và ngữ cảnh để chọn đáp án chính xác nhất.';
-            const essence = item.essence || skMeta.essence;
-            const tip = item.tip || skMeta.tip;
+            const analysis = sanitizeAIText(item.explain, 500) || 'Xem lại cấu trúc câu và ngữ cảnh để chọn đáp án chính xác nhất.';
+            const essence = sanitizeAIText(item.essence, 240) || skMeta.essence;
+            const tip = sanitizeAIText(item.tip, 200) || skMeta.tip;
             const correctOptText = item.options[item.answer] || '';
             const askPayload = encodeURIComponent(`Hãy giải thích thật kỹ bản chất và cho thêm 1 ví dụ tương tự cho câu B1 VSTEP này:\n"${item.q}"\nĐáp án đúng là: "${correctOptText}"`).replace(/'/g, '%27');
 
