@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
     <meta name="theme-color" content="#4f46e5">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -92,7 +93,7 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- Hidden Audio Element for reliable Online TTS playback -->
-    <audio id="global-tts-audio" preload="none" playsinline></audio>
+    <audio id="global-tts-audio" preload="none" playsinline referrerpolicy="no-referrer"></audio>
 
     <!-- Toast Container -->
     <div id="toast-container" class="fixed z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
@@ -1115,24 +1116,47 @@ Minh`
             saveState();
         }
 
+        function stopAllAudio() {
+            try {
+                const audioEl = document.getElementById('global-tts-audio');
+                if (audioEl) {
+                    audioEl.pause();
+                    audioEl.onended = null;
+                    audioEl.onerror = null;
+                }
+            } catch (e) {}
+            try {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            } catch (e) {}
+        }
+
         function speakWithDeviceTTS(text) {
             if (!('speechSynthesis' in window)) {
                 showToast('Trình duyệt không hỗ trợ giọng đọc máy.', 'error');
                 return;
             }
             try {
+                // Dừng audio online nếu đang phát để tránh chồng tiếng
+                const audioEl = document.getElementById('global-tts-audio');
+                if (audioEl) audioEl.pause();
+
+                // Quan trọng trên iPhone/iPad Safari: phải gọi speak() ĐỒNG BỘ trong sự kiện chạm (không dùng setTimeout)
                 window.speechSynthesis.cancel();
-                setTimeout(() => {
-                    const utter = new SpeechSynthesisUtterance(text);
-                    utter.lang = appState.audioAccent || 'en-US';
-                    utter.rate = appState.audioRate || 0.9;
-                    const voices = window.speechSynthesis.getVoices();
-                    const preferred = voices.find(v => v.lang === utter.lang && /Google|Natural|Samantha|Daniel|Alex/i.test(v.name))
-                        || voices.find(v => v.lang.startsWith(utter.lang.slice(0, 2)));
-                    if (preferred) utter.voice = preferred;
-                    activeUtterance = utter;
-                    window.speechSynthesis.speak(utter);
-                }, 60);
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = appState.audioAccent || 'en-US';
+                utter.rate = appState.audioRate || 0.9;
+                const voices = window.speechSynthesis.getVoices() || [];
+                const preferred = voices.find(v => v.lang === utter.lang && /Google|Natural|Samantha|Daniel|Alex|Aaron|Nicky|Martha/i.test(v.name))
+                    || voices.find(v => v.lang && v.lang.toLowerCase() === utter.lang.toLowerCase())
+                    || voices.find(v => v.lang && v.lang.startsWith(utter.lang.slice(0, 2)));
+                if (preferred) utter.voice = preferred;
+                utter.onerror = () => {
+                    showToast('Không phát được giọng đọc máy. Thử tắt chế độ Im lặng trên iPhone hoặc đổi sang 🌐 Online.', 'info');
+                };
+                activeUtterance = utter;
+                window.speechSynthesis.speak(utter);
+                // Khắc phục lỗi iOS Safari kẹt trạng thái paused
+                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
             } catch (e) {
                 showToast('Không thể phát giọng đọc máy.', 'error');
             }
@@ -1145,14 +1169,20 @@ Minh`
                 speakWithDeviceTTS(chunks.join(' '));
                 return;
             }
+            try {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            } catch (e) {}
+
             const langCode = appState.audioAccent === 'en-GB' ? 'en-GB' : 'en-US';
             const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${langCode}&q=${encodeURIComponent(chunks[idx])}`;
             audioEl.pause();
+            audioEl.referrerPolicy = 'no-referrer';
             audioEl.src = url;
+            audioEl.load();
             audioEl.defaultPlaybackRate = audioEl.playbackRate = appState.audioRate || 0.9;
             audioEl.onended = () => playOnlineQueue(chunks, idx + 1);
             let failed = false;
-                const fallback = () => {
+            const fallback = () => {
                 if (failed) return;
                 failed = true;
                 if (chunks.length === 1 && !chunks[0].includes(' ')) {
@@ -1181,6 +1211,7 @@ Minh`
                     if (!found) throw new Error('No audio');
                     dictAudioCache[clean] = found.audio;
                 }
+                audioEl.referrerPolicy = 'no-referrer';
                 audioEl.src = dictAudioCache[clean];
                 audioEl.defaultPlaybackRate = audioEl.playbackRate = appState.audioRate || 0.9;
                 await audioEl.play();
