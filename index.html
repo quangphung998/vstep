@@ -2243,11 +2243,9 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                                 <button onclick="resetDayQuiz(${dayId})" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition">
                                     ↺ Làm lại bài này
                                 </button>
-                                ${isUnlimitedUnlocked ? `
-                                    <button onclick="generateMoreDayQuiz(${dayId})" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm transition shadow-md flex items-center gap-1.5">
-                                        <span>✨ Tạo thêm bài tập mới (Vòng ${currentRound + 1})</span>
-                                    </button>
-                                ` : ''}
+                                <button onclick="generateMoreDayQuiz(${dayId})" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm">
+                                    ✨ Tạo đề mới
+                                </button>
                             `}
                         </div>
 
