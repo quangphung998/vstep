@@ -1405,7 +1405,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 ? skillKeys
                 : (topicId === 'all' ? Object.keys(SKILL_META) : [topicId]);
 
-            const allLocal = [...LOCAL_FALLBACK_POOL];
+            const allLocal = [...LOCAL_FALLBACK_POOL, ...COURSE_DATA.days.filter(d => d.id < 8).flatMap(d => d.quiz || d.miniTest || [])];
             // Also generate dynamic vocab questions from the 40 vocab words
             if (targetSkills.includes('vocab')) {
                 const shuffledVocab = shuffle(COURSE_DATA.vocab.filter(v => new RegExp(`\\b${v.word}\\b`, 'i').test(v.example))).slice(0, 8);
@@ -1619,7 +1619,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             if (!day) return;
 
             const baseQuestions = dayId === 7 ? (day.miniTest || []) : (day.quiz || []);
-            const count = baseQuestions.length || 5;
+            const count = day.miniTest ? baseQuestions.length : 5;
             const uniqueSkills = [...new Set(DAY_QUIZ_SKILLS[dayId] || ['tenses_prep'])];
             const nextRound = (dayDynamicQuizzes[dayId]?.round || 1) + 1;
 
@@ -1646,7 +1646,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 const aiQuestions = await fetchAIQuizQuestions('all', uniqueSkills, count, nextRound);
                 dayDynamicQuizzes[dayId] = {
                     round: nextRound,
-                    questions: aiQuestions,
+                    questions: aiQuestions.slice(0, count),
                     byAI: true
                 };
                 aiQuestions.forEach(item => {
@@ -1654,7 +1654,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                     if (stem && !extraRecentStems.includes(stem)) extraRecentStems.push(stem);
                 });
                 if (extraRecentStems.length > 45) extraRecentStems = extraRecentStems.slice(-45);
-                showToast(`✨ AI đã tạo bộ bài tập mới (Vòng ${nextRound}) gồm ${aiQuestions.length} câu cho Ngày ${dayId}!`, 'success');
+                showToast(`✨ AI đã tạo bộ bài tập mới (Vòng ${nextRound}) gồm ${Math.min(count, aiQuestions.length)} câu cho Ngày ${dayId}!`, 'success');
             } catch (err) {
                 const fallbackPool = buildLocalFallbackPool('all', uniqueSkills);
                 const picked = fallbackPool.slice(0, Math.min(count, fallbackPool.length));
