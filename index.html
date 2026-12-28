@@ -677,6 +677,7 @@ Minh`
             try {
                 appState.session = snapshotSession();
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                window.onStateSaved?.();
             } catch (e) {
                 console.warn('Could not save state:', e);
             }
@@ -2795,5 +2796,6 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
         };
     </script>
     <script src="week2.js"></script>
+    <script src="sync.js"></script>
 </body>
 </html>
