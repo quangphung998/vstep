@@ -1,5 +1,5 @@
 // ĐIỀN 2 DÒNG NÀY (Supabase → Project Settings). Chỉ dùng publishable/anon key, KHÔNG dùng secret key.
-const SUPABASE_URL = 'https://rmxvgtekgpnecqwtstfq.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://rmxvgtekgpnecqwtstfq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_hxjcpWmhMy5K5de3TY9Ifg_L2CKs5ex';
 
 (() => {
