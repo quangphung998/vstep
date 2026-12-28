@@ -2044,31 +2044,41 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
         function renderNavTabs() {
             const nav = document.getElementById('main-nav-tabs');
             if (!nav) return;
-
-            const dayTabs = COURSE_DATA.days.map(d => {
-                const isActive = appState.activeTab === `day-${d.id}`;
-                const isDone = appState.completedDays.includes(d.id);
-                return `
-                    <button onclick="switchTab('day-${d.id}')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border ${isActive ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
-                        <span>${d.shortTitle}</span>
-                        ${isDone ? `<span class="${isActive ? 'text-emerald-300' : 'text-emerald-600'}">✓</span>` : ''}
-                    </button>
-                `;
+            const weekOf = id => Math.ceil(id / 7) === 1 ? 1 : 2 + Math.floor((id - 8) / 6); // tuần 1: 7 ngày, sau đó 6 buổi/tuần
+            const tab = appState.activeTab;
+            const inLesson = tab.startsWith('day-');
+            if (inLesson) appState.lastDay = Number(tab.slice(4));
+            const lastDay = appState.lastDay || 1;
+            const main = (id, label, active) => `<button onclick="switchTab('${id}')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap border ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}">${label}</button>`;
+            const week = weekOf(lastDay);
+            const weeks = [...new Set(COURSE_DATA.days.map(d => weekOf(d.id)))];
+            const days = COURSE_DATA.days.filter(d => weekOf(d.id) === week).map(d => {
+                const active = d.id === lastDay;
+                const done = appState.completedDays.includes(d.id);
+                const color = active ? 'bg-indigo-600 text-white border-indigo-600' : done ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-white text-slate-700 border-slate-200';
+                return `<button onclick="switchTab('day-${d.id}')" title="${escapeHtml(d.title)}" aria-label="Ngày ${d.id}${done ? ', đã xong' : ''}" class="w-9 h-9 rounded-full border text-xs font-bold ${color}">${done ? '✓' : ''}${d.id}</button>`;
             }).join('');
 
-            const isVocab = appState.activeTab === 'vocab-bank';
-            const isExtra = appState.activeTab === 'extra-practice';
-
+            // Khung nav chuyển sang xếp dọc 2 hàng
+            nav.className = 'mt-3 pb-1';
             nav.innerHTML = `
-                <button onclick="switchTab('review')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap border ${appState.activeTab === 'review' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 border-slate-200'}">Ôn hôm nay</button>
-                ${dayTabs}
-                <button onclick="switchTab('vocab-bank')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition border ${isVocab ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">
-                    📚 Kho Từ Vựng & IPA
-                </button>
-                <button onclick="switchTab('extra-practice')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition border ${isExtra ? 'bg-amber-600 text-white border-amber-600 shadow-sm' : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'}">
-                    🎯 Ôn Tập Thêm (AI)
-                </button>
-            `;
+                <div class="flex flex-wrap gap-1.5">
+                    ${main('review', 'Ôn hôm nay', tab === 'review')}
+                    ${main('day-' + lastDay, 'Bài học', inLesson)}
+                    ${main('vocab-bank', 'Từ vựng', tab === 'vocab-bank')}
+                    ${main('extra-practice', 'Luyện AI', tab === 'extra-practice')}
+                </div>
+                ${inLesson ? `<div class="flex flex-wrap items-center gap-1.5 mt-2">
+                    <select aria-label="Chọn tuần" onchange="pickWeek(Number(this.value))" class="mr-1 h-9 px-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                        ${weeks.map(w => `<option value="${w}" ${w === week ? 'selected' : ''}>Tuần ${w}</option>`).join('')}
+                    </select>${days}</div>` : ''}`;
+        }
+
+        // Chọn tuần: mở ngày đầu tiên chưa xong của tuần đó
+        function pickWeek(week) {
+            const list = COURSE_DATA.days.filter(d => (d.id <= 7 ? 1 : 2 + Math.floor((d.id - 8) / 6)) === week);
+            const next = list.find(d => !appState.completedDays.includes(d.id)) || list[0];
+            switchTab('day-' + next.id);
         }
 
         function renderGrammarSection(rules) {
