@@ -1,0 +1,26 @@
+{
+  "name": "Cổng Ôn Thi B1 VSTEP",
+  "short_name": "B1 VSTEP",
+  "description": "Lộ trình ôn thi B1 VSTEP: Ngữ pháp, Từ vựng IPA, SRS, AI & 4 kỹ năng cho iPhone/iPad.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

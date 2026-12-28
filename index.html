@@ -2,8 +2,16 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cổng Học Tập Cấp Tốc B1 VSTEP - Tuần 1</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="B1 VSTEP">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <title>Cổng Học Tập B1 VSTEP</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -11,6 +19,38 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #f8fafc;
             color: #0f172a;
+            -webkit-text-size-adjust: 100%;
+            padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+        }
+        /* Safe area cho iPhone (tai thỏ / Dynamic Island) & iPad */
+        header.ios-safe-header {
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-left: env(safe-area-inset-left, 0px);
+            padding-right: env(safe-area-inset-right, 0px);
+        }
+        main#main-content {
+            padding-left: max(1rem, env(safe-area-inset-left, 0px));
+            padding-right: max(1rem, env(safe-area-inset-right, 0px));
+        }
+        /* Chống Safari iPhone/iPad tự zoom khi chạm vào ô nhập liệu */
+        @media (max-width: 1024px) {
+            input[type="text"],
+            input[type="email"],
+            input[type="password"],
+            input[type="search"],
+            input[type="number"],
+            textarea,
+            select {
+                font-size: 16px !important;
+            }
+        }
+        button, a, label {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        #toast-container {
+            top: calc(1rem + env(safe-area-inset-top, 0px));
+            right: max(1rem, env(safe-area-inset-right, 0px));
         }
         /* 3D Flashcard Flip */
         .perspective-1000 { perspective: 1000px; }
@@ -27,17 +67,17 @@
         .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col pb-20">
+<body class="min-h-screen flex flex-col">
 
     <!-- Hidden Audio Element for reliable Online TTS playback -->
-    <audio id="global-tts-audio" preload="none"></audio>
+    <audio id="global-tts-audio" preload="none" playsinline></audio>
 
     <!-- Toast Container -->
-    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <div id="toast-container" class="fixed z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- Top Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-5xl mx-auto px-4 py-3">
+    <header class="ios-safe-header bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl lg:max-w-6xl mx-auto px-4 py-3">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <!-- Brand -->
                 <div class="flex items-center gap-3">
@@ -45,20 +85,20 @@
                         B1
                     </div>
                     <div>
-                        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Cổng Ôn Thi B1 VSTEP — Tuần 1</h1>
-                        <p class="text-xs text-slate-500 font-medium">Lộ trình vá nền cấp tốc • Mục tiêu 5.0–5.5/10</p>
+                        <h1 id="app-header-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Cổng Ôn Thi B1 VSTEP</h1>
+                        <p class="text-xs text-slate-500 font-medium">Lộ trình B1 • Tối ưu iPhone & iPad</p>
                     </div>
                 </div>
 
                 <!-- Right Controls: Study Timer + AI Settings -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                    <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 min-h-[40px]">
                         <span class="text-xs font-semibold text-slate-600">⏱️</span>
                         <span id="study-timer-display" class="text-xs sm:text-sm font-mono font-bold text-slate-800 w-12 text-center">25:00</span>
-                        <button id="study-timer-btn" onclick="toggleStudyTimer()" class="px-2 py-0.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition">Bắt đầu</button>
-                        <button onclick="resetStudyTimer()" title="Đặt lại đồng hồ" class="px-1.5 py-0.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-bold transition">↺</button>
+                        <button id="study-timer-btn" onclick="toggleStudyTimer()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Bắt đầu</button>
+                        <button onclick="resetStudyTimer()" title="Đặt lại đồng hồ" class="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">↺</button>
                     </div>
-                    <button onclick="openAISettingsModal()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition flex items-center gap-1.5">
+                    <button onclick="openAISettingsModal()" class="px-3 py-1.5 min-h-[40px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition flex items-center gap-1.5">
                         <span>⚙️ Cài đặt AI</span>
                     </button>
                 </div>
@@ -66,12 +106,13 @@
 
             <!-- Progress Bar & Audio Control Strip -->
             <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <!-- Progress -->
-                <div class="flex items-center gap-3 flex-1">
+                <!-- Progress + Streak -->
+                <div class="flex items-center gap-2.5 flex-1">
                     <div class="flex-1 bg-slate-100 h-2.5 rounded-full overflow-hidden">
                         <div id="overall-progress-bar" class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
                     <span id="overall-progress-text" class="text-xs font-bold text-slate-700 whitespace-nowrap">0/7 ngày</span>
+                    <span id="study-streak-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">🔥 0 ngày</span>
                 </div>
 
                 <!-- Audio Settings Bar -->
@@ -97,7 +138,7 @@
     </header>
 
     <!-- Main Content Container -->
-    <main id="main-content" class="max-w-5xl w-full mx-auto px-4 py-6 flex-1"></main>
+    <main id="main-content" class="max-w-5xl lg:max-w-6xl w-full mx-auto px-4 py-6 flex-1"></main>
 
     <div class="max-w-5xl w-full mx-auto px-4 pb-6 flex flex-wrap justify-end gap-2 text-xs font-bold">
         <button onclick="exportBackup()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700">Tải bản sao lưu</button>
@@ -650,6 +691,7 @@ Minh`
             masteredWriteWords: [],
             customQuestions: [],
             review: {},
+            studyDates: [],
             audioSource: 'online', // 'online' | 'device'
             audioAccent: 'en-US',
             audioRate: 0.9,
@@ -2011,13 +2053,58 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
         // =========================================================================
         // 12. RENDER UI SECTIONS
         // =========================================================================
+        function todayLocalISO() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function recordStudyActivity() {
+            if (!Array.isArray(appState.studyDates)) appState.studyDates = [];
+            const today = todayLocalISO();
+            if (!appState.studyDates.includes(today)) {
+                appState.studyDates.push(today);
+                if (appState.studyDates.length > 365) appState.studyDates = appState.studyDates.slice(-365);
+            }
+        }
+
+        function getStudyStreak() {
+            const dates = new Set(Array.isArray(appState.studyDates) ? appState.studyDates : []);
+            if (!dates.size) return 0;
+            let streak = 0;
+            const d = new Date();
+            const fmt = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+            if (!dates.has(fmt(d))) d.setDate(d.getDate() - 1);
+            while (dates.has(fmt(d))) {
+                streak++;
+                d.setDate(d.getDate() - 1);
+            }
+            return streak;
+        }
+
+        function updateHeaderTitle(label) {
+            const h1 = document.getElementById('app-header-title');
+            const full = label ? `Cổng Ôn Thi B1 VSTEP — ${label}` : 'Cổng Ôn Thi B1 VSTEP';
+            if (h1) h1.textContent = full;
+            document.title = full;
+        }
+
         function updateProgressUI() {
             const done = appState.completedDays.length;
             const pct = Math.round((done / COURSE_DATA.days.length) * 100);
             const bar = document.getElementById('overall-progress-bar');
             const txt = document.getElementById('overall-progress-text');
+            const streakEl = document.getElementById('study-streak-badge');
             if (bar) bar.style.width = `${pct}%`;
             if (txt) txt.textContent = `${done}/${COURSE_DATA.days.length} ngày (${pct}%)`;
+            if (streakEl) {
+                const s = getStudyStreak();
+                if (s > 0) {
+                    streakEl.textContent = `🔥 ${s} ngày`;
+                    streakEl.classList.remove('hidden');
+                } else {
+                    streakEl.classList.add('hidden');
+                }
+            }
         }
 
         function switchTab(tabId) {
@@ -2034,6 +2121,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 appState.completedDays.splice(idx, 1);
             } else {
                 appState.completedDays.push(dayId);
+                recordStudyActivity();
                 showToast(`🎉 Đã đánh dấu hoàn thành Ngày ${dayId}!`, 'success');
             }
             saveState();
@@ -2050,27 +2138,36 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             const inLesson = tab.startsWith('day-');
             if (inLesson) appState.lastDay = Number(tab.slice(4));
             const lastDay = appState.lastDay || 1;
-            const main = (id, label, active) => `<button onclick="switchTab('${id}')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap border ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}">${label}</button>`;
+            const main = (id, label, active) => `<button onclick="switchTab('${id}')" class="px-3.5 py-2 min-h-[40px] rounded-xl text-xs font-bold whitespace-nowrap border transition ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${label}</button>`;
             const week = weekOf(lastDay);
             const weeks = [...new Set(COURSE_DATA.days.map(d => weekOf(d.id)))];
             const days = COURSE_DATA.days.filter(d => weekOf(d.id) === week).map(d => {
                 const active = d.id === lastDay;
                 const done = appState.completedDays.includes(d.id);
-                const color = active ? 'bg-indigo-600 text-white border-indigo-600' : done ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-white text-slate-700 border-slate-200';
-                return `<button onclick="switchTab('day-${d.id}')" title="${escapeHtml(d.title)}" aria-label="Ngày ${d.id}${done ? ', đã xong' : ''}" class="w-9 h-9 rounded-full border text-xs font-bold ${color}">${done ? '✓' : ''}${d.id}</button>`;
+                const color = active ? 'bg-indigo-600 text-white border-indigo-600' : done ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+                return `<button onclick="switchTab('day-${d.id}')" title="${escapeHtml(d.title)}" aria-label="Ngày ${d.id}${done ? ', đã xong' : ''}" class="w-10 h-10 rounded-full border text-xs font-bold transition ${color}">${done ? '✓' : ''}${d.id}</button>`;
             }).join('');
 
-            // Khung nav chuyển sang xếp dọc 2 hàng
+            // Cập nhật tiêu đề động theo tab / tuần hiện tại
+            if (inLesson) updateHeaderTitle(`Tuần ${week}`);
+            else if (tab === 'review') updateHeaderTitle('Ôn hôm nay');
+            else if (tab === 'vocab-bank') updateHeaderTitle('Kho Từ Vựng');
+            else if (tab === 'vstep-skills') updateHeaderTitle('4 Kỹ Năng VSTEP');
+            else if (tab === 'extra-practice') updateHeaderTitle('Luyện AI');
+            else updateHeaderTitle('');
+
+            // Khung nav chuyển sang xếp dọc 2 hàng, hỗ trợ cuộn ngang mượt trên iPhone
             nav.className = 'mt-3 pb-1';
             nav.innerHTML = `
-                <div class="flex flex-wrap gap-1.5">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:flex-wrap">
                     ${main('review', 'Ôn hôm nay', tab === 'review')}
                     ${main('day-' + lastDay, 'Bài học', inLesson)}
                     ${main('vocab-bank', 'Từ vựng', tab === 'vocab-bank')}
+                    ${main('vstep-skills', '4 kỹ năng', tab === 'vstep-skills')}
                     ${main('extra-practice', 'Luyện AI', tab === 'extra-practice')}
                 </div>
                 ${inLesson ? `<div class="flex flex-wrap items-center gap-1.5 mt-2">
-                    <select aria-label="Chọn tuần" onchange="pickWeek(Number(this.value))" class="mr-1 h-9 px-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                    <select aria-label="Chọn tuần" onchange="pickWeek(Number(this.value))" class="mr-1 h-10 px-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
                         ${weeks.map(w => `<option value="${w}" ${w === week ? 'selected' : ''}>Tuần ${w}</option>`).join('')}
                     </select>${days}</div>` : ''}`;
         }
@@ -2771,6 +2868,10 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 container.innerHTML = renderAssessment() + renderReview();
             } else if (appState.activeTab === 'vocab-bank') {
                 container.innerHTML = renderVocabBank();
+            } else if (appState.activeTab === 'vstep-skills') {
+                container.innerHTML = typeof window.renderVstep4Skills === 'function'
+                    ? window.renderVstep4Skills()
+                    : '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-600">Đang tải module 4 kỹ năng VSTEP...</div>';
             } else if (appState.activeTab === 'extra-practice') {
                 container.innerHTML = renderExtraPractice();
             } else {
@@ -2793,9 +2894,14 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             renderNavTabs();
             renderMainContent();
             renderQuickChat();
+            if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
         };
     </script>
     <script src="week2.js"></script>
+    <script src="week3.js"></script>
+    <script src="vstep4skills.js"></script>
     <script src="sync.js"></script>
 </body>
 </html>
