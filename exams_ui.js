@@ -1,10 +1,12 @@
 // Giao diện Luyện Giải Đề Reading & Writing VSTEP B1 (tối ưu iPhone 1 cột & iPad 2 cột, đồng bộ qua appState.examHistory)
 (() => {
   let activeExamId = 'exam-1';
-  let examMode = 'list'; // 'list' | 'reading' | 'listening' | 'writing' | 'tips'
+  let examMode = 'list'; // 'list' | 'reading' | 'listening' | 'writing' | 'speaking' | 'tips'
+  let listFilter = 'all'; // 'all' | 'reading' | 'listening' | 'writing' | 'speaking'
   let activePassageIdx = 0;
   let activeListeningIdx = 0;
   let activeWritingIdx = 0;
+  let activeSpeakingIdx = 0;
   let mobilePane = 'passage'; // 'passage' | 'questions' (chỉ dùng trên iPhone / màn nhỏ)
   let readingFontSize = 15; // px (cho phép A- / A+)
   let reviewFilter = 'all'; // 'all' | 'wrong' | 'flagged'
@@ -15,6 +17,7 @@
   let curSubmitted = {};  // { [passageId]: true }
   let curOnlyWrong = {};  // { [passageId]: [qNum, ...] }
   let showLisTranscript = {}; // { [qKey]: bool }
+  let showSpkSample = {}; // { [key]: bool }
 
   // Timer
   let examTimerInterval = null;
@@ -32,11 +35,12 @@
 
   function ensureHistory() {
     if (!appState.examHistory || typeof appState.examHistory !== 'object') {
-      appState.examHistory = { reading: {}, listening: {}, writing: {} };
+      appState.examHistory = { reading: {}, listening: {}, writing: {}, speaking: {} };
     }
     if (!appState.examHistory.reading) appState.examHistory.reading = {};
     if (!appState.examHistory.listening) appState.examHistory.listening = {};
     if (!appState.examHistory.writing) appState.examHistory.writing = {};
+    if (!appState.examHistory.speaking) appState.examHistory.speaking = {};
   }
 
   function countWords(text) {
@@ -101,18 +105,39 @@
       return `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-600">Chưa có dữ liệu đề thi.</div>`;
     }
 
+    const filtered = exams.filter(e => {
+      if (listFilter === 'reading') return (e.passages || []).length > 0;
+      if (listFilter === 'listening') return (e.listening || []).length > 0;
+      if (listFilter === 'writing') return (e.writing || []).length > 0;
+      if (listFilter === 'speaking') return (e.speaking || []).length > 0;
+      return true;
+    });
+    const filterTabs = [
+      ['all', `Tất cả (${exams.length})`],
+      ['reading', `📖 Reading (${exams.filter(e => (e.passages || []).length).length})`],
+      ['listening', `🎧 Listening (${exams.filter(e => (e.listening || []).length).length})`],
+      ['writing', `✍️ Writing (${exams.filter(e => (e.writing || []).length).length})`],
+      ['speaking', `🎤 Speaking (${exams.filter(e => (e.speaking || []).length).length})`]
+    ];
+
     return `
       <div class="space-y-4 animate-fade-in">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📝 Luyện Giải Đề VSTEP (Reading • Listening • Writing)</h2>
-          <p class="text-xs text-slate-500 mt-1">Gồm ${exams.length} bộ đề kèm đáp án, giải thích chi tiết, từ vựng IPA, audio Google Drive & mẹo nhớ.</p>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📝 Luyện Giải Đề VSTEP (4 Kỹ Năng)</h2>
+            <p class="text-xs text-slate-500 mt-1">Gồm ${exams.length} bộ đề kèm đáp án, giải thích chi tiết, bài mẫu, audio Drive & mẹo nhớ.</p>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:flex-wrap">
+            ${filterTabs.map(([id, lbl]) => `<button onclick="window.examSetListFilter('${id}')" class="px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold whitespace-nowrap border transition ${listFilter === id ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">${lbl}</button>`).join('')}
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          ${exams.map(exam => {
+          ${filtered.map(exam => {
             const passages = exam.passages || [];
             const listenings = exam.listening || [];
             const writings = exam.writing || [];
+            const speakings = exam.speaking || [];
             const pDone = passages.filter(p => appState.examHistory.reading[p.id]).length;
             const totalCorrect = passages.reduce((acc, p) => acc + (appState.examHistory.reading[p.id]?.bestCorrect || 0), 0);
             const totalQs = passages.reduce((acc, p) => acc + p.questions.length, 0);
@@ -125,6 +150,9 @@
             if (passages.length) statParts.push(`${pDone}/${passages.length} đọc`);
             if (listenings.length) statParts.push(`${lDone}/${listenings.length} nghe`);
             if (writings.length) statParts.push(`${wDone}/${writings.length} viết`);
+            if (speakings.length) statParts.push(`${speakings.length} nói`);
+
+            const btnCount = [listenings.length, passages.length, writings.length, speakings.length].filter(Boolean).length;
 
             return `
               <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
@@ -141,10 +169,11 @@
                   </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
-                  ${listenings.length ? `<button onclick="window.examOpen('${exam.id}', 'listening', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition ${!passages.length && !writings.length ? 'col-span-2' : ''}">🎧 Giải Listening</button>` : ''}
-                  ${passages.length ? `<button onclick="window.examOpen('${exam.id}', 'reading', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition ${!listenings.length && !writings.length ? 'col-span-2' : ''}">📖 Giải Reading</button>` : ''}
-                  ${writings.length ? `<button onclick="window.examOpen('${exam.id}', 'writing', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">✍️ Giải Writing</button>` : ''}
-                  <button onclick="window.examOpen('${exam.id}', 'tips', 0)" class="col-span-2 px-3 py-2 min-h-[40px] rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">💡 Mẹo nhớ hay & Bản đồ bẫy Paraphrase</button>
+                  ${listenings.length ? `<button onclick="window.examOpen('${exam.id}', 'listening', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition ${btnCount === 1 ? 'col-span-2' : ''}">🎧 Giải Listening</button>` : ''}
+                  ${passages.length ? `<button onclick="window.examOpen('${exam.id}', 'reading', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition ${btnCount === 1 ? 'col-span-2' : ''}">📖 Giải Reading</button>` : ''}
+                  ${writings.length ? `<button onclick="window.examOpen('${exam.id}', 'writing', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition ${btnCount === 1 ? 'col-span-2' : ''}">✍️ Giải Writing</button>` : ''}
+                  ${speakings.length ? `<button onclick="window.examOpen('${exam.id}', 'speaking', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition ${btnCount === 1 ? 'col-span-2' : ''}">🎤 Giải Speaking</button>` : ''}
+                  <button onclick="window.examOpen('${exam.id}', 'tips', 0)" class="col-span-2 px-3 py-2 min-h-[40px] rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">💡 Mẹo nhớ hay & Từ vựng tủ</button>
                 </div>
               </div>
             `;
@@ -532,6 +561,92 @@
     `;
   }
 
+  function renderSpeaking() {
+    ensureHistory();
+    const exam = getExams().find(e => e.id === activeExamId) || getExams()[0];
+    const speakings = exam?.speaking || [];
+    if (!exam || !speakings.length) return renderList();
+    const s = speakings[activeSpeakingIdx] || speakings[0];
+    const noteKey = `${exam.id}-${s.part}`;
+    const note = appState.examHistory.speaking[noteKey] || '';
+    const sampleVisible = !!showSpkSample[noteKey];
+
+    return `
+      <div class="space-y-4 animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <button onclick="window.examBackToList()" class="px-3 py-2 min-h-[40px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">← Danh sách đề</button>
+              <span class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(exam.title)} — Speaking</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 min-h-[40px]">
+              <span class="text-xs">⏱️</span>
+              <span id="exam-timer-val" class="font-mono text-xs sm:text-sm font-bold text-slate-800 w-12 text-center">${formatMMSS(examTimerLeft)}</span>
+              <button id="exam-timer-btn" onclick="window.examToggleTimer()" class="px-2.5 py-1 rounded-lg bg-purple-600 text-white text-xs font-bold">${examTimerRunning ? 'Tạm dừng' : 'Bắt đầu'}</button>
+              ${s.prepSec ? `<button onclick="window.examResetTimer(${Math.round(s.prepSec/60)})" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-bold">CB ${s.prepSec}s</button>` : ''}
+              <button onclick="window.examResetTimer(${Math.round(s.talkSec/60)})" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">Nói ${Math.round(s.talkSec/60)}p</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${speakings.map((sp, idx) => `<button onclick="window.examPickSpeaking(${idx})" class="px-3.5 py-2 min-h-[40px] rounded-xl text-xs font-bold border transition ${idx === activeSpeakingIdx ? 'bg-purple-600 text-white border-purple-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${escapeHtml(sp.part)}</button>`).join('')}
+            ${(exam.writing || []).length ? `<button onclick="window.examOpen('${exam.id}', 'writing', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">✍️ Writing</button>` : ''}
+            <button onclick="window.examOpen('${exam.id}', 'tips', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">💡 Từ vựng tủ</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[11px] font-bold">${escapeHtml(s.part)} • Gợi ý: ${Math.round(s.talkSec/60)} phút</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(s.title)}</h3>
+              ${s.tip ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed"><b>💡 Mẹo giải:</b> ${escapeHtml(s.tip)}</div>` : ''}
+            </div>
+
+            ${s.items && s.items.length ? `
+              <div class="space-y-2.5">
+                ${s.items.map((it, idx) => {
+                  const ik = `${noteKey}-q${idx}`;
+                  const open = !!showSpkSample[ik];
+                  return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
+                      <p class="text-sm font-bold text-slate-900">${escapeHtml(it.q)}</p>
+                      ${it.keywords ? `<p class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg inline-block">Từ khóa: ${escapeHtml(it.keywords)}</p>` : ''}
+                      <div class="flex flex-wrap gap-2">
+                        <button onclick="window.examToggleSpkSample('${ik}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">${open ? 'Ẩn câu mẫu' : '📄 Xem câu mẫu'}</button>
+                        ${it.answer ? `<button data-say="${escapeHtml(it.answer)}" onclick="speakText(this.dataset.say)" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold">🔊 Nghe mẫu</button>` : ''}
+                      </div>
+                      ${open && it.answer ? `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3">${escapeHtml(it.answer)}</p>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="window.examToggleSpkSample('${noteKey}')" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-bold">${sampleVisible ? 'Ẩn bài nói mẫu' : '📄 Xem bài nói mẫu hoàn chỉnh'}</button>
+                  ${s.sample ? `<button data-say="${escapeHtml(s.sample)}" onclick="speakText(this.dataset.say)" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">🔊 Nghe bài mẫu</button>` : ''}
+                </div>
+                ${sampleVisible && s.sample ? `<div class="text-sm text-slate-800 whitespace-pre-line leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-200">${escapeHtml(s.sample)}</div>` : ''}
+                ${sampleVisible && s.followUp && s.followUp.length ? `
+                  <div class="pt-2 border-t border-slate-100 space-y-2">
+                    <div class="text-xs font-extrabold text-slate-800">Câu hỏi mở rộng (Follow-up Questions):</div>
+                    ${s.followUp.map(fu => `<p class="text-xs text-slate-700 leading-relaxed bg-purple-50/50 border border-purple-100 rounded-xl p-2.5">${escapeHtml(fu)}</p>`).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `}
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 vstep-sticky-panel">
+            <label for="exam-spk-note" class="block text-sm font-extrabold text-slate-900">Ghi chú ý chính / Từ khóa của bạn (tự lưu)</label>
+            <textarea id="exam-spk-note" rows="10" oninput="window.examOnSpkNote('${noteKey}', this.value)" placeholder="Ghi nhanh 3–4 ý chính, từ nối, ví dụ rồi bấm Bắt đầu để tập nói thành tiếng..." class="w-full rounded-xl border-2 border-slate-300 focus:border-purple-500 p-3.5 text-base leading-relaxed outline-none">${escapeHtml(note)}</textarea>
+            <p class="text-[11px] text-slate-500">Mẹo: Tập nói trôi chảy theo đúng khung thời gian, sau đó mới mở bài mẫu để so sánh cách dùng từ nối & collocations.</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderTips() {
     const exam = getExams().find(e => e.id === activeExamId) || getExams()[0];
     if (!exam || !exam.tips) return renderList();
@@ -548,12 +663,13 @@
             ${(exam.listening || []).length ? `<button onclick="window.examOpen('${exam.id}', 'listening', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-sky-600 text-white text-xs font-bold">🎧 Listening</button>` : ''}
             ${(exam.passages || []).length ? `<button onclick="window.examOpen('${exam.id}', 'reading', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-indigo-600 text-white text-xs font-bold">📖 Reading</button>` : ''}
             ${(exam.writing || []).length ? `<button onclick="window.examOpen('${exam.id}', 'writing', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-emerald-600 text-white text-xs font-bold">✍️ Writing</button>` : ''}
+            ${(exam.speaking || []).length ? `<button onclick="window.examOpen('${exam.id}', 'speaking', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-purple-600 text-white text-xs font-bold">🎤 Speaking</button>` : ''}
           </div>
         </div>
 
         ${t.vocabMnemonics.length ? `
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-            <h3 class="text-base font-extrabold text-slate-900">1. Mẹo chiết tự & liên tưởng hình ảnh (Từ vựng khó)</h3>
+            <h3 class="text-base font-extrabold text-slate-900">1. Mẹo chiết tự & Từ vựng tủ</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               ${t.vocabMnemonics.map(m => `
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-1">
@@ -603,6 +719,7 @@
     if (examMode === 'reading') return renderReading();
     if (examMode === 'listening') return renderListening();
     if (examMode === 'writing') return renderWriting();
+    if (examMode === 'speaking') return renderSpeaking();
     if (examMode === 'tips') return renderTips();
     return renderList();
   };
@@ -619,6 +736,10 @@
     } else if (mode === 'listening') {
       activeListeningIdx = idx;
       examTimerLeft = 10 * 60;
+    } else if (mode === 'speaking') {
+      activeSpeakingIdx = idx;
+      const exam = getExams().find(e => e.id === examId);
+      examTimerLeft = exam?.speaking?.[idx]?.talkSec || 180;
     } else if (mode === 'writing') {
       activeWritingIdx = idx;
       const exam = getExams().find(e => e.id === examId);
@@ -825,5 +946,31 @@
     curSubmitted[lId] = false;
     reviewFilter = 'all';
     renderMainContent();
+  };
+
+  window.examSetListFilter = (f) => {
+    listFilter = f;
+    renderMainContent();
+  };
+
+  window.examPickSpeaking = (idx) => {
+    stopExamTimer();
+    activeSpeakingIdx = idx;
+    const exam = getExams().find(e => e.id === activeExamId);
+    examTimerLeft = exam?.speaking?.[idx]?.talkSec || 180;
+    renderMainContent();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.examToggleSpkSample = (key) => {
+    showSpkSample[key] = !showSpkSample[key];
+    renderMainContent();
+  };
+
+  window.examOnSpkNote = (key, val) => {
+    ensureHistory();
+    appState.examHistory.speaking[key] = val;
+    if (typeof recordStudyActivity === 'function') recordStudyActivity();
+    saveState();
   };
 })();

@@ -1,4 +1,4 @@
-// Dữ liệu Bộ đề thi VSTEP B1 (Reading, Listening & Writing — kèm đáp án, giải thích, bài mẫu & mẹo nhớ)
+// Dữ liệu Bộ đề thi VSTEP B1 (Reading, Listening, Writing & Speaking — kèm đáp án, giải thích, bài mẫu & mẹo nhớ)
 window.VSTEP_MOCK_EXAMS = [
   {
     "id": "exam-1",
@@ -3134,6 +3134,1200 @@ window.VSTEP_MOCK_EXAMS = [
         "Mẹo câu Main Purpose (Reading Q10): Tìm mẫu số chung lặp ở cả 4 đoạn (khó khăn + \"but\" + phần thưởng/ý nghĩa)."
       ],
       "writingFormulas": []
+    }
+  },
+  {
+    "id": "exam-07-11-2026",
+    "title": "Đề thi 07.11.2026",
+    "subtitle": "Writing: Thư xin lỗi giảng viên/người hướng dẫn & Student Stress | Speaking Part 1–2–3",
+    "passages": [],
+    "listening": [],
+    "writing": [
+      {
+        "title": "Thư xin lỗi giảng viên/người hướng dẫn (Apology Email)",
+        "task": "Task 1",
+        "minWords": 120,
+        "minutes": 20,
+        "prompt": "You should spend about 20 minutes on this task.\nYou received a letter from your supervisor, Mr. John. Read part of his letter below.\nWrite a letter responding to Mr. John. You should write at least 120 words. You do not need to include your name or address.",
+        "outline": [
+          "Công thức nhớ nhanh Thư Xin Lỗi Formal (Mô hình A - R - N - C)",
+          "A — Apologize — Chào + Xin lỗi trực tiếp — Dear Mr. [Name], I am writing this email to sincerely apologize for [V-ing / danh từ]. I am truly sorry for any inconvenience this delay may have caused you.",
+          "R — Reason — Nêu lý do khách quan — The main reason for this delay is that I experienced an unexpected technical issue... (Máy tính hỏng → mang sửa → mất dữ liệu → vừa lấy lại được).",
+          "N — New deadline — Đề xuất hạn mới + Cam kết — Therefore, I would like to ask if I could submit the final work by [ngày/thứ cụ thể]. I assure you that this situation will not happen again.",
+          "C — Closing — Cảm ơn + Ký tên — Thank you for your patience and understanding. / Yours sincerely,"
+        ],
+        "vocab": [],
+        "sample": "B2 — ~145 từ)\n\nDear Mr. John,\n\nI am writing this email to sincerely apologize for the late submission of my assignment. I understand that deadlines are crucial, and I am truly sorry for any inconvenience this delay may have caused you.\n\nThe main reason for this delay is that I experienced an unexpected technical issue two days ago. My laptop suddenly broke down, and I lost a significant portion of the data I had prepared for the project. I immediately took my computer to a repair shop to recover the lost files, which took more time than I expected.\n\nFortunately, the data has now been recovered, and I am currently focusing all my efforts on completing the task. Therefore, I would like to ask if I could submit the final work to you by this Sunday, June 7th.\n\nI assure you that this situation will not happen again, and I greatly appreciate your understanding and patience.\n\nYours sincerely,",
+        "analysis": "PHÂN TÍCH ĐỀ & BẪY CẦN TRÁNH (TASK 1 — TỐI THIỂU 120 TỪ)\n• Người nhận: Mr. John (supervisor — người hướng dẫn/cấp trên) → Văn phong TRANG TRỌNG (Formal).\n• Nguyên tắc sống còn Formal: TUYỆT ĐỐI KHÔNG viết tắt (dùng 'I am', 'cannot', 'will not' thay vì 'I'm', 'can't', 'won't'). Chào 'Dear Mr. John,' và kết 'Yours sincerely,' hoặc 'Best regards,'.\n• 3 ý bắt buộc (Checklist): (1) Xin lỗi nộp bài trễ → (2) Giải thích lý do (máy tính hỏng/mất dữ liệu) → (3) Đề xuất hạn nộp mới cụ thể.\n• CẢNH BÁO LỖI KINH ĐIỂN TRONG GHI CHÚ LỚP: Trong dàn bài gốc ghi nhầm 'any conveniences' (sự tiện lợi)! Phải sửa thành 'any INCONVENIENCE' (sự bất tiện — danh từ không đếm được, không thêm 's').",
+        "id": "e07-11-2026-w1"
+      },
+      {
+        "title": "Student Stress (Dạng Causes & Solutions)",
+        "task": "Task 2",
+        "minWords": 250,
+        "minutes": 40,
+        "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic.\nNowadays, students experience a high level of stress. Some people believe that schools and teachers should take measures to help students cope with/deal with/ solve stress.\nWrite an essay to discuss the causes of student stress and suggest possible solutions.\nGive reasons for your answer and include relevant examples from your knowledge or experience.",
+        "outline": [],
+        "vocab": [],
+        "sample": "Nowadays, many students experience high levels of stress in their daily lives. The following essay will discuss some causes of this problem and suggest possible solutions.\n\nThere are three main reasons why students experience a high level of stress nowadays. First, students have to deal with too much schoolwork. Schools often give them a lot of homework and many exams every month. As a result, students do not have enough time to relax or get enough sleep, which makes them feel tired and stressed. Second, parents' high expectations can put pressure on students. Many parents want their children to get good grades, so they ask them to attend extra classes and study until late at night. Consequently, students may feel worried about getting bad grades and making their parents unhappy. Finally, poor time management is another cause of student stress. Some students do not plan their study time carefully and often leave their homework until the last minute. Therefore, they have to finish many tasks in a short time, which makes them feel stressed.\n\nTo solve student stress, there are three effective solutions. First, schools and teachers should reduce the amount of homework and avoid giving students too many exams in one month. This allows students to have more free time to relax and get enough sleep. Second, parents should understand their children's abilities and avoid putting too much pressure on them. Instead of only focusing on high grades, they should encourage their children and give them emotional support. Finally, students should learn how to manage their time effectively. For example, they should make a daily study plan and finish their homework early instead of waiting until the last minute. By doing these things, students can reduce their stress and have a healthier study life.\n\nIn conclusion, student stress is mainly caused by too much schoolwork, high expectations from parents, and poor time management. To solve this problem, schools should reduce students' workload, parents should provide more support, and students should manage their time better.\n\nNowadays, academic stress has become a growing concern among students. This problem largely stems from excessive schoolwork and students' poor time-management skills. This essay will analyze these causes and suggest some practical solutions.\n\nTo begin with, student stress comes from two main causes. Primarily, heavy schoolwork and frequent tests make students feel exhausted. Schools are often under pressure to achieve high academic results and maintain their reputation. To meet these expectations, teachers assign additional exercises to reinforce students' knowledge and use regular tests to monitor their progress. However, an excessive workload leaves students with little time for rest or extracurricular activities, which can lead to physical exhaustion and mental stress. Another major cause is students' poor time management. This is partly because schools tend to prioritise academic performance over practical life skills, leaving students with little guidance on how to organise their schedules and prioritise tasks. Consequently, many students often delay their homework and exam preparation until deadlines approach, forcing them to handle several tasks simultaneously. This creates unnecessary pressure and makes them feel overwhelmed.\n\nTo effectively solve these issues, solutions should be implemented at all levels. First, rather than assigning excessive homework, teachers should focus on meaningful exercises that reinforce key knowledge. They should also spread examinations more evenly throughout the academic year, giving students sufficient time to prepare and recover. At the same time, students should develop better time-management skills to reduce their stress. They can create a weekly study timetable, divide large assignments into smaller tasks, and set clear priorities. These simple habits can help students meet deadlines without sacrificing their rest.\n\nIn conclusion, excessive academic demands from schools and students' poor time-management skills are two major causes of student stress. However, by balancing academic workloads and helping students manage their time more efficiently, schools and individuals can create a healthier and more supportive learning environment.",
+        "analysis": "",
+        "id": "e07-11-2026-w2"
+      }
+    ],
+    "speaking": [
+      {
+        "part": "Part 1",
+        "title": "Library & Colors (Công thức A – R – E)",
+        "prepSec": 0,
+        "talkSec": 180,
+        "tip": "Mẹo trả lời Part 1 không bị cụt ý: A (Answer trực tiếp) + R (Reason dùng because) + E (Extra detail mở rộng Where/Who/Example). Mỗi câu chỉ cần 2–3 câu ngắn gọn, trôi chảy.",
+        "items": [
+          {
+            "q": "Library Q1: How often do you go to the library?",
+            "answer": "I usually go to the library two or three times a month, depending on my schedule. I often visit the library near my university because it is very quiet and convenient. Mostly, I go there alone to focus on my study.",
+            "keywords": "2-3 times/month • near uni • alone to focus"
+          },
+          {
+            "q": "Library Q2: What do you usually do when you are in a library?",
+            "answer": "When I am in a library, I usually read books and prepare for my exams. I especially like reading English books to improve my vocabulary. Sometimes, I also search for information for my assignments.",
+            "keywords": "read English books • prepare for exams • search info"
+          },
+          {
+            "q": "Library Q3: What do you like most about libraries?",
+            "answer": "What I like most about libraries is the quiet atmosphere. It helps me concentrate on my work without distractions. Besides, there are many useful books so I can learn new things easily.",
+            "keywords": "quiet atmosphere • concentrate • no distractions"
+          },
+          {
+            "q": "Colors Q1: What is your favourite colour?",
+            "answer": "My favourite colour is blue because it makes me feel calm and relaxed. It also reminds me of the sky and the ocean, which I find very beautiful.",
+            "keywords": "blue • calm & relaxed • sky & ocean"
+          },
+          {
+            "q": "Colors Q2: Do you often choose clothes based on colours?",
+            "answer": "Yes, I do. I usually choose neutral colours like black, white, or grey because they are very easy to match with other clothes. Wearing suitable colours also makes me feel more confident.",
+            "keywords": "neutral colors • easy to match • confident"
+          },
+          {
+            "q": "Colors Q3: Do you think colours affect your mood? How?",
+            "answer": "Yes, definitely. Bright colours like yellow or orange can make me feel happy and energetic. On the other hand, blue or green helps me relax, while dark colours sometimes make me feel tired.",
+            "keywords": "bright = energetic • blue/green = relaxed"
+          }
+        ],
+        "sample": ""
+      },
+      {
+        "part": "Part 2",
+        "title": "Giúp đồng nghiệp giảm stress (Drawing / Growing plants / Keeping a pet)",
+        "prepSec": 60,
+        "talkSec": 180,
+        "tip": "Chiến thuật chọn nhanh: Mẹo giải Part 2 (Công thức 1 CHỌN – 2 BỎ theo bộ tiêu chí 3C: Cost – Convenience – Calming/Helpful): Chọn phương án có nhiều ý dễ nói nhất (Drawing = rẻ, dễ làm, không cần không gian) và chê 2 phương án kia (Pet = tốn tiền + tốn thời gian; Plants = khó chăm cho người mới, thiếu chỗ ở chung cư).",
+        "items": [],
+        "sample": "Mở bài (Nêu tình huống & chọn ngay): My colleague is feeling stressed at work, and there are three options to help him reduce stress: drawing, growing plants, and keeping a pet. In my opinion, drawing is the best choice for several reasons.\n\nLý do chọn Drawing (3 điểm cộng): First of all, it is very easy to do because it does not require any special skills or preparation, so he can start right away. Second, drawing is a great way to relieve stress because it helps him unwind, clear his mind, and recharge his batteries after a long working day. On top of that, it is affordable, so he can easily maintain this habit in the long run.\n\nLoại 2 phương án còn lại: On the other hand, I do not choose keeping a pet because it is quite time-consuming and expensive. He would have to spend a lot of money and time taking care of it, which could disrupt his daily schedule. Similarly, growing plants is not a good option because it can be difficult for beginners, and he might not have enough space if he lives in a small apartment.\n\nKết bài: In short, drawing is the most suitable way for my colleague to relieve stress."
+      },
+      {
+        "part": "Part 3",
+        "title": "Ways to reduce crime (Giảm tội phạm)",
+        "prepSec": 60,
+        "talkSec": 240,
+        "tip": "Công thức nhớ nhánh: Mẹo nhớ khung Part 3 (Khung 1 + 3 + 1): Mở câu topic → Nói lần lượt 3 nhánh có sẵn trên màn hình (Security cameras → Stricter punishments → Public education) → Thêm 1 ý tự nghĩ 'In my opinion...' (Create more jobs / Reduce poverty) → Chốt 1 câu kết.",
+        "items": [],
+        "sample": "In my opinion, there are several effective ways to reduce crime in society.\n\nFirst, installing security cameras is a great solution. Cameras can scare criminals away because they know they are being watched, and they also help the police catch criminals faster.\n\nSecond, the government should apply stricter punishments. When fines are heavier or prison sentences are longer, people will think twice before breaking the law.\n\nThird, public education and awareness are very important. Schools and communities should teach people, especially young people, about laws and how to distinguish right from wrong.\n\nFinally, I think another good way is to create more jobs and reduce poverty. When people have stable jobs and enough money to live, they will not need to commit crimes to survive.\n\nIn conclusion, combining these solutions can effectively reduce crime rates.",
+        "followUp": [
+          "1. Have you ever seen or experienced a crime? Fortunately, I have never been a victim of a serious crime. However, last year I witnessed a motorbike theft on the street while waiting for my friend. It happened so fast that everyone there was shocked.",
+          "2. Are there many crimes in your city? Generally, my city is quite safe. However, minor crimes such as pickpocketing or purse-snatching still happen occasionally, especially in crowded places or dark alleys at night.",
+          "3. What do you think are the causes of crime? I think there are two main causes. First, poverty and unemployment push some people to steal to survive. Second, a lack of education prevents people from understanding the law and the consequences of their actions."
+        ]
+      }
+    ],
+    "tips": {
+      "vocabMnemonics": [
+        {
+          "word": "sincerely apologize for any inconvenience",
+          "meaning": "chân thành xin lỗi vì mọi bất tiện",
+          "trick": "Writing Task 1 (Thư xin lỗi)",
+          "phrase": ""
+        },
+        {
+          "word": "excessive workload / academic pressure",
+          "meaning": "khối lượng bài quá tải / áp lực học tập",
+          "trick": "Writing Task 2 (Student stress)",
+          "phrase": ""
+        },
+        {
+          "word": "emotional support / set clear priorities",
+          "meaning": "hỗ trợ tinh thần / đặt thứ tự ưu tiên rõ ràng",
+          "trick": "Writing Task 2 (Giải pháp)",
+          "phrase": ""
+        },
+        {
+          "word": "clear my mind / recharge my batteries",
+          "meaning": "thư giãn đầu óc / nạp lại năng lượng",
+          "trick": "Speaking Part 2 (Dùng cho MỌI chủ đề giải trí!)",
+          "phrase": ""
+        },
+        {
+          "word": "time-consuming / affordable",
+          "meaning": "tốn thời gian / giá phải chăng",
+          "trick": "Speaking Part 2 (Cặp từ so sánh vạn năng)",
+          "phrase": ""
+        },
+        {
+          "word": "think twice before breaking the law",
+          "meaning": "suy nghĩ kỹ trước khi phạm luật",
+          "trick": "Speaking Part 3 (Crime)",
+          "phrase": ""
+        },
+        {
+          "word": "pickpocketing / purse-snatching",
+          "meaning": "móc túi / cướp giật túi xách",
+          "trick": "Speaking Part 3 Follow-up",
+          "phrase": ""
+        }
+      ],
+      "paraphraseMap": [],
+      "readingFormulas": [],
+      "writingFormulas": [
+        "Công thức nhớ nhanh Thư Xin Lỗi Formal (Mô hình A - R - N - C)",
+        "A — Apologize — Chào + Xin lỗi trực tiếp — Dear Mr. [Name], I am writing this email to sincerely apologize for [V-ing / danh từ]. I am truly sorry for any inconvenience this delay may have caused you.",
+        "R — Reason — Nêu lý do khách quan — The main reason for this delay is that I experienced an unexpected technical issue... (Máy tính hỏng → mang sửa → mất dữ liệu → vừa lấy lại được).",
+        "N — New deadline — Đề xuất hạn mới + Cam kết — Therefore, I would like to ask if I could submit the final work by [ngày/thứ cụ thể]. I assure you that this situation will not happen again.",
+        "C — Closing — Cảm ơn + Ký tên — Thank you for your patience and understanding. / Yours sincerely,"
+      ]
+    }
+  },
+  {
+    "id": "exam-14-11-2026",
+    "title": "Đề thi 14.11.2026",
+    "subtitle": "Writing: Thư trả lời bạn thân Anna về tiệc họp lớp & Buying Local Food | Speaking Part 1–2–3",
+    "passages": [],
+    "listening": [],
+    "writing": [
+      {
+        "title": "Thư trả lời bạn thân Anna về tiệc họp lớp (Informal Letter)",
+        "task": "Task 1",
+        "minWords": 120,
+        "minutes": 20,
+        "prompt": "You are organizing a party for your old college friends. You have received a letter from one of your friends, Anna, asking for more information about the event.\nWrite a letter responding to your friend. In your letter, you should:\nTell your friend who will be attending the party.\nSuggest some activities or games for everyone to enjoy.\nConfirm the time and location of the party.\nExplain whether guests can bring their own food or drinks.\nYou should write at least 120 words. You do not need to include your name or address.\nViết cho Anna - friend => Informal\nMục đích: chia sẻ thông tin về party\n*party: gathering, event, program\nExercise 1: Điền từ thích hợp vào chỗ trống.\nWord bank: classmates – karaoke – snacks – memories – drinks\nI'm inviting all our former __________ to the party. (classmates)\nWe can sing __________ and play some fun games. (Karaoke)\nI'll prepare some __________ such as sandwiches and chips. (snacks)\nIt will be a great chance to share old __________. (memories)",
+        "outline": [],
+        "vocab": [
+          {
+            "phrase": "Bài tập",
+            "meaning": "Đáp án chuẩn — Giải thích ngữ pháp & Mẹo nhớ"
+          },
+          {
+            "phrase": "Ex 1 - Câu 1",
+            "meaning": "classmates — former classmates = bạn học cũ (former = trước đây)"
+          },
+          {
+            "phrase": "Ex 1 - Câu 2",
+            "meaning": "karaoke — Cụm cố định (collocation): sing karaoke"
+          },
+          {
+            "phrase": "Ex 1 - Câu 3",
+            "meaning": "snacks — sandwiches and chips là ví dụ của đồ ăn nhẹ (snacks)"
+          },
+          {
+            "phrase": "Ex 1 - Câu 4",
+            "meaning": "memories — Cụm cố định: share old memories = ôn lại kỷ niệm xưa"
+          },
+          {
+            "phrase": "Ex 1 - Câu 5",
+            "meaning": "drinks — bring your favourite drinks = mang đồ uống yêu thích"
+          },
+          {
+            "phrase": "Ex 2 - Câu 1",
+            "meaning": "I'm planning to invite all our old classmates. — Cấu trúc: be planning to + V-inf (đang dự định làm gì)"
+          },
+          {
+            "phrase": "Ex 2 - Câu 2",
+            "meaning": "It would be fun to sing karaoke. — Cấu trúc gợi ý lịch sự/tự nhiên: It would be fun to + V-inf"
+          },
+          {
+            "phrase": "Ex 2 - Câu 3",
+            "meaning": "The party will take place on Saturday. — take place = diễn ra; trước thứ trong tuần luôn dùng giới từ ON"
+          },
+          {
+            "phrase": "Ex 2 - Câu 4",
+            "meaning": "You are welcome to bring some drinks. — be welcome to + V-inf = cứ tự nhiên/thoải mái làm gì"
+          }
+        ],
+        "sample": "Hi Anna,\n\nHow's it going? I'm so excited about our college reunion party, and I'd love to share all the details with you.\n\nFirst, I'm planning to invite all our old classmates, and some of our favorite lecturers will also join us. There will be around 25 people at the gathering, so it's going to be really lively!\n\nAs for activities, I think it would be fun to sing karaoke, play some party games, and take lots of photos together. Moreover, this will be a great chance for everyone to catch up and share old memories after all these years.\n\nThe party will take place at 6:00 p.m. on Sunday, November 15th, at my house. I chose my place because it's spacious, comfortable, and private.\n\nYou don't have to bring anything because I'll prepare all the main dishes, snacks, and soft drinks. However, you're welcome to bring your favorite drinks if you like.\n\nLet me know if you need anything else. I can't wait to see you there!\n\nLove,",
+        "analysis": "PHÂN TÍCH ĐỀ & MẸO NHỚ VĂN PHONG THÂN MẬT (INFORMAL — TỐI THIỂU 120 TỪ)\n• Người nhận: Anna (bạn học cũ đại học) → Văn phong THÂN MẬT (Informal): ĐƯỢC dùng viết tắt (I'm, I'd, we'll, don't), chào 'Hi Anna,' và kết 'Love,' hoặc 'See you soon,'.\n• Checklist 4 ý bắt buộc (Nhớ mẹo W-A-T-F): (1) Who (Ai tham dự) → (2) Activities (Trò chơi/hoạt động) → (3) Time & Location (Giờ & địa điểm) → (4) Food/Drinks (Khách có cần mang đồ ăn/uống không).\n• Mẹo paraphrase từ 'party': Dùng luân phiên 'gathering' (buổi tụ họp), 'event' (sự kiện), 'reunion' (buổi họp lớp) để không bị lặp từ 'party' quá 3 lần.\nGiải chi tiết Bài tập bổ trợ Task 1 (Exercises 1 & 2)",
+        "id": "e14-11-2026-w1"
+      },
+      {
+        "title": "Buying Local Food (Dạng Advantages & Disadvantages)",
+        "task": "Task 2",
+        "minWords": 250,
+        "minutes": 40,
+        "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic.\nWrite an essay to discuss the advantages and disadvantages of buying local food.\nGive reasons for your answer and include relevant examples from your knowledge or experience.\nYou should write at least 250 words. Your response will be evaluated in terms of Task fulfillment, Organization, Vocabulary, and Grammar.",
+        "outline": [
+          "SƠ ĐỒ NHỚ Ý NHANH (QUY TẮC 3(+) vs 2(-) — CHỮ CÁI 'F-E-S vs P-V') / • 3 Lợi ích — F - E - S: (1) Fresher (Tươi hơn, ít vận chuyển, ít chất bảo quản) → (2) Environment (Bảo vệ môi trường, giảm xăng dầu & khí thải carbon emissions) → (3) Support local farmers (Tăng thu nhập nông dân, phát triển kinh tế địa phương). / • 2 Bất lợi — P - V: (1) Price (Giá đắt hơn vì nông trại nhỏ không có lợi thế kinh tế theo quy mô 'economies of scale') → (2) Variety (Ít đa dạng vì phụ thuộc vùng miền và mùa vụ 'seasonal availability' — VD xứ lạnh phải nhập trái cây nhiệt đới).",
+          "Giải chi tiết Bài tập bổ trợ Task 2 (Exercises 1 & 2)",
+          "Bài tập — Đáp án chuẩn — Giải thích & Mẹo nhớ",
+          "Ex 1 (Vocab) — 1. income — 2. emissions — 3. fresher — 4. economies of scale — 5. variety — 6. seasonal — Nhớ cặp cố định: increase income, carbon emissions, economies of scale (lợi thế quy mô), limited variety, seasonal availability.",
+          "Ex 2 - Câu 1 (SINCE) — Since local food travels shorter distances, it may be fresher. — Since = Because (Bởi vì). Đứng đầu câu nhớ có dấu phẩy ngăn cách 2 mệnh đề.",
+          "Ex 2 - Câu 2 (ALLOW) — Buying local products allows farmers to earn more money. — Cấu trúc ăn điểm B1/B2: allow + O + to V (giúp ai có thể làm gì).",
+          "Ex 2 - Câu 3 (AS A RESULT) — Small farms have higher production costs. As a result, their products may be more expensive. — As a result, + S + V (Kết quả là...). Luôn có dấu phẩy sau As a result.",
+          "Ex 2 - Câu 4 (WHILE) — While imported food offers more choices, local food is sometimes limited by seasonal conditions. — While = Trong khi đó (dùng để tạo câu phức so sánh tương phản rất ăn điểm Grammar)."
+        ],
+        "vocab": [],
+        "sample": "Nowadays, more and more people prefer buying local food instead of food transported from other regions or countries. This trend has both advantages and disadvantages, which will be discussed in this essay.\n\nOn the one hand, buying local food brings several benefits. First, local products are often fresher because they do not need to travel long distances. As a result, customers can enjoy better-quality food with fewer chemicals. Second, this trend can help local farmers earn more money. When more people buy their products, farmers can increase their sales and income, which helps develop the local economy. Finally, buying local food is good for the environment because shorter transportation distances use less fuel and help reduce air pollution.\n\nOn the other hand, there are also some drawbacks. The first disadvantage is that local food can sometimes be more expensive. Small farms often have higher production costs, which can put financial pressure on customers, especially those with low incomes. Another problem is the limited variety of food. Some fruits and vegetables can only grow in certain areas or during particular seasons. Therefore, customers cannot find all the products they want throughout the year. For example, colder regions need to import tropical fruits because they cannot grow them locally.\n\nIn conclusion, buying local food has both positive and negative sides. Although it can provide fresher products, protect the environment, and support farmers, it may also lead to higher prices and fewer food choices.\n\nNowadays, an increasing number of consumers prefer purchasing locally produced food rather than products transported from other regions or countries. Although this trend offers several benefits to individuals, local farmers, and the environment, it also has certain limitations.\n\nOn the one hand, purchasing local products brings major benefits. One key advantage is that locally produced food is often fresher, as it requires less time for transport and storage. As a result, fruits and vegetables retain their quality, providing customers with a better eating experience. In addition, shorter transportation distances benefit the environment. Since local products do not travel long distances, less fuel is consumed, potentially reducing transport-related carbon emissions. Another benefit is supporting local farmers. When consumers buy locally produced goods, farmers generate higher incomes, allowing them to improve their farms and employ more workers, which contributes to a stronger local economy.\n\nOn the other hand, relying solely on local food creates two main disadvantages. The primary drawback is that it may be more expensive. Small farms often produce goods on a limited scale and cannot benefit from economies of scale, resulting in higher costs per unit. These expenses are passed on to consumers, making local products less affordable for low-income families. The second drawback is the limited variety of food caused by climate and seasonal conditions. Certain vegetables and fruits only grow in specific regions or seasons, meaning consumers cannot find them year-round. For example, colder regions cannot grow tropical fruits and must import them to offer wider choices.\n\nIn conclusion, while buying local food enhances freshness, supports local communities, and reduces environmental damage, it may also raise household expenses and limit food choices. Therefore, consumers should balance both factors when making purchasing decisions.",
+        "analysis": "",
+        "id": "e14-11-2026-w2"
+      }
+    ],
+    "speaking": [
+      {
+        "part": "Part 1",
+        "title": "Schools & Traffic Problems",
+        "prepSec": 0,
+        "talkSec": 180,
+        "tip": "",
+        "items": [
+          {
+            "q": "Schools Q1: What kind of school did you go to as a child?",
+            "answer": "When I was little, I went to a public primary school near my house. It only took 10 minutes by motorbike, which was very convenient. I loved my teachers because they were friendly and helpful, and I had many happy memories there.",
+            "keywords": "public school • 10 mins • friendly teachers"
+          },
+          {
+            "q": "Schools Q2: Do you prefer public or private schools?",
+            "answer": "I prefer public schools because their tuition fees are more affordable for most families. Also, they have well-qualified teachers and students can meet friends from different backgrounds.",
+            "keywords": "affordable tuition • well-qualified teachers"
+          },
+          {
+            "q": "Schools Q3: What type of school will be popular in the future?",
+            "answer": "I think online schools will become more popular because they are flexible and convenient. Students can study anytime and anywhere, even in rural areas, and learn from teachers around the world.",
+            "keywords": "online schools • anytime/anywhere • rural areas"
+          },
+          {
+            "q": "Traffic Q1: Are there any traffic problems in your area?",
+            "answer": "Yes, traffic jams happen very often in my area, especially during rush hours. There are too many motorbikes and cars on the roads, which wastes a lot of time and makes people feel tired.",
+            "keywords": "traffic jams • rush hours • waste time"
+          },
+          {
+            "q": "Traffic Q2: What can we do to overcome traffic problems?",
+            "answer": "First, the government should improve public transport systems like buses and metro trains, and widen the roads. Second, people should be encouraged to use public transportation instead of private vehicles.",
+            "keywords": "improve public transport • widen roads"
+          },
+          {
+            "q": "Traffic Q3: What means of transportation do you use?",
+            "answer": "I usually travel by motorbike to study and meet my friends because it is fast, flexible, and easy to get through narrow alleys in my city. Sometimes I take the bus to save money.",
+            "keywords": "motorbike • flexible • narrow alleys"
+          }
+        ],
+        "sample": ""
+      },
+      {
+        "part": "Part 2",
+        "title": "Đưa con gái 7 tuổi của bạn đi chơi (Zoo / Aquarium / Park)",
+        "prepSec": 60,
+        "talkSec": 180,
+        "tip": "Chiến thuật 1 CHỌN – 2 BỎ: Mẹo chọn cho trẻ 7 tuổi: Trẻ em rất thích khám phá & chạy nhảy. Chọn ZOO (vừa học kiến thức động vật thực tế, vừa đi dạo ngoài trời, giá vé vừa phải) → Chê AQUARIUM (giá vé thường đắt, trong nhà dễ bí/đông đúc) và PARK (quen thuộc, ít yếu tố giáo dục mới lạ bằng sở thú).",
+        "items": [],
+        "sample": "Mở bài: My friend wants me to take her 7-year-old daughter out, and there are three options: a zoo, an aquarium, and a park. In my opinion, taking her to a zoo is the best choice for several reasons.\n\nLý do chọn Zoo: First of all, a zoo is both educational and entertaining for a 7-year-old child. She can see different animals like elephants, giraffes, and monkeys in real life instead of just reading books or watching TV, which makes learning much more interesting. Second, the zoo is a spacious outdoor place, so she can walk around, enjoy the fresh air, and stay active. Besides, the ticket price is quite affordable.\n\nLoại Aquarium & Park: On the other hand, I do not choose an aquarium because the ticket is usually quite expensive, and it is often far from the city center, which can make a young child feel tired from traveling. Similarly, a park is not my top choice because it is too ordinary; children can go to a park any day, so it is not as special or educational as a zoo.\n\nKết bài: Therefore, a zoo is definitely the most suitable place for her daughter."
+      },
+      {
+        "part": "Part 3",
+        "title": "Traveling is good for everyone",
+        "prepSec": 60,
+        "talkSec": 240,
+        "tip": "",
+        "items": [],
+        "sample": "Trình bày Topic: I strongly believe that traveling is good for everyone for several reasons. First, when people travel, they can make new friends by talking with local people and other tourists, which expands their social network and improves communication skills. Second, traveling helps people gain knowledge. By visiting places in real life, we can learn about new cultures, food, and traditions, broadening our horizons. Third, traveling is a wonderful way to relax, escape from our daily routine, and recharge our batteries. Finally, in my opinion, traveling also helps people become more independent because they have to plan trips, make decisions, and solve problems on their own. Overall, traveling benefits both our mind and body.",
+        "followUp": [
+          "Follow-up 1 (Where would you go right now?): If I could travel right now, I would go to Da Nang because it is famous for its long, clean beaches and delicious seafood. I could swim, sunbathe, and enjoy the fresh sea air.",
+          "Follow-up 2 (Backpacking vs Well-planned trip?): I prefer a well-planned trip because it is safer, more comfortable, and helps me avoid unexpected problems like booking hotels or transport. Although backpacking offers more freedom, it can sometimes be stressful or risky.",
+          "Follow-up 3 (With family or alone?): I usually travel with my family because it is safer and more fun to share experiences together, which brings us closer. However, sometimes I also enjoy traveling alone for total freedom."
+        ]
+      }
+    ],
+    "tips": {
+      "vocabMnemonics": [
+        {
+          "word": "economies of scale",
+          "meaning": "lợi thế kinh tế theo quy mô",
+          "trick": "Writing Task 2 (Giải thích tại sao nông trại nhỏ bán đắt)",
+          "phrase": ""
+        },
+        {
+          "word": "carbon emissions / seasonal availability",
+          "meaning": "khí thải carbon / tính sẵn có theo mùa",
+          "trick": "Writing Task 2 (Môi trường & thực phẩm)",
+          "phrase": ""
+        },
+        {
+          "word": "tuition fees / well-qualified teachers",
+          "meaning": "học phí / giáo viên có chuyên môn cao",
+          "trick": "Speaking Part 1 (Chủ đề Education/Schools)",
+          "phrase": ""
+        },
+        {
+          "word": "rush hours / narrow alleys",
+          "meaning": "giờ cao điểm / hẻm nhỏ",
+          "trick": "Speaking Part 1 (Traffic — rất sát thực tế VN)",
+          "phrase": ""
+        },
+        {
+          "word": "broaden our horizons",
+          "meaning": "mở rộng tầm hiểu biết",
+          "trick": "Speaking Part 3 (Dùng cho MỌI đề du lịch/đọc sách/học tập!)",
+          "phrase": ""
+        },
+        {
+          "word": "escape from daily routine",
+          "meaning": "thoát khỏi nhịp sống lặp lại hàng ngày",
+          "trick": "Speaking Part 3 (Relax/Travel)",
+          "phrase": ""
+        }
+      ],
+      "paraphraseMap": [],
+      "readingFormulas": [],
+      "writingFormulas": [
+        "SƠ ĐỒ NHỚ Ý NHANH (QUY TẮC 3(+) vs 2(-) — CHỮ CÁI 'F-E-S vs P-V') / • 3 Lợi ích — F - E - S: (1) Fresher (Tươi hơn, ít vận chuyển, ít chất bảo quản) → (2) Environment (Bảo vệ môi trường, giảm xăng dầu & khí thải carbon emissions) → (3) Support local farmers (Tăng thu nhập nông dân, phát triển kinh tế địa phương). / • 2 Bất lợi — P - V: (1) Price (Giá đắt hơn vì nông trại nhỏ không có lợi thế kinh tế theo quy mô 'economies of scale') → (2) Variety (Ít đa dạng vì phụ thuộc vùng miền và mùa vụ 'seasonal availability' — VD xứ lạnh phải nhập trái cây nhiệt đới).",
+        "Giải chi tiết Bài tập bổ trợ Task 2 (Exercises 1 & 2)",
+        "Bài tập — Đáp án chuẩn — Giải thích & Mẹo nhớ",
+        "Ex 1 (Vocab) — 1. income — 2. emissions — 3. fresher — 4. economies of scale — 5. variety — 6. seasonal — Nhớ cặp cố định: increase income, carbon emissions, economies of scale (lợi thế quy mô), limited variety, seasonal availability.",
+        "Ex 2 - Câu 1 (SINCE) — Since local food travels shorter distances, it may be fresher. — Since = Because (Bởi vì). Đứng đầu câu nhớ có dấu phẩy ngăn cách 2 mệnh đề.",
+        "Ex 2 - Câu 2 (ALLOW) — Buying local products allows farmers to earn more money. — Cấu trúc ăn điểm B1/B2: allow + O + to V (giúp ai có thể làm gì).",
+        "Ex 2 - Câu 3 (AS A RESULT) — Small farms have higher production costs. As a result, their products may be more expensive. — As a result, + S + V (Kết quả là...). Luôn có dấu phẩy sau As a result.",
+        "Ex 2 - Câu 4 (WHILE) — While imported food offers more choices, local food is sometimes limited by seasonal conditions. — While = Trong khi đó (dùng để tạo câu phức so sánh tương phản rất ăn điểm Grammar)."
+      ]
+    }
+  },
+  {
+    "id": "exam-21-11-2026",
+    "title": "Đề thi 21.11.2026",
+    "subtitle": "Writing: Thư phản hồi diễn giả khách mời Ms. Jennifer & University Students Working Part-time | Speaking Part 1–2–3",
+    "passages": [],
+    "listening": [],
+    "writing": [
+      {
+        "title": "Thư phản hồi diễn giả khách mời Ms. Jennifer (Formal Letter)",
+        "task": "Task 1",
+        "minWords": 120,
+        "minutes": 20,
+        "prompt": "You should spend about 20 minutes on this task.\nYou have received a letter from Ms. Jennifer, a famous English teacher, who has been invited to be a guest speaker at an upcoming talk show organized by your English club. Read part of her letter below:\nThank you for inviting me to your talk show. I would be delighted to take part in this event. However, I would like to know a few more details before making arrangements.\nI am wondering whether the talk show will take place on Saturday or Sunday morning.\nAlso, will there be another speaker joining me? If so, could you tell me whether that person is an English teacher or a university lecturer?\nFinally, I would appreciate some information about the audience and the topic you would like me to discuss.\nWrite a letter responding to Ms. Jennifer. You should write at least 120 words. You do not need to include your name or address.\nViết cho Ms. Jennifer => Formal",
+        "outline": [],
+        "vocab": [
+          {
+            "phrase": "PHÂN TÍCH ĐỀ & CHECKLIST 4 Ý BẮT BUỘC (FORMAL — KHÔNG VIẾT TẮT) / • Người nhận: Ms. Jennifer (giáo viên tiếng Anh nổi tiếng, diễn giả khách mời) → Văn phong TRANG TRỌNG (Formal). Chào 'Dear Ms. Jennifer,' — Kết 'Yours sincerely,' hoặc 'Best regards,'. / • Checklist 4 câu hỏi của Ms. Jennifer (Bắt buộc trả lời đủ): (1) Sáng Thứ 7 hay Chủ nhật? → Chọn Sunday morning (9–11 a.m.) + lý do sinh viên nghỉ học.",
+            "meaning": "(2) Có diễn giả khác không? Là giáo viên hay giảng viên ĐH? → Có Mr. David, giảng viên ĐH (university lecturer). — (3) Khán giả là ai? → ~100 sinh viên ĐH & thành viên CLB tiếng Anh. — (4) Chủ đề muốn chia sẻ? → Cải thiện kỹ năng nói tiếng Anh (pronunciation, fluency). / • Mẹo ăn điểm nâng cấp câu B1 → B2: Thay 'will take place' bằng 'is scheduled to take place'; thay 'About the audience' bằng 'Regarding the audience'; thay 'Please share...' bằng 'We would be grateful if you could share...'."
+          }
+        ],
+        "sample": "Dear Ms. Jennifer,\n\nThank you for your prompt reply. We are delighted to hear that you are willing to take part in our upcoming talk show. I am writing to provide you with further details about the event.\n\nFirst of all, the talk show is scheduled to take place on Sunday morning, from 9:00 to 11:00 a.m., at our university auditorium, as most students are free from regular classes on that day. We are also pleased to inform you that another guest speaker will join you. His name is Mr. David, and he is an experienced university lecturer specializing in English language teaching.\n\nRegarding the audience, we expect approximately 100 participants, most of whom are university students and members of our English club who are eager to improve their communication skills. Therefore, we would be grateful if you could share practical advice on enhancing English speaking skills, particularly pronunciation, fluency, and overcoming the fear of public speaking.\n\nWe sincerely hope you will enjoy the event. Please do not hesitate to contact me if you require any further information. We look forward to welcoming you soon.\n\nBest regards,",
+        "analysis": "",
+        "id": "e21-11-2026-w1"
+      },
+      {
+        "title": "University Students Working Part-time (Dạng Opinion)",
+        "task": "Task 2",
+        "minWords": 250,
+        "minutes": 40,
+        "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic.\nGive reasons for your answer and include relevant examples from your knowledge or experience.\nYou should write at least 250 words. Your response will be evaluated in terms of Task fulfillment, Organization, Vocabulary, and Grammar.",
+        "outline": [],
+        "vocab": [
+          {
+            "phrase": "university students",
+            "meaning": "undergraduates / college students / students at university"
+          },
+          {
+            "phrase": "part-time jobs",
+            "meaning": "part-time work / part-time employment / working part-time / taking a part-time job"
+          },
+          {
+            "phrase": "while studying",
+            "meaning": "alongside their studies / during their university years / while at university"
+          },
+          {
+            "phrase": "focus entirely on studies",
+            "meaning": "dedicate all their time to academic work / concentrate fully on their education"
+          }
+        ],
+        "sample": "Nowadays, many university students choose to take part-time jobs while studying. While some people believe that students should focus only on their studies, I agree that working part-time is a good idea for most undergraduates as long as they manage their time well.\n\nFirst of all, part-time jobs help students earn money to support themselves. Many students live far away from home and do not receive enough money from their families, so they have to pay for rent, food, electricity, and study materials on their own. By earning a monthly income, they can reduce their parents' financial burden and become more independent in daily life.\n\nIn addition, working part-time allows students to develop practical skills that cannot be learned only from textbooks. For example, working as a waiter in a restaurant or a cashier in a coffee shop teaches students how to communicate politely with customers, work effectively in a team, and solve unexpected problems. These transferable skills are extremely useful when they apply for full-time jobs after graduation.\n\nOf course, working too many hours can make students tired and affect their exam results. However, students can easily avoid this problem by choosing flexible jobs and working only around 10 to 15 hours a week so that they still have enough time for classes and homework.\n\nIn conclusion, I strongly believe that university students should take part-time jobs. With good time management, they can earn extra income and gain valuable skills for their future careers.\n\nIn recent years, working part-time has become a common trend among undergraduates. While some people argue that students should dedicate all their time to academic studies, I firmly believe that taking a part-time job is a valuable decision that supports both their current life and future career.\n\nTo begin with, part-time employment enables students to achieve financial independence and personal maturity. Living away from home often comes with high living costs, from rent to daily necessities. By earning an income, students can cover these expenses themselves rather than relying entirely on their families. Moreover, having to allocate their income to different expenses teaches them how to budget carefully and make responsible financial decisions. For instance, a student working at a coffee shop can earn enough to cover daily expenses, thereby easing their parents' financial burden and developing a stronger sense of self-reliance.\n\nAdmittedly, critics often point out that working while studying can distract students from their coursework and lead to poor academic performance. However, the extent of this impact largely depends on the number of working hours and the nature of the job. If students choose flexible positions and limit their shifts to around ten to fifteen hours per week, they are more likely to balance work and study effectively. Furthermore, managing both responsibilities encourages them to develop better time-management skills, while interacting with colleagues and customers helps improve their communication abilities. These transferable skills can strengthen their resumes and improve their competitiveness in the job market after graduation.\n\nIn conclusion, although balancing a job and university classes requires effort, I maintain that students should work part-time. With proper time management and reasonable working hours, part-time employment provides financial support while equipping students with practical skills for future success.",
+        "analysis": "MẸO VIẾT DẠNG OPINION ĐẠT ĐIỂM CAO: CHỌN HƯỚNG 'ỦNG HỘ CÓ ĐIỀU KIỆN' + PHẢN BIỆN (CONCESSION)\n• Mẹo nhớ 2 lợi ích cốt lõi (M - S): (1) Money (Kiếm tiền trang trải tiền trọ, ăn uống, giảm gánh nặng gia đình, tự lập tài chính) → (2) Skills (Kỹ năng mềm: giao tiếp khách hàng, làm việc nhóm, quản lý thời gian, làm đẹp CV sau tốt nghiệp).\n• Mẹo nâng điểm B2 (Thừa nhận + Phản biện): Dùng 'Admittedly, working too much can harm academic performance. However, if students limit their shifts to 10–15 hours per week and choose flexible jobs, they can balance both.' → Giám khảo cực kỳ thích cách lập luận 2 chiều này!\nBảng Paraphrase đề bài (Tránh lặp từ 'university students' & 'part-time jobs')",
+        "id": "e21-11-2026-w2"
+      }
+    ],
+    "speaking": [
+      {
+        "part": "Part 1",
+        "title": "Live Music & Cartoons",
+        "prepSec": 0,
+        "talkSec": 180,
+        "tip": "",
+        "items": [
+          {
+            "q": "Live Music Q1: Do you like live music?",
+            "answer": "Yes, I really love live music because the atmosphere is exciting and lively. I often listen to live acoustic music at a small cafe near my house to relax after a busy week.",
+            "keywords": "lively atmosphere • acoustic cafe • relax"
+          },
+          {
+            "q": "Live Music Q2: Who is your favorite singer?",
+            "answer": "My favorite singer is Son Tung M-TP because he has a great voice, lots of talent, and many hit songs. One song I can listen to again and again is Lac Troi; it always makes me feel energized.",
+            "keywords": "Son Tung M-TP • talented • Lac Troi"
+          },
+          {
+            "q": "Live Music Q3: When was the last time you went to a live music performance?",
+            "answer": "The last time was about a month ago when I went to a small concert in the city center with my best friends. We sang along to our favorite songs, and it was an unforgettable experience.",
+            "keywords": "last month • city center • sang along"
+          },
+          {
+            "q": "Cartoons Q1: Do you often watch cartoons?",
+            "answer": "Not very often now because I am quite busy with my studies. I only watch them on weekends when I have free time to relax without feeling rushed.",
+            "keywords": "not often • weekends • unwind"
+          },
+          {
+            "q": "Cartoons Q2: Who is your favorite character?",
+            "answer": "My favorite character is Doraemon, a robotic cat from the future. I love him because he is funny, kind, and always willing to help his friend Nobita whenever he has problems.",
+            "keywords": "Doraemon • robotic cat • helpful (lưu ý đúng chính tả Doraemon!)"
+          },
+          {
+            "q": "Cartoons Q3: Why do children like watching cartoons?",
+            "answer": "There are two main reasons. First, cartoons are entertaining with colorful pictures and funny characters. Second, they are educational, teaching children simple life lessons like being kind and polite.",
+            "keywords": "entertaining (colorful) • educational (life lessons)"
+          }
+        ],
+        "sample": ""
+      },
+      {
+        "part": "Part 2",
+        "title": "Chọn trường cho cháu gái (Private / International / Public School)",
+        "prepSec": 60,
+        "talkSec": 180,
+        "tip": "Chiến thuật 1 CHỌN – 2 BỎ: Mẹo chọn nhanh: Đề KHÔNG giới hạn tiền bạc → Chọn INTERNATIONAL SCHOOL (môi trường tiếng Anh mỗi ngày với giáo viên bản ngữ, lớp ít học sinh, cơ sở vật chất hiện đại, vừa học vừa chơi) → Chê PUBLIC (lớp quá đông 40–50 bé, nhiều bài kiểm tra gây áp lực) và PRIVATE (cũng đắt tiền nhưng môi trường tiếng Anh không tốt bằng trường quốc tế).",
+        "items": [],
+        "sample": "My sister needs to choose a school for her daughter among three options: a private school, an international school, and a public school. If I have to choose, I think the international school is the best option for my niece.\n\nFirst, in an international school, she can learn English every day with foreign teachers, so her communication skills will improve rapidly. Second, the school has modern facilities and smaller class sizes, allowing teachers to take better care of each student. Moreover, children can learn through playing, so they feel happy and less stressed.\n\nI do not choose the public school because classes are very crowded, usually 40 to 50 students, and children face too many exams and heavy homework. I also do not choose the private school because it is still quite expensive, yet its English environment is not as strong as an international school's.\n\nTherefore, if my sister's budget allows, an international school is the ideal choice."
+      },
+      {
+        "part": "Part 3",
+        "title": "Young people should be encouraged to take up yoga",
+        "prepSec": 60,
+        "talkSec": 240,
+        "tip": "",
+        "items": [],
+        "sample": "Trình bày Topic: I definitely believe young people should be encouraged to take up yoga for several reasons. First, yoga helps grow confidence: mastering difficult poses and getting a healthier, fitter body makes young people feel proud and confident. Second, yoga improves concentration because it teaches them to focus on their breathing and movements, which directly helps them study and work better. Third, it improves both mental and physical health by reducing stress, preventing back pain, and increasing flexibility. Finally, in my opinion, yoga is very accessible because you can start anywhere without expensive equipment, and practicing in a class also expands social relationships. In short, yoga is an ideal activity for youth.",
+        "followUp": [
+          "Follow-up 1 (How to encourage young people to exercise?): First, schools should make exercise fun by organizing sports clubs like football, dancing, or badminton. Second, we should raise awareness of the benefits of exercising at least 30 minutes a day so they do it actively.",
+          "Follow-up 2 (Health risks of lack of exercise?): A sedentary lifestyle increases the risk of serious health problems such as obesity, heart disease, high blood pressure, diabetes, and even depression. People also feel tired and lack energy.",
+          "Follow-up 3 (How have attitudes to health changed in 10 years?): People care much more about their health nowadays. Ten years ago, many focused mainly on work, whereas today more people go to the gym, practice yoga, eat balanced diets with vegetables, and avoid fast food."
+        ]
+      }
+    ],
+    "tips": {
+      "vocabMnemonics": [
+        {
+          "word": "be scheduled to take place",
+          "meaning": "được lên lịch diễn ra vào...",
+          "trick": "Writing Task 1 Formal (thay cho 'will happen')",
+          "phrase": ""
+        },
+        {
+          "word": "ease parents' financial burden",
+          "meaning": "giảm bớt gánh nặng tài chính cho cha mẹ",
+          "trick": "Writing Task 2 (Part-time jobs)",
+          "phrase": ""
+        },
+        {
+          "word": "transferable skills",
+          "meaning": "kỹ năng chuyển đổi (dùng được ở nhiều ngành)",
+          "trick": "Writing Task 2 B2 (giao tiếp, làm nhóm, quản lý giờ)",
+          "phrase": ""
+        },
+        {
+          "word": "self-reliance / financial independence",
+          "meaning": "tính tự lực / sự độc lập tài chính",
+          "trick": "Writing Task 2 B2",
+          "phrase": ""
+        },
+        {
+          "word": "take up (a hobby/sport)",
+          "meaning": "bắt đầu theo đuổi (một môn thể thao/sở thích)",
+          "trick": "Speaking Part 3 (take up yoga)",
+          "phrase": ""
+        },
+        {
+          "word": "flexibility / sedentary lifestyle",
+          "meaning": "sự dẻo dai / lối sống ít vận động",
+          "trick": "Speaking Part 3 (Health & Exercise)",
+          "phrase": ""
+        }
+      ],
+      "paraphraseMap": [],
+      "readingFormulas": [],
+      "writingFormulas": []
+    }
+  },
+  {
+    "id": "exam-28-11-2026",
+    "title": "Đề thi 28.11.2026",
+    "subtitle": "Writing: Thư tư vấn tiệc sinh nhật bất ngờ cho em trai Jane & Effective Measures to Improve Memory | Speaking Part 1–2–3",
+    "passages": [],
+    "listening": [],
+    "writing": [
+      {
+        "title": "Thư tư vấn tiệc sinh nhật bất ngờ cho em trai Jane (Informal Letter)",
+        "task": "Task 1",
+        "minWords": 120,
+        "minutes": 20,
+        "prompt": "You should spend about 20 minutes on this task.\nYou have just received a letter from a friend, Jane, asking for your opinion about some arrangements for the party. Read part of the letter and answer your friend’s questions.\nWrite a letter responding to Jane. You should write at least 120 words. You do not need to include your name or address.\nThư thân mật\nMục đích: gợi ý tổ chức birthday party",
+        "outline": [],
+        "vocab": [
+          {
+            "phrase": "PHÂN TÍCH ĐỀ & CHECKLIST 3 CÂU HỎI CỦA JANE (INFORMAL — TỐI THIỂU 120 TỪ) / • Người nhận: Jane (bạn thân) → Văn phong THÂN MẬT (Hi Jane, ... / Love, hoặc Take care,). / • Checklist 3 ý bắt buộc (M - G - H): (1) Music: Live band hay DJ? → Chọn 1 cái + nêu 2 lý do (DJ: nhạc đa dạng, rẻ hơn, gọn chỗ HOẶC Live band: sôi động, hợp mọi lứa tuổi).",
+            "meaning": "(2) Gift: Góp tiền mua 1 quà lớn hay mua riêng? → Chọn góp tiền (pool our money) để mua món giá trị anh ấy thích (headphones/laptop/bicycle). — (3) Help: Đến sớm 1 ngày phụ giúp không? → Đồng ý nhiệt tình + nêu việc mình phụ được (trang trí, chuẩn bị đồ ăn thức uống). / • Cụm ăn điểm tự nhiên cho thư góp ý bạn bè: throw a surprise party (tổ chức tiệc bất ngờ), pool our money together (góp tiền chung), give you a hand (giúp một tay)."
+          }
+        ],
+        "sample": "Hi Jane,\n\nThanks for your letter! It was so great to hear from you. What a wonderful idea to throw a surprise birthday party for Brian! I'm really excited to share my thoughts with you.\n\nRegarding the music, I think hiring a DJ would be a better choice than a live band. A DJ can play a much wider variety of songs that Brian and his friends love, and it usually costs less and takes up less space.\n\nAs for the gift, pooling our money together to buy one big present is definitely the best option. That way, we can get him something really valuable that he has been wanting for a long time, such as a new pair of headphones, instead of lots of small items.\n\nOf course, I'd be more than happy to come one day early to give you a hand! I can help you decorate the house and prepare the snacks and drinks.\n\nLet me know what you think. I can't wait to see you soon!\n\nLove,",
+        "analysis": "",
+        "id": "e28-11-2026-w1"
+      },
+      {
+        "title": "Effective Measures to Improve Memory (Dạng Solutions Only)",
+        "task": "Task 2",
+        "minWords": 250,
+        "minutes": 40,
+        "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic.\nWhat are some effective measures or techniques that individuals can adopt to improve their memory?\nGive reasons for your answer and include relevant examples from your knowledge or experience.\nYou should write at least 250 words. Your response will be evaluated in terms of Task fulfillment, Organization, Vocabulary, and Grammar.",
+        "outline": [],
+        "vocab": [],
+        "sample": "Many people find it difficult to remember information in their daily lives, especially when they have to study new subjects or complete different tasks. However, there are several simple ways that individuals can use to improve their memory.\n\nOne effective way is to pay more attention when learning new information and use suitable learning methods. For example, people can create mind maps, use pictures, and connect new information with things they already know. These methods help them understand information more easily instead of simply memorising it. For instance, when learning English vocabulary, students can group words into different topics, such as food, education, and the environment. They can also use pictures to remember the meanings of new words. As a result, information becomes easier to understand and remember.\n\nAnother important measure is to review information regularly and maintain healthy habits. Instead of trying to learn everything in one day, people should review what they have learned several times over different days. They can also test themselves by covering their books and trying to remember important information without looking at the answers. This helps them remember knowledge for a longer time. In addition, getting enough sleep and doing regular exercise are important because they help keep the brain healthy and support memory. For example, students who sleep well and review their lessons regularly may find it easier to remember information during examinations.\n\nIn conclusion, people can improve their memory by using better learning methods, reviewing information regularly, and maintaining a healthy lifestyle. These simple habits can help them remember information more effectively in their daily lives.\n\nMany people struggle to remember information in their daily lives, whether they are studying academic subjects or trying to complete simple tasks. However, there are several effective strategies that individuals can adopt to improve their memory and retain information more successfully.\n\nOne effective approach is to improve the way information is learned and processed. Rather than simply memorising facts, individuals should pay full attention when receiving new information and use techniques such as mind mapping and visual associations. These methods help people organise knowledge and establish connections between new information and what they already know. For example, when learning English vocabulary, students can create mind maps to group related words and use pictures to associate unfamiliar terms with familiar objects or experiences. By processing information in this way, they develop a deeper understanding of what they learn, making it easier to remember and recall later.\n\nAnother important strategy is to strengthen memory through regular practice and healthy lifestyle habits. In particular, individuals should use spaced repetition by reviewing information at gradually increasing intervals rather than trying to memorise everything in one sitting. They should also practise active recall, which involves testing themselves instead of repeatedly reading their notes. These techniques help reinforce memory and improve the ability to retrieve information when needed. In addition, getting sufficient sleep and exercising regularly support brain health and memory consolidation. For instance, students who review their lessons over several days, test themselves regularly, and maintain a healthy sleep schedule are more likely to retain knowledge in the long term.\n\nIn conclusion, improving memory requires both effective learning techniques and consistent practice. By processing information more deeply, reviewing it regularly, and maintaining healthy habits, individuals can enhance their ability to retain and recall information in everyday life.",
+        "analysis": "MẸO NHỚ Ý SIÊU LOGIC — QUY TẮC 3 GIAI ĐOẠN TRÍ NHỚ (E – S – R)\n• Giai đoạn 1 — Encoding (Tiếp nhận & Mã hóa — Body 1): Tập trung hoàn toàn + dùng phương pháp thông minh (mind maps sơ đồ tư duy, pictures/visual associations hình ảnh liên tưởng, nhóm từ theo chủ đề, gắn kiến thức mới với điều đã biết) → hiểu sâu nên nhớ dễ.\n• Giai đoạn 2 & 3 — Storage & Retrieval (Lưu trữ & Truy xuất — Body 2): (a) Luyện tập khoa học: Ôn tập ngắt quãng (spaced repetition — ôn nhiều ngày thay vì học dồn 1 ngày) + Chủ động gợi nhớ (active recall\nself-testing — che sách tự kiểm tra). (b) Lối sống lành mạnh: Ngủ đủ giấc + tập thể dục giúp củng cố trí nhớ (memory consolidation).\n• Lưu ý dạng Solutions Only: Đề CHỈ hỏi giải pháp (measures/techniques), KHÔNG hỏi nguyên nhân — đừng lạc đề viết Body 1 thành Causes! Hãy chia 2 nhóm giải pháp lớn (Body 1: Cách học lúc nạp vào; Body 2: Cách ôn tập & sức khỏe não bộ).",
+        "id": "e28-11-2026-w2"
+      }
+    ],
+    "speaking": [
+      {
+        "part": "Part 1",
+        "title": "Smart Watches & Plants",
+        "prepSec": 0,
+        "talkSec": 180,
+        "tip": "",
+        "items": [
+          {
+            "q": "Smart Watches Q1: Do you have a smart watch?",
+            "answer": "Yes, I do. I have had it for about a year—it was a birthday gift from my parents. I wear it almost every day to monitor my health and make my life more convenient.",
+            "keywords": "1 year • birthday gift • monitor health"
+          },
+          {
+            "q": "Smart Watches Q2: What can people do with a smart watch?",
+            "answer": "People can check notifications, read messages, and answer calls without taking out their phones. They can also track daily steps and monitor their heart rate while exercising.",
+            "keywords": "check notifications • track steps • heart rate"
+          },
+          {
+            "q": "Smart Watches Q3: Do you think smart watches are useful?",
+            "answer": "Yes, definitely. They help busy people save time by viewing alerts quickly and encourage healthier habits by tracking workouts and sleep quality.",
+            "keywords": "save time • healthier habits"
+          },
+          {
+            "q": "Plants Q1: Do you like growing plants at home?",
+            "answer": "Yes, I really enjoy growing plants at home because they make my living space greener and more relaxing. Taking care of them also helps me unwind after a long day.",
+            "keywords": "greener space • relaxing • reduce stress"
+          },
+          {
+            "q": "Plants Q2: What kind of plants do you like?",
+            "answer": "I prefer small indoor plants like succulents and money plants because they look pretty and don't need much space or care. I can put them on my desk or balcony.",
+            "keywords": "indoor plants • succulents • easy to care"
+          },
+          {
+            "q": "Plants Q3: Do you think it's important to have plants around?",
+            "answer": "Yes, very important. Plants improve air quality by absorbing carbon dioxide and make noisy, polluted cities look more peaceful and beautiful.",
+            "keywords": "improve air quality • absorb CO2 • peaceful"
+          }
+        ],
+        "sample": ""
+      },
+      {
+        "part": "Part 2",
+        "title": "Hoạt động cho Hội chợ Khoa học (Scientist / Donating Books / Science Game)",
+        "prepSec": 60,
+        "talkSec": 180,
+        "tip": "Chiến thuật 1 CHỌN – 2 BỎ: Mẹo chọn cho Hội chợ (Fair — tính tương tác & vui nhộn là số 1): Chọn ORGANIZING A SCIENCE GAME (rẻ vì dùng vật liệu đơn giản, vui nhộn, mọi người đều được tham gia và tương tác trực tiếp) → Chê INVITING A SCIENTIST (tốn tiền cát-xê & đi lại gây áp lực tài chính cho lớp, học sinh dễ chán khi nghe thuyết trình) và DONATING BOOKS (nhiều bạn không thích đọc sách khoa học, thiếu không khí sôi nổi của hội chợ).",
+        "items": [],
+        "sample": "Our class is choosing one activity for the school science fair among three options: inviting a scientist to give a talk, donating science books, and organizing a science game. In my opinion, organizing a science game is the best choice.\n\nFirst of all, a science game is fun and interactive. Since it is a school fair, students want exciting hands-on activities rather than just sitting still. Everyone can actively participate, interact with friends, and learn basic scientific concepts in an enjoyable way. Second, it is very affordable for our class because we can design simple games using low-cost, everyday materials.\n\nOn the other hand, I do not choose inviting a scientist because it would be too expensive to pay for their speaking fee and transportation, putting financial pressure on our class. Also, some students might find a long talk boring. Similarly, donating science books is not ideal for a fair because many participants do not enjoy reading heavy science books.\n\nIn short, organizing a science game is the most engaging and suitable option."
+      },
+      {
+        "part": "Part 3",
+        "title": "Students are now facing some pressure",
+        "prepSec": 60,
+        "talkSec": 240,
+        "tip": "",
+        "items": [],
+        "sample": "Trình bày Topic: Nowadays, students are facing a lot of pressure from various sources. First, parents' expectations are very high; many parents push their children to get top grades for a bright future, which creates heavy stress. Second, peer competition makes students constantly compare their scores with friends and fear falling behind. Third, teachers' requirements are demanding, with endless homework, exams, and strict deadlines leaving little time to rest. Finally, in my opinion, social media also adds pressure because students see others showing off achievements online and feel stressed comparing themselves. In conclusion, modern students face pressure from family, peers, school, and social media.",
+        "followUp": [
+          "Follow-up 1 (Are you under much pressure?): Yes, I am under quite a bit of pressure because of heavy assignments and important exams. However, I try to manage my time well and take short breaks so the stress stays under control.",
+          "Follow-up 2 (How should students cope with pressure?): First, they should manage their time better by making a study plan and prioritizing tasks. Second, they need regular breaks to listen to music, exercise, or hang out with friends. Talking to family or teachers also helps.",
+          "Follow-up 3 (Different from 20 years ago?): Definitely yes. Today's students face much higher competition, more subjects, higher expectations, and constant comparison on social media, whereas 20 years ago life and exams were less competitive."
+        ]
+      }
+    ],
+    "tips": {
+      "vocabMnemonics": [
+        {
+          "word": "pool our money together",
+          "meaning": "góp tiền chung với nhau",
+          "trick": "Writing Task 1 (Tổ chức tiệc/mua quà)",
+          "phrase": ""
+        },
+        {
+          "word": "spaced repetition / active recall",
+          "meaning": "ôn tập ngắt quãng / chủ động gợi nhớ",
+          "trick": "Writing Task 2 B2 (Memory — từ cực đắt giá!)",
+          "phrase": ""
+        },
+        {
+          "word": "memory consolidation / retain info",
+          "meaning": "củng cố trí nhớ / ghi nhớ lưu giữ thông tin",
+          "trick": "Writing Task 2 B2",
+          "phrase": ""
+        },
+        {
+          "word": "keep track of / monitor heart rate",
+          "meaning": "theo dõi / đo nhịp tim",
+          "trick": "Speaking Part 1 (Smart watch)",
+          "phrase": ""
+        },
+        {
+          "word": "hands-on activities / interactive",
+          "meaning": "hoạt động thực hành / có tính tương tác",
+          "trick": "Speaking Part 2 (Science fair)",
+          "phrase": ""
+        },
+        {
+          "word": "peer competition / fall behind",
+          "meaning": "cạnh tranh bạn bè / tụt lại phía sau",
+          "trick": "Speaking Part 3 (Student pressure)",
+          "phrase": ""
+        }
+      ],
+      "paraphraseMap": [],
+      "readingFormulas": [],
+      "writingFormulas": []
+    }
+  },
+  {
+    "id": "exam-05-12-2026",
+    "title": "Đề thi 05.12.2026",
+    "subtitle": "Writing: Thư trả lời bạn Alex về tiệc tân gia & Learning a New Language | Speaking Part 1–2–3",
+    "passages": [],
+    "listening": [],
+    "writing": [
+      {
+        "title": "Thư trả lời bạn Alex về tiệc tân gia (Housewarming Party — Informal)",
+        "task": "Task 1",
+        "minWords": 120,
+        "minutes": 20,
+        "prompt": "You should spend about 20 minutes on this task.\nYou received an email from your friend Alex, who has been invited to your housewarming party.\nHi,\nThanks a lot for inviting me to your housewarming party. I’m really excited to come! However, I have a few questions.\nFirst, could you tell me exactly where the party will be held? Also, I will be arriving at the airport, so could you give me some directions on how to get to your house from there?\nBy the way, I was wondering if it would be okay to bring a friend with me to the party. I hope that’s not a problem.\nWrite a reply to him. You should write at least 120 words.You should write at least 120 words. You do not need to include your name or address.\nViết cho Alex => informal\nMục đích: cung cấp thông tin về tiệc tân gia",
+        "outline": [],
+        "vocab": [
+          {
+            "phrase": "PHÂN TÍCH ĐỀ & CHECKLIST 3 CÂU HỎI CỦA ALEX (INFORMAL — TỐI THIỂU 120 TỪ) / • Người nhận: Alex (bạn thân) → Văn phong THÂN MẬT (Hi Alex, ... / Love, hoặc Best,). / • Checklist 3 ý bắt buộc (W - D - F): (1) Where: Tổ chức chính xác ở đâu (nhà mới + địa chỉ cụ thể + thời gian 6 p.m. Chủ nhật tới).",
+            "meaning": "(2) Directions from the airport: Chỉ đường từ sân bay → đi taxi cho tiện, dặn tài xế tới trường ABC, tòa nhà mình ngay bên cạnh. — (3) Bring a friend?: Đồng ý nhiệt tình! Dùng thành ngữ cực tự nhiên: 'The more, the merrier!' (Càng đông càng vui!). / • Mẹo ghi điểm Writing Task 1: Thêm chi tiết cụ thể (tên đường, mốc chỉ đường dễ nhận diện như 'right next to ABC School', món ăn đã chuẩn bị) giúp thư thật tự nhiên và dễ vượt mốc 120 từ."
+          }
+        ],
+        "sample": "Hi Alex,\n\nHow's it going? I'm so glad to hear that you're coming to my housewarming party! Let me answer your questions right away.\n\nFirst, the party will take place at 6:00 p.m. next Sunday at my new apartment—123 Le Loi Street, District 1. I'm hosting it at home because I want everyone to feel cozy and comfortable, and it will be a great chance to give you a house tour.\n\nAs for getting here from the airport, taking a taxi is definitely the easiest and most convenient option. Just tell the driver to take you to ABC School; my apartment building is right next to it, and the ride usually takes about 25 minutes.\n\nOf course, you're more than welcome to bring your friend along! The more, the merrier! I've already planned plenty of delicious main dishes and desserts, so I hope you'll both enjoy the food.\n\nLet me know if you need anything else. I can't wait to see you both next Sunday!\n\nLove,",
+        "analysis": "",
+        "id": "e05-12-2026-w1"
+      },
+      {
+        "title": "Learning a New Language (Dạng Benefits & Challenges)",
+        "task": "Task 2",
+        "minWords": 250,
+        "minutes": 40,
+        "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic.\nLearning a new language helps people communicate across cultures and opens up numerous opportunities for employment, travel, and higher education. However, learners also face significant challenges, such as a lack of time and difficulty memorizing new vocabulary.\nWrite an essay to an educated reader to discuss the benefits and challenges of learning a new language.\nGive reasons for your answer and include relevant examples from your knowledge or experience.\nYou should write at least 250 words. Your response will be evaluated in terms of Task fulfillment, Organization, Vocabulary, and Grammar.",
+        "outline": [],
+        "vocab": [],
+        "sample": "Nowadays, learning a new language is very important in our modern life. It brings many benefits to learners, but it also has some challenges. This essay will discuss both the advantages and difficulties of learning a foreign language.\n\nOn the one hand, learning a new language helps people in many ways. First, people can get more information and knowledge. Today, a lot of useful information and academic materials on the internet are written in foreign languages. Therefore, when people know a foreign language, they can read this information easily and keep up with the fast changes of the world. Second, knowing a new language brings more job opportunities. When people can communicate well in a foreign language, they can apply for good jobs in international companies, earn higher salaries, and enjoy a better quality of life.\n\nOn the other hand, learners also face some difficulties when they study a new language. One common problem is a lack of time. Nowadays, people are very busy with their work, studies, and family responsibilities, so it is hard for them to find time to practice every day, which slows down their progress. Another difficulty is remembering new vocabulary. Many learners try to memorize too many single words at one time without understanding their context or using them in daily life. Therefore, they forget the words quickly and feel shy when speaking.\n\nIn conclusion, learning a new language helps people gain more knowledge and find better jobs. Although learners may lack time and forget new words easily, they can overcome these challenges if they practice regularly with effective methods.\n\nIn today's globalized world, acquiring a foreign language has become an essential skill. While this journey offers significant advantages for personal and professional growth, it also presents notable obstacles for learners. This essay will examine both the benefits and challenges of learning a new language.\n\nOn the one hand, mastering a second language opens the door to numerous opportunities. Firstly, it allows individuals to broaden their knowledge base. Because a vast amount of global information and academic research is published in foreign languages, much of which is unavailable in one's native tongue, being bilingual enables learners to access new knowledge much faster and keep pace with modern society. Secondly, language proficiency significantly boosts career prospects. Employees who communicate effectively in a foreign language are far more likely to be recruited by multinational corporations, directly leading to higher salaries and greater financial stability.\n\nOn the other hand, language learners often encounter considerable difficulties during their studies. One major challenge is time constraints. Juggling multiple responsibilities—such as academic workloads, full-time jobs, household chores, and social commitments—makes it extremely difficult for busy individuals to dedicate sufficient time to daily practice. Consequently, their study routines become inconsistent, causing progress to slow down and often leading to frustration. Another common difficulty is vocabulary retention. Many learners adopt ineffective habits, such as memorizing long lists of isolated words without understanding real-life contexts or reviewing them regularly. Without practical application in daily conversations, they quickly forget unfamiliar terms, which reduces speaking confidence.\n\nIn conclusion, learning a new language greatly enhances access to global knowledge and creates stronger employment prospects. Although busy schedules and forgetting vocabulary remain common barriers, learners can overcome them through consistent daily practice and smarter study methods.",
+        "analysis": "KỸ THUẬT BRAINSTORM SIÊU HAY: ĐẶT CÂU HỎI ĐẢO NGƯỢC ('NẾU KHÔNG CÓ...' & 'LÀM SAO ĐỂ THẤT BẠI?')\n• Tìm Benefits (K - J): Hỏi ngược 'Nếu chỉ biết tiếng mẹ đẻ sẽ mất gì?' → (1) Knowledge (Mất quyền tiếp cận nguồn tài liệu, nghiên cứu quốc tế → biết ngoại ngữ giúp mở mang tri thức, bắt kịp thế giới). (2) Job opportunities (Không xin được vào tập đoàn đa quốc gia → biết ngoại ngữ giúp tăng cơ hội nghề nghiệp, lương cao hơn).\n• Tìm Challenges (T - V): Hỏi ngược 'Làm sao để một người học ngoại ngữ thất bại?' → (1) Time constraints (Bận công việc/học hành/việc nhà → thiếu thời gian luyện hàng ngày → tiến bộ chậm, dễ bỏ cuộc). (2) Vocabulary retention (Học sai cách: nhồi 100 từ rời rạc mỗi ngày không có ngữ cảnh, không ôn tập → mau quên, ngại nói).",
+        "id": "e05-12-2026-w2"
+      }
+    ],
+    "speaking": [
+      {
+        "part": "Part 1",
+        "title": "Smartphones & Recycling",
+        "prepSec": 0,
+        "talkSec": 180,
+        "tip": "",
+        "items": [
+          {
+            "q": "Smartphones Q1: How often do you use your smartphone?",
+            "answer": "Honestly, I use my smartphone almost all the time—from right after waking up until going to bed. It has become an essential part of my daily life.",
+            "keywords": "all the time • essential part of life"
+          },
+          {
+            "q": "Smartphones Q2: What do you usually do on it?",
+            "answer": "Mostly for communication, studying, and entertainment. I stay in touch with family via Zalo, learn English vocabulary on apps, and relax by listening to music after a stressful day.",
+            "keywords": "Zalo/communication • English apps • music"
+          },
+          {
+            "q": "Smartphones Q3: Do you think people use smartphones too much?",
+            "answer": "Yes, definitely. Many people are addicted to their phones. Even during family meals, they keep looking at their screens instead of talking face-to-face, which harms real-life relationships.",
+            "keywords": "addicted • family meals • harm face-to-face interaction"
+          },
+          {
+            "q": "Recycling Q1: Do you recycle things at home?",
+            "answer": "Yes, I do. I usually separate plastic bottles, paper, and cardboard boxes at home. Sometimes I reuse old containers or sell recyclable items to local collectors.",
+            "keywords": "separate plastic/paper • reuse • collectors"
+          },
+          {
+            "q": "Recycling Q2: Why is recycling important?",
+            "answer": "Recycling is vital because it protects our environment. It reduces waste and pollution, saves natural resources, and keeps our planet clean and green.",
+            "keywords": "reduce waste • save natural resources • clean planet"
+          },
+          {
+            "q": "Recycling Q3: How can we encourage more people to recycle?",
+            "answer": "First, the government should educate citizens about the benefits of recycling. Second, they should place more clearly labeled recycling bins in parks, schools, and malls to make it convenient.",
+            "keywords": "educate citizens • more recycling bins"
+          }
+        ],
+        "sample": ""
+      },
+      {
+        "part": "Part 2",
+        "title": "Tổ chức tiệc gia đình (BBQ / Buffet / Fancy Restaurant)",
+        "prepSec": 60,
+        "talkSec": 180,
+        "tip": "Chiến thuật 1 CHỌN – 2 BỎ: Mẹo chọn cho Tiệc GIA ĐÌNH (ưu tiên ấm cúng + tiết kiệm + thoải mái): Chọn HAVING A BBQ AT HOME (rẻ hơn vì tự chuẩn bị đồ ăn, không gian riêng tư thoải mái ở nhà, cả nhà cùng nướng thịt, ăn uống và trò chuyện nên rất gắn kết) → Chê FANCY RESTAURANT (đắt nhất vì phí dịch vụ/VAT, không khí quá trang trọng không tự nhiên) và BUFFET (tuy tiện không phải dọn nhưng thường đông đúc, ồn ào, mọi người đi lấy đồ ăn riêng lẻ nên ít nói chuyện cùng nhau).",
+        "items": [],
+        "sample": "I am helping my family decide how to organize a family party among three options: having a BBQ, having a buffet, and going to a fancy restaurant. In my opinion, having a BBQ at home is the best choice.\n\nFirst of all, a home BBQ is much cheaper because we can buy fresh ingredients and prepare the food ourselves, which saves a lot of money. Second, it offers a warm, private, and comfortable atmosphere. Everyone can cook, grill meat, eat, and chat together freely, which helps family members feel much closer.\n\nOn the other hand, I do not choose a fancy restaurant because it is the most expensive option—with service fees and taxes, it could be beyond my family's budget, and the formal atmosphere might feel less relaxed for children or elderly relatives. Similarly, although a buffet is convenient with fixed prices, buffet restaurants are often crowded and noisy, so it is harder to have private family conversations.\n\nTherefore, having a BBQ is definitely the most enjoyable and practical choice for my family."
+      },
+      {
+        "part": "Part 3",
+        "title": "Women are good leaders",
+        "prepSec": 60,
+        "talkSec": 240,
+        "tip": "",
+        "items": [],
+        "sample": "Trình bày Topic: In my opinion, women can be excellent leaders for several reasons. First, women are great at multitasking and handling different tasks because they are usually organized, careful, and good at time management. Second, they have strong teamwork skills; they listen to different opinions and respect others' ideas, helping the team achieve better results. Third, women often possess strong communication skills—they are patient and empathetic, allowing them to solve employees' problems peacefully. Finally, in my view, women tend to make thoughtful decisions by considering potential consequences carefully, which helps avoid unnecessary mistakes. Overall, women have all the key qualities of great leaders.",
+        "followUp": [
+          "Follow-up 1 (Work under a man or a woman?): Honestly, gender does not matter to me. What matters most is working with a fair leader who is a good listener and has strong communication and teamwork skills.",
+          "Follow-up 2 (Disadvantages of female leaders?): Female leaders may face two main challenges: balancing heavy work duties with family responsibilities, and facing traditional stereotypes or gender discrimination that force them to work twice as hard to prove themselves.",
+          "Follow-up 3 (Why do females retire earlier than men?): Besides national labor regulations in some countries, women often shoulder more family responsibilities—such as caring for grandchildren and elderly parents—so retiring earlier gives them more time for family and personal health."
+        ]
+      }
+    ],
+    "tips": {
+      "vocabMnemonics": [
+        {
+          "word": "The more, the merrier!",
+          "meaning": "Càng đông càng vui!",
+          "trick": "Writing Task 1 Informal (Tiệc tùng — ăn điểm tự nhiên!)",
+          "phrase": ""
+        },
+        {
+          "word": "time constraints / vocabulary retention",
+          "meaning": "hạn chế thời gian / khả năng ghi nhớ từ vựng",
+          "trick": "Writing Task 2 B2 (Language learning)",
+          "phrase": ""
+        },
+        {
+          "word": "multinational corporations / career prospects",
+          "meaning": "tập đoàn đa quốc gia / triển vọng nghề nghiệp",
+          "trick": "Writing Task 2 B2",
+          "phrase": ""
+        },
+        {
+          "word": "beyond my family's budget",
+          "meaning": "vượt quá ngân sách gia đình",
+          "trick": "Speaking Part 2 (Chê phương án đắt tiền cực hay!)",
+          "phrase": ""
+        },
+        {
+          "word": "empathetic / thoughtful decisions",
+          "meaning": "thấu cảm / quyết định thấu đáo",
+          "trick": "Speaking Part 3 (Women leaders)",
+          "phrase": ""
+        },
+        {
+          "word": "gender discrimination",
+          "meaning": "phân biệt đối xử giới tính",
+          "trick": "Speaking Part 3 Follow-up",
+          "phrase": ""
+        }
+      ],
+      "paraphraseMap": [],
+      "readingFormulas": [],
+      "writingFormulas": []
+    }
+  },
+  {
+    "id": "exam-11-12-2026",
+    "title": "Đề thi 11.12.2026",
+    "subtitle": "Writing: Thư phản hồi dịch vụ gửi Quản lý Khách sạn & Working From Home | Speaking Part 1–2–3",
+    "passages": [],
+    "listening": [],
+    "writing": [
+      {
+        "title": "Thư phản hồi dịch vụ gửi Quản lý Khách sạn (Formal Feedback Letter)",
+        "task": "Task 1",
+        "minWords": 120,
+        "minutes": 20,
+        "prompt": "You should spend about 20 minutes on this task.\nThis is part of a letter you received from the hotel where you recently stayed.\nDear valued guest,\nThank you for choosing our hotel for your recent stay. We are currently collecting feedback from our guests and would appreciate your comments on your experience. In particular, we would like to know what you enjoyed most during your stay, whether you have any suggestions to help us improve our services in the future, and if you would recommend our hotel to others.\nWrite a letter responding to the hotel manager. You should write at least 120 words. You do not need to include your name or address.",
+        "outline": [],
+        "vocab": [
+          {
+            "phrase": "PHÂN TÍCH ĐỀ & CÔNG THỨC NỐI CÂU ĂN ĐIỂM NGỮ PHÁP B2 (FORMAL — KHÔNG VIẾT TẮT) / • Người nhận: Hotel Manager (chưa biết tên) → Chào 'Dear Sir or Madam,' và kết 'Yours faithfully,' (hoặc 'Best regards,'). / • Checklist 3 ý bắt buộc (Khen – Góp ý – Giới thiệu): (1) Enjoyed most: Vị trí trung tâm/trên đồi cảnh đẹp + nhân viên thân thiện.",
+            "meaning": "(2) Suggestions: Cho check-in sớm hơn / nâng cấp Wi-Fi & điều hòa / tặng đồ uống chào mừng (free welcome drink). — (3) Recommend?: Chắc chắn sẽ giới thiệu cho bạn bè & gia đình. / • CẤU TRÚC VÀNG NÂNG ĐIỂM GRAMMAR: Mệnh đề quan hệ nối tiếp: [Câu 1], which made it + [adj] + (for O) + to V! (VD: The hotel was near the city centre, which made it easy for us to visit tourist attractions.) → Dùng 1–2 câu này là điểm Grammar tăng vọt!"
+          },
+          {
+            "phrase": "Câu gốc",
+            "meaning": "Đáp án chuẩn sau khi nối — Mẹo tránh lỗi sai"
+          },
+          {
+            "phrase": "1. Free Wi-Fi / convenient to access Internet",
+            "meaning": "The hotel provided free Wi-Fi, which made it convenient for guests to access the Internet. — LUÔN có dấu phẩy (,) trước 'which'! Không dùng 'that'."
+          },
+          {
+            "phrase": "2. Close to office / easy to have lunch",
+            "meaning": "The restaurant was close to my office, which made it easy for me to have lunch there. — Chú ý thì quá khứ 'was' → 'made' (cùng thì quá khứ)."
+          },
+          {
+            "phrase": "3. Staff spoke English well / comfortable",
+            "meaning": "The hotel staff spoke English well, which made it comfortable for foreign guests to communicate with them. — Giữ nguyên tân ngữ 'for foreign guests' trước 'to V'."
+          },
+          {
+            "phrase": "4. Large window overlooking sea / wonderful",
+            "meaning": "The room had a large window overlooking the sea, which made it wonderful for us to enjoy the beautiful view. — Dùng 'which' thay thế cho CẢ mệnh đề phía trước."
+          },
+          {
+            "phrase": "5. Free airport shuttle / convenient to travel",
+            "meaning": "The hotel offered a free airport shuttle service, which made it convenient for tourists to travel from the airport to the hotel. — Nếu câu gốc ở hiện tại đơn → đổi thành ', which makes it...'."
+          }
+        ],
+        "sample": "B2 — ~165 từ)\n\nDear Sir or Madam,\n\nThank you for inviting me to share feedback on my recent stay at your hotel. Overall, I had a very pleasant time and would like to share a few comments with you.\n\nWhat I enjoyed most was the hotel's location. It is close to many popular tourist attractions, which made it very easy for me to explore the city. In addition, I was impressed by my room, which had a large window overlooking the forest, as well as your friendly and enthusiastic staff who solved every request quickly.\n\nHowever, I think there are two small things that could be improved. First, I suggest upgrading the Wi-Fi connection, as it was sometimes unstable when I needed to check work emails. Second, it would be wonderful if the hotel could allow guests arriving early in the morning to check in earlier, or offer a free welcome drink while they wait.\n\nDespite these minor issues, I will definitely recommend your hotel to my friends and family. I hope my suggestions are useful to you.\n\nBest regards,",
+        "analysis": "Giải chi tiết Bài tập nối câu (, which made it + adj + to V)",
+        "id": "e11-12-2026-w1"
+      },
+      {
+        "title": "Working From Home (Dạng Advantages & Disadvantages)",
+        "task": "Task 2",
+        "minWords": 250,
+        "minutes": 40,
+        "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic.\nGive reasons for your answer and include relevant examples from your knowledge or experience.\nYou should write at least 250 words. Your response will be evaluated in terms of Task fulfillment, Organization, Vocabulary, and Grammar.",
+        "outline": [
+          "SƠ ĐỒ NHỚ Ý NHANH — QUY TẮC '2 SƯỚNG vs 2 KHỔ' (S - C vs D - I) / • 2 Ưu điểm — S - C: (1) Save time & money (Không đi làm mỗi ngày → tránh kẹt xe, tiết kiệm tiền xăng/vé xe/ăn ngoài → có thêm thời gian cho gia đình & thể thao). (2) Comfort & flexibility (Tự chọn góc làm việc, mặc đồ thoải mái, chủ động lịch trình → cân bằng work-life balance tốt hơn). / • 2 Nhược điểm — D - I (Hỏi ngược 'Làm sao phá năng suất người làm ở nhà?'): (1) Distractions (Mất tập trung do con nhỏ, người nhà, việc nhà, tiếng ồn → làm chậm, dễ sai sót). (2) Internet & technical issues (Mạng chập chờn → trễ họp online, khó trao đổi đồng nghiệp, trễ deadline)."
+        ],
+        "vocab": [],
+        "sample": "Nowadays, many people prefer working from home instead of going to an office every day. This modern working style has both advantages and disadvantages, which will be discussed in the following essay.\n\nOn the one hand, working from home brings two clear benefits. Firstly, remote workers do not need to commute to the office every morning and evening. Therefore, they can avoid heavy traffic jams and save a significant amount of money on petrol, bus tickets, and eating out. They can use this extra time to exercise, cook healthy meals, or spend time with their families. Secondly, working from home is much more comfortable and flexible. Employees can set up their workspace anywhere in the house and wear comfortable clothes. As a result, they often feel happier, more relaxed, and less stressed.\n\nOn the other hand, there are also some serious drawbacks. First, workers can easily lose concentration at home because of household distractions such as young children, family members, noise, or housework. These frequent interruptions can slow down their work and reduce productivity. Another disadvantage is poor internet connection or technical problems. If the internet becomes slow or stops working, employees cannot join online meetings, communicate with colleagues, or submit important documents before deadlines.\n\nIn conclusion, working from home helps employees save time and money while enjoying a comfortable environment. However, home distractions and unstable internet connections can negatively affect their performance, so workers need good self-discipline to work remotely.\n\nWith the development of technology, remote working has become an increasingly common option for employees in many industries. While this working arrangement offers greater flexibility and financial benefits, it also creates certain challenges that may affect productivity.\n\nOne of the most significant advantages of working from home is the opportunity to save both time and money. Unlike office workers, remote employees do not have to commute on a daily basis, meaning they can avoid heavy traffic and reduce spending on petrol, public transport, and meals outside. The time saved from commuting can be invested in more meaningful activities, such as exercising or spending time with family. For instance, an employee who normally spends two hours travelling to and from work can use that time to develop personal skills or care for their children.\n\nAnother benefit is greater comfort and flexibility. Working from home allows employees to design a workspace suited to their preferences, wear comfortable clothes, and control their schedules, contributing to a healthier work-life balance, particularly for parents with young children.\n\nDespite these benefits, remote working also has drawbacks. One major concern is the difficulty of maintaining concentration due to household distractions. Unlike a professional office, working from home often involves interruptions from children, relatives, or household chores, which can delay tasks and lower overall productivity. In addition, an unstable internet connection can seriously disrupt remote work. Employees may struggle to attend virtual meetings, collaborate with colleagues, or meet deadlines, potentially leading to misunderstandings and lower work quality in the long run.\n\nIn conclusion, although working from home provides financial savings, comfort, and flexibility, distractions and technical issues may harm work performance. Therefore, its effectiveness largely depends on employees' ability to manage their working environment.",
+        "analysis": "",
+        "id": "e11-12-2026-w2"
+      }
+    ],
+    "speaking": [
+      {
+        "part": "Part 1",
+        "title": "Green Tea & Eating Out",
+        "prepSec": 0,
+        "talkSec": 180,
+        "tip": "",
+        "items": [
+          {
+            "q": "Green Tea Q1: Do you like drinking green tea?",
+            "answer": "Yes, I do. I enjoy drinking green tea because it has a fresh, light taste and makes me feel relaxed. It is also much healthier than sugary drinks like milk tea.",
+            "keywords": "fresh taste • relaxed • healthier than sugary drinks"
+          },
+          {
+            "q": "Green Tea Q2: How often do you drink green tea?",
+            "answer": "I don't drink it every day, but I usually have a cup two or three times a week, especially after meals or in the morning to feel refreshed and stay awake.",
+            "keywords": "2-3 times/week • after meals • stay awake"
+          },
+          {
+            "q": "Green Tea Q3: Who drinks green tea the most in your country?",
+            "answer": "I think older people, especially in the countryside, drink green tea the most. It is a traditional drink in Vietnam, and they often enjoy it in the morning while chatting or playing chess.",
+            "keywords": "older people • countryside • traditional drink"
+          },
+          {
+            "q": "Eating Out Q1: Do you often eat out?",
+            "answer": "Yes, quite often—about two or three times a week, mainly because I'm busy with my studies and don't always have time to cook. Eating out is faster and also a nice way to meet friends.",
+            "keywords": "2-3 times/week • busy • convenient & fast"
+          },
+          {
+            "q": "Eating Out Q2: Do you prefer eating at home or in restaurants?",
+            "answer": "I prefer eating at home because home-cooked meals are healthier, cleaner, and cheaper, and I know exact ingredients. However, I still enjoy restaurants occasionally to try new dishes.",
+            "keywords": "at home = healthier & cheaper • restaurants = try new dishes"
+          },
+          {
+            "q": "Eating Out Q3: Do you think eating out is healthy?",
+            "answer": "It depends on the food we choose. Some restaurants serve balanced meals with fresh vegetables and less oil, while fast food contains too much fat, salt, and sugar, which can cause obesity or heart disease.",
+            "keywords": "depends • fresh veggies vs fast food (fat/salt/sugar)"
+          }
+        ],
+        "sample": ""
+      },
+      {
+        "part": "Part 2",
+        "title": "Thói quen xấu khó chấp nhận nhất (Smoking / Talking loudly / Using phone while driving)",
+        "prepSec": 60,
+        "talkSec": 180,
+        "tip": "Chiến thuật 1 CHỌN – 2 BỎ: Mẹo chọn theo MỨC ĐỘ NGUY HIỂM TỨC THÌ (Immediate Life Threat): Chọn USING MOBILE PHONES WHILE DRIVING (nguy hiểm chết người NGAY LẬP TỨC cho cả tài xế lẫn người đi đường vô tội) → So sánh 2 cái kia: SMOKING tuy hại sức khỏe người hít khói thụ động nhưng tác hại mang tính lâu dài chứ không gây tai nạn tức thì; TALKING LOUDLY chỉ gây phiền toái/ồn ào chứ không gây hại tính mạng.",
+        "items": [],
+        "sample": "There are three bad habits that negatively affect others: smoking in public places, talking loudly in public, and using mobile phones while driving. In my opinion, using mobile phones while driving is definitely the most unacceptable habit.\n\nThe main reason is that it poses an immediate and life-threatening danger to both the drivers and innocent people on the road. When drivers look down at their screens to text or answer calls, they lose focus for several seconds, which can easily cause serious traffic accidents and even cost lives.\n\nOf course, smoking in public places is also bad because secondhand smoke harms people's health, but its negative effects are usually long-term rather than immediately fatal, and people can walk away from the smoke. Similarly, talking loudly in public is annoying and impolite, yet it does not cause any physical harm.\n\nTherefore, using mobile phones while driving is by far the most dangerous and unacceptable behavior."
+      },
+      {
+        "part": "Part 3",
+        "title": "Effective ways to lose weight",
+        "prepSec": 60,
+        "talkSec": 240,
+        "tip": "",
+        "items": [],
+        "sample": "Trình bày Topic: There are several effective ways to lose weight safely. First, people can join a gym to do cardio exercises, lift weights, and use modern equipment to burn calories and build muscle. Second, playing a sport like swimming, badminton, or football is both great for burning fat and fun, helping people stay active without feeling bored. Third, people should cut down on sugary drinks such as soft drinks, energy drinks, and milk tea because they contain huge amounts of sugar and calories; drinking water or unsweetened tea is much better. Finally, in my opinion, eating a balanced diet rich in vegetables and lean protein while getting enough sleep is essential. Overall, consistency is the key to healthy weight loss.",
+        "followUp": [
+          "Follow-up 1 (Why difficult to lose weight?): First, busy lifestyles leave little time to exercise or cook healthy meals, so people rely on fast food. Second, many people struggle to control cravings for snacks and sweet drinks.",
+          "Follow-up 2 (Health risks of being overweight?): Being overweight increases the risk of serious illnesses such as heart disease, high blood pressure, type 2 diabetes, and joint pain, making daily movement harder.",
+          "Follow-up 3 (How to maintain healthy weight long-term?): Rather than strict short-term diets, people should build sustainable habits: eat a balanced diet, exercise regularly (walking, cycling, badminton), drink enough water, and get sufficient sleep."
+        ]
+      }
+    ],
+    "tips": {
+      "vocabMnemonics": [
+        {
+          "word": "..., which made it + adj + to V",
+          "meaning": "...điều đó khiến cho việc... trở nên...",
+          "trick": "Writing Task 1 & 2 (Cấu trúc ăn điểm Grammar B2!)",
+          "phrase": ""
+        },
+        {
+          "word": "commute on a daily basis",
+          "meaning": "đi lại đi làm hàng ngày",
+          "trick": "Writing Task 2 (Working from home)",
+          "phrase": ""
+        },
+        {
+          "word": "household distractions / work-life balance",
+          "meaning": "xao nhãng việc nhà / cân bằng công việc-cuộc sống",
+          "trick": "Writing Task 2",
+          "phrase": ""
+        },
+        {
+          "word": "secondhand smoke / immediate danger",
+          "meaning": "khói thuốc thụ động / nguy hiểm tức thì",
+          "trick": "Speaking Part 2 (Bad habits)",
+          "phrase": ""
+        },
+        {
+          "word": "cut down on sugary drinks / burn calories",
+          "meaning": "cắt giảm đồ uống có đường / đốt cháy calo",
+          "trick": "Speaking Part 3 (Lose weight)",
+          "phrase": ""
+        },
+        {
+          "word": "type 2 diabetes / high blood pressure",
+          "meaning": "tiểu đường tuýp 2 / cao huyết áp",
+          "trick": "Speaking Part 3 Follow-up (Health)",
+          "phrase": ""
+        }
+      ],
+      "paraphraseMap": [],
+      "readingFormulas": [],
+      "writingFormulas": [
+        "SƠ ĐỒ NHỚ Ý NHANH — QUY TẮC '2 SƯỚNG vs 2 KHỔ' (S - C vs D - I) / • 2 Ưu điểm — S - C: (1) Save time & money (Không đi làm mỗi ngày → tránh kẹt xe, tiết kiệm tiền xăng/vé xe/ăn ngoài → có thêm thời gian cho gia đình & thể thao). (2) Comfort & flexibility (Tự chọn góc làm việc, mặc đồ thoải mái, chủ động lịch trình → cân bằng work-life balance tốt hơn). / • 2 Nhược điểm — D - I (Hỏi ngược 'Làm sao phá năng suất người làm ở nhà?'): (1) Distractions (Mất tập trung do con nhỏ, người nhà, việc nhà, tiếng ồn → làm chậm, dễ sai sót). (2) Internet & technical issues (Mạng chập chờn → trễ họp online, khó trao đổi đồng nghiệp, trễ deadline)."
+      ]
+    }
+  },
+  {
+    "id": "exam-26-12-2026",
+    "title": "Đề thi 26.12.2026",
+    "subtitle": "Writing: Thư cung cấp thông tin thất lạc hành lý gửi nhân viên sân bay Ms. Emma & Smartphones for Elderly People | Speaking Part 1–2–3",
+    "passages": [],
+    "listening": [],
+    "writing": [
+      {
+        "title": "Thư cung cấp thông tin thất lạc hành lý gửi nhân viên sân bay Ms. Emma (Formal)",
+        "task": "Task 1",
+        "minWords": 120,
+        "minutes": 20,
+        "prompt": "You should spend about 20 minutes on this task.\nYou recently lost your suitcase at the airport. You have received a letter from an airport staff member, Ms. Emma:\nHello,We have received your report about your lost suitcase and are currently trying to locate it. To help us find your luggage more quickly, could you please provide your flight details, a description of your suitcase, and your contact information?Thank you.\nWrite an email to Ms. Emma. In your email, you should:\nProvide details about your flight (flight number, date, and time)\nDescribe your suitcase (size, color, brand, or any special features)\nGive your contact information\nYou should write at least 120 words. You do not need to include your name or address.",
+        "outline": [],
+        "vocab": [
+          {
+            "phrase": "PHÂN TÍCH ĐỀ & CHECKLIST 3 Ý BẮT BUỘC (MÔ HÌNH F – S – C) / • Người nhận: Ms. Emma (nhân viên sân bay) → Văn phong TRANG TRỌNG (Dear Ms. Emma, ... / Best regards, hoặc Yours sincerely,). Không viết tắt. / • Checklist 3 ý bắt buộc (F - S - C): (1) Flight details: Số hiệu chuyến bay (VN210), ngày bay, giờ khởi hành (departed) & giờ đến (arrived).",
+            "meaning": "(2) Suitcase description: Kích thước (medium-sized), màu sắc (dark blue in colour), hãng (Samsonite), đặc điểm nhận dạng (4 wheels, a red ribbon attached to the handle, small scratches on the front). — (3) Contact information: Số điện thoại & email + sẵn sàng nghe máy cả ngày (reachable throughout the day)."
+          },
+          {
+            "phrase": "Cột A",
+            "meaning": "Đáp án — Nghĩa tiếng Việt — Mẹo nhớ nhanh"
+          },
+          {
+            "phrase": "1. Flight number",
+            "meaning": "1 - b — Số hiệu chuyến bay — Flight (chuyến bay) + number (số)"
+          },
+          {
+            "phrase": "2. Departure time (depart)",
+            "meaning": "2 - d — Thời gian khởi hành — De-part = tách ra khỏi cổng → khởi hành"
+          },
+          {
+            "phrase": "3. Arrival time (land)",
+            "meaning": "3 - c — Thời gian đến — Arrive (đến) / land (hạ cánh)"
+          },
+          {
+            "phrase": "4. Checked luggage",
+            "meaning": "4 - a — Hành lý ký gửi — Check-in xong gửi xuống hầm máy bay"
+          },
+          {
+            "phrase": "5. Suitcase",
+            "meaning": "5 - e — Vali — Suit (đồ vest) + case (hộp đựng) → vali"
+          },
+          {
+            "phrase": "6. Handle (n)",
+            "meaning": "6 - f — Tay cầm — Hand (bàn tay) + le → chỗ tay nắm"
+          },
+          {
+            "phrase": "7. Contact details",
+            "meaning": "7 - g — Thông tin liên lạc — Details = thông tin chi tiết (SĐT, email)"
+          },
+          {
+            "phrase": "8. Airline",
+            "meaning": "8 - h — Hãng hàng không — VD: Vietnam Airlines, VietJet Air"
+          },
+          {
+            "phrase": "9. Lost property",
+            "meaning": "9 - i — Đồ thất lạc — Quầy 'Lost & Found / Lost Property' ở sân bay"
+          },
+          {
+            "phrase": "Câu",
+            "meaning": "Đáp án đúng — Giải thích ngữ pháp & Collocation"
+          },
+          {
+            "phrase": "1",
+            "meaning": "flight number — My flight number was VN210. (Số hiệu chuyến bay)"
+          },
+          {
+            "phrase": "2",
+            "meaning": "departed — departed from [địa điểm] at [giờ] = khởi hành từ... lúc..."
+          },
+          {
+            "phrase": "3",
+            "meaning": "arrived — arrived at [sân bay] = đến sân bay (địa điểm nhỏ dùng AT)"
+          }
+        ],
+        "sample": "Dear Ms. Emma,\n\nThank you for your email and for your assistance in locating my lost suitcase. I am writing to provide the information you requested.\n\nRegarding my flight details, I travelled on flight VN210 operated by Vietnam Airlines on 20 December 2026. The flight departed from Ho Chi Minh City at 8:30 a.m. and arrived at Seoul Airport at 3:00 p.m.\n\nAs for my suitcase, it is a medium-sized, 24-inch hard-shell suitcase in dark blue. It was manufactured by Samsonite and has four wheels. One distinctive feature is a red ribbon attached to the handle, which makes it easier to identify. Additionally, there are a few small scratches on the front of the suitcase.\n\nYou can contact me by phone at 09xxxxxxxx or reach me by email at example@gmail.com. I am reachable throughout the day if you need any further information.\n\nThank you again for your help. I look forward to hearing from you soon.\n\nBest regards,",
+        "analysis": "Giải chi tiết 4 Bài tập bổ trợ Writing Task 1 (Tất cả bài tập chưa có đáp án trong đề gốc)\n► Bài tập 1 — Nối từ vựng với nghĩa tiếng Việt:\n► Bài tập 2 — Điền từ vào chỗ trống (Complete the sentences):\n► Bài tập 3 — Chọn cách diễn đạt tự nhiên nhất (Choose the best description):\n► Bài tập 4 — Dịch câu sang tiếng Anh (Translate into English):\nA. Flight details: I travelled on flight VN210 on 20 December 2026.\nMy flight departed at 8:30 a.m. and arrived at Seoul Airport at 3:00 p.m.\nB. Suitcase description: My suitcase is medium-sized and navy blue in colour. It is made by Samsonite and has four wheels. A red ribbon is tied/attached to the handle to make it easy to identify. Additionally, there are a few small scratches on the front of the suitcase.\nC. Contact information: You can contact me by phone at 09xxxxxxxx. My email address is example@gmail.com. I am willing to provide further information if necessary.",
+        "id": "e26-12-2026-w1"
+      },
+      {
+        "title": "Smartphones for Elderly People (Dạng Advantages & Disadvantages)",
+        "task": "Task 2",
+        "minWords": 250,
+        "minutes": 40,
+        "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic.\nTechnology, especially smartphones, has become increasingly popular among elderly people in recent years. While some believe that these devices bring many benefits to older adults, others argue that they may also have negative effects on their lives.\nWrite an essay to discuss the advantages and disadvantages of using smartphones for elderly people.",
+        "outline": [
+          "SƠ ĐỒ NHỚ Ý NHANH — QUY TẮC 'C - N vs H - S' + KỸ THUẬT BEFORE – AFTER – IMPACT / • 2 Ưu điểm — C - N: (1) Connect with family (Gọi video, nhắn tin với con cháu ở xa → bớt cô đơn, giữ tình cảm gắn kết). (2) News & information (Trước đây đọc báo giấy/xem TV cố định → nay đọc tin tức, thời tiết, thông tin y tế mọi lúc mọi nơi → tiết kiệm thời gian, luôn cập nhật). / • 2 Nhược điểm — H - S: (1) Health problems (Nhìn màn hình lâu gây mỏi mắt eye strain, đau đầu, dùng khuya gây mất ngủ). (2) Scams (Kỹ năng số hạn chế → dễ dính lừa đảo trực tuyến, tin nhắn/link giả mạo, giả danh ngân hàng → mất tiền tiết kiệm & lộ thông tin cá nhân)."
+        ],
+        "vocab": [],
+        "sample": "In today's fast-paced world, the use of smartphones among elderly people has become a widely discussed topic. While smartphones offer clear benefits, they also bring certain risks. The following essay will explore both the advantages and disadvantages of smartphones for older adults.\n\nOn the one hand, smartphones bring two main benefits to elderly people. First, they help older adults stay connected with their families. For example, they can make video calls or send messages to their children and relatives who live far away, which helps them feel less lonely. Second, smartphones allow seniors to read news and search for useful information such as weather updates or health advice anytime they want, saving time and keeping them updated with the world.\n\nOn the other hand, smartphones can cause two main problems for older adults. First, using them for too long may negatively affect their health. Looking at small screens for many hours can cause eye strain and headaches, while using phones late at night makes it harder to sleep well. Second, elderly people may easily become victims of online scams because many do not know how to recognize fake messages or suspicious links. As a result, they may lose money or have their personal information stolen.\n\nIn conclusion, smartphones bring both pros and cons to elderly users. Although they help seniors stay connected and informed, families should guide them to use smartphones safely and moderately to protect their health and finances.\n\nIn recent years, smartphones have become increasingly popular among older people. Although these devices offer several benefits, such as helping seniors stay connected with their families and keep up with current events, they can also harm their health and expose them to online scams.\n\nOn the one hand, smartphones provide two major advantages for elderly users. First, they enable older adults to maintain close relationships with their families, particularly when children or relatives live far away. By making video calls and sending messages regularly without having to travel long distances, seniors feel less lonely and more emotionally supported. Second, smartphones help older people stay informed about current events. Whereas they previously relied on printed newspapers, radio, or television, they can now access online news applications anytime and anywhere, allowing them to receive timely updates on important events around the world.\n\nOn the other hand, smartphone use can also create serious drawbacks for older adults. One major concern is that excessive screen time may lead to health issues, including eye strain, headaches, and poor sleep quality when used late at night. Another significant disadvantage is vulnerability to online scams. Because many seniors have limited digital literacy, they may struggle to identify fraudulent messages, suspicious links, or fake websites. Scammers frequently exploit this by impersonating bank staff or officials, causing elderly victims to lose their savings or personal data.\n\nIn conclusion, smartphones greatly benefit older adults by strengthening family ties and improving access to information, yet overuse can harm their health and limited digital skills leave them vulnerable to fraud. Therefore, younger family members and local authorities should guide seniors on safe and balanced smartphone usage.",
+        "analysis": "",
+        "id": "e26-12-2026-w2"
+      }
+    ],
+    "speaking": [
+      {
+        "part": "Part 1",
+        "title": "Flowers & High School",
+        "prepSec": 0,
+        "talkSec": 180,
+        "tip": "",
+        "items": [
+          {
+            "q": "Flowers Q1: Do you like flowers?",
+            "answer": "Yes, I really like flowers because they are beautiful, smell fresh, and help me feel relaxed. I sometimes buy flowers to decorate my room and brighten my mood.",
+            "keywords": "beautiful • fresh • brighten my mood"
+          },
+          {
+            "q": "Flowers Q2: What flowers are popular in your country?",
+            "answer": "In Vietnam, roses and lotus flowers are very popular. Roses are widely sold as gifts, while the lotus is our national flower. During Tet, peach and apricot blossoms are everywhere.",
+            "keywords": "roses • lotus (national flower) • peach/apricot blossoms"
+          },
+          {
+            "q": "Flowers Q3: Are there any flowers with special meanings?",
+            "answer": "Yes, definitely. Roses symbolize love and are popular on Valentine's Day, lotus flowers represent purity, and apricot or peach blossoms bring luck and happiness at Lunar New Year.",
+            "keywords": "roses = love • lotus = purity • Tet flowers = luck"
+          },
+          {
+            "q": "High School Q1: Did you like your high school? Why?",
+            "answer": "Yes, I loved my high school because I had close friends—many of whom I still keep in touch with—and enthusiastic teachers who explained complex lessons clearly.",
+            "keywords": "close friends • enthusiastic teachers • great memories"
+          },
+          {
+            "q": "High School Q2: What was your favorite subject?",
+            "answer": "My favorite subject was English because it is interesting and practical. It allows me to communicate with foreigners and search for useful knowledge on international websites.",
+            "keywords": "English • practical • communicate with foreigners"
+          },
+          {
+            "q": "High School Q3: Does the school need any improvements?",
+            "answer": "Yes, I think it should upgrade classroom facilities by adding more air conditioners for hot afternoons and buying more computers so students can improve their digital skills.",
+            "keywords": "air conditioners • more computers • digital skills"
+          }
+        ],
+        "sample": ""
+      },
+      {
+        "part": "Part 2",
+        "title": "Thăm bạn thân bị ốm ở nhà (Flower vase / Color pens & drawing notebook / Healthy snacks)",
+        "prepSec": 60,
+        "talkSec": 180,
+        "tip": "Chiến thuật 1 CHỌN – 2 BỎ: Mẹo chọn khi thăm NGƯỜI ỐM (Ưu tiên THIẾT THỰC & TỐT CHO SỨC KHỎE): Chọn HEALTHY SNACKS như trái cây tươi, nước ép, sữa chua (cung cấp vitamin, tăng đề kháng giúp mau khỏi bệnh, vừa xem phim vừa ăn được, thể hiện sự quan tâm thiết thực) → Chê FLOWER VASE (chỉ để trang trí, không thiết thực cho người đang mệt) và COLOR PENS & DRAWING NOTEBOOK (người đang ốm mệt không đủ sức vẽ, và có thể họ không thích vẽ).",
+        "items": [],
+        "sample": "My close friend is sick and has to stay at home, so I want to visit them with a gift. Among three options—a flower vase, color pens with a drawing notebook, and healthy snacks—I think healthy snacks are definitely the best choice.\n\nFirst of all, healthy snacks such as fresh fruits, fruit juice, and yogurt are very practical and good for recovery. They provide essential vitamins and nutrients that boost the immune system and help my friend get better faster. Second, while resting at home, my friend can easily enjoy these snacks when watching movies or listening to music, which makes them feel cared for and cheered up.\n\nOn the other hand, I do not choose a flower vase because it is mainly for decoration and not very practical when someone is ill. Similarly, color pens and a drawing notebook are not suitable because a sick person usually feels too weak and tired to draw, and they might not even enjoy drawing.\n\nIn conclusion, healthy snacks are the most thoughtful and useful gift for my sick friend."
+      },
+      {
+        "part": "Part 3",
+        "title": "Having a healthy diet is good for your health",
+        "prepSec": 60,
+        "talkSec": 240,
+        "tip": "",
+        "items": [],
+        "sample": "Trình bày Topic: I strongly believe that having a healthy diet is essential for our health for several reasons. First, it refreshes our mind because nutritious food provides energy, vitamins, and minerals that help our brain function well, improving concentration at work and study. Second, a healthy diet prevents diseases by strengthening our immune system, protecting us from both common colds and chronic illnesses like heart disease or diabetes. Third, eating the right amounts keeps us fit and helps maintain a healthy weight. Finally, in my opinion, a healthy diet also improves sleep quality—eating light, nutritious dinners helps us sleep deeper and wake up feeling fresh. In short, good nutrition is the foundation of a healthy life.",
+        "followUp": [
+          "Follow-up 1 (What makes your diet balanced?): A balanced diet means eating different food groups in proper amounts: plenty of vegetables and fruits, lean protein like fish, eggs, or chicken, and whole grains, while limiting fast food and sugar and drinking plenty of water.",
+          "Follow-up 2 (How to raise awareness in your country?): Both schools and the government should work together. Schools can teach children about the risks of junk food, while the government can run social media campaigns showing how to cook simple, healthy meals at home.",
+          "Follow-up 3 (Balanced diet vs Regular exercise?): Both are equally important and complement each other. A balanced diet supplies essential nutrients for the body to function, while regular exercise strengthens muscles, burns calories, and reduces stress. We need both to stay truly healthy."
+        ]
+      }
+    ],
+    "tips": {
+      "vocabMnemonics": [
+        {
+          "word": "distinctive feature / attached to the handle",
+          "meaning": "đặc điểm nổi bật / được gắn vào tay cầm",
+          "trick": "Writing Task 1 (Mô tả đồ thất lạc)",
+          "phrase": ""
+        },
+        {
+          "word": "be reachable throughout the day",
+          "meaning": "có thể liên lạc được cả ngày",
+          "trick": "Writing Task 1 Formal",
+          "phrase": ""
+        },
+        {
+          "word": "eye strain / limited digital literacy",
+          "meaning": "mỏi mắt / hạn chế kỹ năng số",
+          "trick": "Writing Task 2 B2 (Smartphones for elderly)",
+          "phrase": ""
+        },
+        {
+          "word": "vulnerable to online scams / fraudulent",
+          "meaning": "dễ bị lừa đảo trực tuyến / gian lận giả mạo",
+          "trick": "Writing Task 2 B2",
+          "phrase": ""
+        },
+        {
+          "word": "boost the immune system / recover faster",
+          "meaning": "tăng hệ miễn dịch / hồi phục nhanh hơn",
+          "trick": "Speaking Part 2 & 3 (Chủ đề Sức khỏe)",
+          "phrase": ""
+        },
+        {
+          "word": "chronic diseases / lean protein",
+          "meaning": "bệnh mạn tính / đạm nạc ít béo",
+          "trick": "Speaking Part 3 (Healthy diet)",
+          "phrase": ""
+        }
+      ],
+      "paraphraseMap": [],
+      "readingFormulas": [],
+      "writingFormulas": [
+        "SƠ ĐỒ NHỚ Ý NHANH — QUY TẮC 'C - N vs H - S' + KỸ THUẬT BEFORE – AFTER – IMPACT / • 2 Ưu điểm — C - N: (1) Connect with family (Gọi video, nhắn tin với con cháu ở xa → bớt cô đơn, giữ tình cảm gắn kết). (2) News & information (Trước đây đọc báo giấy/xem TV cố định → nay đọc tin tức, thời tiết, thông tin y tế mọi lúc mọi nơi → tiết kiệm thời gian, luôn cập nhật). / • 2 Nhược điểm — H - S: (1) Health problems (Nhìn màn hình lâu gây mỏi mắt eye strain, đau đầu, dùng khuya gây mất ngủ). (2) Scams (Kỹ năng số hạn chế → dễ dính lừa đảo trực tuyến, tin nhắn/link giả mạo, giả danh ngân hàng → mất tiền tiết kiệm & lộ thông tin cá nhân)."
+      ]
     }
   }
 ];
