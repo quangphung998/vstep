@@ -2285,7 +2285,8 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             else if (tab === 'review') updateHeaderTitle('Ôn hôm nay');
             else if (tab === 'vocab-bank') updateHeaderTitle('Kho Từ Vựng');
             else if (tab === 'vstep-skills') updateHeaderTitle('4 Kỹ Năng VSTEP');
-            else if (tab === 'mock-exams') updateHeaderTitle('Luyện Đề R&W');
+            else if (tab === 'mock-exams') updateHeaderTitle('Luyện Đề VSTEP');
+            else if (tab === 'cheatsheet') updateHeaderTitle('Cẩm Nang Tủ');
             else if (tab === 'extra-practice') updateHeaderTitle('Luyện AI');
             else updateHeaderTitle('');
 
@@ -2298,6 +2299,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                     ${main('vocab-bank', 'Từ vựng', tab === 'vocab-bank')}
                     ${main('vstep-skills', '4 kỹ năng', tab === 'vstep-skills')}
                     ${main('mock-exams', 'Luyện đề', tab === 'mock-exams')}
+                    ${main('cheatsheet', 'Cẩm nang', tab === 'cheatsheet')}
                     ${main('extra-practice', 'Luyện AI', tab === 'extra-practice')}
                 </div>
                 ${inLesson ? `<div class="flex flex-wrap items-center gap-1.5 mt-2">
@@ -3040,6 +3042,10 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 container.innerHTML = typeof window.renderMockExams === 'function'
                     ? window.renderMockExams()
                     : '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-600">Đang tải bộ đề thi VSTEP...</div>';
+            } else if (appState.activeTab === 'cheatsheet') {
+                container.innerHTML = typeof window.renderCheatsheet === 'function'
+                    ? window.renderCheatsheet()
+                    : '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-600">Đang tải cẩm nang tổng hợp...</div>';
             } else if (appState.activeTab === 'extra-practice') {
                 container.innerHTML = renderExtraPractice();
             } else {
@@ -3142,6 +3148,8 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
     <script src="vstep4skills.js"></script>
     <script src="exams_data.js"></script>
     <script src="exams_ui.js"></script>
+    <script src="cheatsheet_data.js"></script>
+    <script src="cheatsheet_ui.js"></script>
     <script src="sync.js"></script>
 </body>
 </html>
