@@ -2287,6 +2287,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             else if (tab === 'vstep-skills') updateHeaderTitle('4 Kỹ Năng VSTEP');
             else if (tab === 'mock-exams') updateHeaderTitle('Luyện Đề VSTEP');
             else if (tab === 'cheatsheet') updateHeaderTitle('Cẩm Nang Tủ');
+            else if (tab === 'mindmap') updateHeaderTitle('Mindmap 14 Chủ Đề');
             else if (tab === 'extra-practice') updateHeaderTitle('Luyện AI');
             else updateHeaderTitle('');
 
@@ -2300,6 +2301,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                     ${main('vstep-skills', '4 kỹ năng', tab === 'vstep-skills')}
                     ${main('mock-exams', 'Luyện đề', tab === 'mock-exams')}
                     ${main('cheatsheet', 'Cẩm nang', tab === 'cheatsheet')}
+                    ${main('mindmap', 'Mindmap', tab === 'mindmap')}
                     ${main('extra-practice', 'Luyện AI', tab === 'extra-practice')}
                 </div>
                 ${inLesson ? `<div class="flex flex-wrap items-center gap-1.5 mt-2">
@@ -3046,6 +3048,10 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 container.innerHTML = typeof window.renderCheatsheet === 'function'
                     ? window.renderCheatsheet()
                     : '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-600">Đang tải cẩm nang tổng hợp...</div>';
+            } else if (appState.activeTab === 'mindmap') {
+                container.innerHTML = typeof window.renderMindmapSpace === 'function'
+                    ? window.renderMindmapSpace()
+                    : '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-600">Đang tải Mindmap 14 chủ đề...</div>';
             } else if (appState.activeTab === 'extra-practice') {
                 container.innerHTML = renderExtraPractice();
             } else {
@@ -3150,6 +3156,8 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
     <script src="exams_ui.js"></script>
     <script src="cheatsheet_data.js"></script>
     <script src="cheatsheet_ui.js"></script>
+    <script src="mindmap_data.js"></script>
+    <script src="mindmap_ui.js"></script>
     <script src="sync.js"></script>
 </body>
 </html>
