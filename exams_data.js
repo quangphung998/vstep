@@ -1,4 +1,4 @@
-// Dữ liệu Bộ 3 đề thi VSTEP B1 Reading & Writing (kèm đáp án, giải thích, bài mẫu & mẹo nhớ)
+// Dữ liệu Bộ đề thi VSTEP B1 (Reading, Listening & Writing — kèm đáp án, giải thích, bài mẫu & mẹo nhớ)
 window.VSTEP_MOCK_EXAMS = [
   {
     "id": "exam-1",
@@ -2336,6 +2336,804 @@ window.VSTEP_MOCK_EXAMS = [
         "– Khi gặp đề hỏi 'To what extent do you agree or disagree?', thí sinh B1 chọn đồng ý 100% rất dễ bị bí ý sau 180 từ. Hãy dùng công thức 3 bước: Mở bài ('While I understand [lo ngại A], I believe [lệnh cấm B] is too strict, and [giải pháp C] is better') -> Thân bài 1 (thừa nhận mặt có lý của phía kia) -> Thân bài 2 (phản biện 2 lý do không nên cực đoan + đề xuất dung hòa) -> Kết bài.",
         "– Viết theo lối này vừa dễ đạt 260–290 từ, vừa tạo lập luận sắc sảo như mức B2!"
       ]
+    }
+  },
+  {
+    "id": "exam-31-10-2026",
+    "title": "Đề thi 31.10.2026",
+    "subtitle": "Reading: Passage 1 (TV Review: Q1–10) & Passage 3 (Advertising – Art or Pollution?: Q21–30)",
+    "passages": [
+      {
+        "id": "e3110-p1",
+        "part": "Passage 1",
+        "level": "Đề thật 31.10.2026 (Q1–10)",
+        "title": "TV REVIEW — Lucy Chang tells you what's new on your screens this summer",
+        "paragraphs": [
+          "I always look forward to this time of year, and I'm always disappointed! It's the time of year when the TV channels tell us their plans for the summer and every year I tell myself that it might be different. It never is. Take SuperTV, for example. This channel, on our screens for five years now, broadcasts a depressing mix of game shows and music videos. So what do we find in the new schedule? I'm The One, a game show with holidays as prizes, and VJ-TV, yet another music video programme with brainless presenters. They're also planning to repeat the dreadful chat show Star Quality, which is about as entertaining as watching grass grow. Why can't they come up with new ideas?",
+          "Channel 9 does a little better. Now that Train Driver has finished, they've decided to replace it with Staff Room, a reality show that follows teachers around all day. It should be the hit of the summer, giving us an idea of what really goes on when the lesson is over. Who doesn't want to see and hear what teachers say about their students at the end of the school day? Great stuff! Together with Life in Aylesford Street, the soap opera that everyone's talking about, it looks like Channel 9 could be the channel to watch this summer.",
+          "Over on BTV1, Max Read is back with Joke-a-Cola, the comedy show. The first series was slightly amusing, the second hilarious. Let's wait and see what the third series is like. Comedy is difficult to get right, but it ought to be great. I wish I could say the same about the sitcom, Oh! Those Kids! It's enough to look at the expressions on the faces of the cast! It's obvious they know it's rubbish and the script is just so badly written! Oh! Those writers!",
+          "The programme makers must think we'll watch anything. That's just not true. People might have hundreds of channels on their TV or might live near a cinema with a dozen screens. There is so much choice of entertainment these days - TV, the cinema, the theatre, even the internet that they have to work hard to keep their audience. What they should be doing is making new, exciting programmes. Where are the programmes that make people think they must stay in to watch them?",
+          "We have to ask ourselves what entertainment is. We have to think about what people do with their leisure time. Television has been popular for about 50-60 years but it might not be popular forever. More people are going to the cinema and theatre than ever before. More people are surfing the internet or playing computer games than ever before. If Oh! Those Kids! is all that the TV can offer, why should we watch it? With one or two exceptions, this summer's programmes will make more people turn off than turn on."
+        ],
+        "questions": [
+          {
+            "num": 1,
+            "q": "At this time of year",
+            "options": [
+              "The TV channels change all their programmes.",
+              "The writer disappoints the TV channels with her reviews.",
+              "The writer hopes for something that never happens.",
+              "The writer's favourite programmes often disappear."
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Đoạn 1: \"I always look forward to this time of year, and I'm always disappointed! ... every year I tell myself that it might be different. It never is.\" (Tôi luôn mong chờ dịp này và luôn thất vọng! Năm nào tôi cũng tự nhủ có lẽ sẽ khác, nhưng chẳng bao giờ khác cả.) | Phân tích: Loại A vì các kênh không đổi hết chương trình (vẫn chiếu lại đồ cũ). Loại B vì ĐẢO NGƯỢC chủ-vị (tác giả thất vọng, chứ không phải làm các kênh TV thất vọng). Loại D không được nhắc tới. | Mẹo nhớ: Cụm 'look forward to' + 'might be different' = hopes for something; 'It never is' = never happens. Luôn cảnh giác bẫy đảo chủ ngữ (B).",
+            "vocab": ""
+          },
+          {
+            "num": 2,
+            "q": "How does the writer describe the current programmes on SuperTV?",
+            "options": [
+              "exciting",
+              "informative",
+              "strange",
+              "disappointing"
+            ],
+            "answer": 3,
+            "explain": "Dẫn chứng: Đoạn 1: \"Take SuperTV, for example... broadcasts a depressing mix... brainless presenters... dreadful chat show... as entertaining as watching grass grow.\" (Hỗn hợp gây chán nản, MC thiếu muối, show kinh khủng, chán như ngồi xem cỏ mọc.) | Phân tích: A (thú vị), B (nhiều thông tin), C (kỳ lạ) đều sai về sắc thái. Toàn bộ tính từ tác giả dùng cho SuperTV đều mang nghĩa tiêu cực mạnh (depressing, brainless, dreadful) → tương ứng 'disappointing' (gây thất vọng). | Mẹo nhớ: Thành ngữ 'as entertaining as watching grass grow' = cực kỳ nhàm chán! Khi gặp câu hỏi thái độ (describe/attitude), gom tất cả tính từ cảm xúc để xác định cực (+) hay (-).",
+            "vocab": ""
+          },
+          {
+            "num": 3,
+            "q": "What does 'They' in line 7 refer to?",
+            "options": [
+              "SuperTV",
+              "the TV channels",
+              "the presenters of VJ-TV",
+              "TV viewers"
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 1: \"Take SuperTV, for example. This channel... broadcasts... So what do we find in the new schedule? I'm The One... and VJ-TV, yet another music video programme with brainless presenters. They're also planning to repeat the dreadful chat show Star Quality...\" | Phân tích: Bẫy kinh điển là C (the presenters of VJ-TV) vì đứng ngay sát chữ 'They'. Tuy nhiên, xét nghĩa động từ: 'planning to repeat the dreadful chat show' (lên kế hoạch phát lại một talkshow) — chỉ có NHÀ ĐÀI (SuperTV) mới lên lịch phát sóng, MC không làm việc này! Loại B vì cả đoạn đang lấy ví dụ riêng về SuperTV. | Mẹo giải câu quy chiếu (Reference): Đừng chọn danh từ gần nhất một cách máy móc! Hãy ghép từng đáp án vào vị trí chữ 'They' rồi dịch nghĩa xem chủ thể nào thực hiện được hành động phía sau. Lưu ý trong tiếng Anh-Anh, tên công ty/kênh TV dùng đại từ 'they'.",
+            "vocab": ""
+          },
+          {
+            "num": 4,
+            "q": "The writer says that Staff Room will probably",
+            "options": [
+              "be successful.",
+              "shock students.",
+              "be worse than Train Driver.",
+              "be on instead of Life in Aylesford Street."
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 2: \"Staff Room, a reality show that follows teachers around all day. It should be the hit of the summer...\" (Nó chắc chắn sẽ là cú hit/thành công lớn của mùa hè.) | Phân tích: Loại B vì bài chỉ nói ai cũng tò mò xem giáo viên nói gì về học sinh, không nói sẽ gây sốc. Loại C sai vì tác giả khen 'Great stuff!'. Loại D bẫy rất tinh vi: Staff Room thay thế 'Train Driver', còn nó chiếu CÙNG VỚI ('Together with') 'Life in Aylesford Street'. | Mẹo nhớ Paraphrase: 'the hit of the summer' = be very successful. 'should be' trong ngữ cảnh dự đoán = will probably.",
+            "vocab": ""
+          },
+          {
+            "num": 5,
+            "q": "Characters of the show Staff Room are",
+            "options": [
+              "students",
+              "teachers",
+              "travelers",
+              "Channel 9's audience"
+            ],
+            "answer": 1,
+            "explain": "Dẫn chứng: Đoạn 2: \"...Staff Room, a reality show that follows teachers around all day.\" (Chương trình thực tế theo chân các giáo viên suốt cả ngày.) | Phân tích: Loại A (students chỉ là đối tượng giáo viên nhắc tới cuối ngày), C (liên quan bẫy từ Train Driver), D (khán giả). | Mẹo nhớ: 'Staff room' = phòng giáo viên trong trường học → nhân vật chính chắc chắn là teachers.",
+            "vocab": ""
+          },
+          {
+            "num": 6,
+            "q": "The word \"hilarious\" in line 15 can be best replaced by",
+            "options": [
+              "amusing",
+              "informative",
+              "strange",
+              "up-to-date"
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 3: \"Max Read is back with Joke-a-Cola, the comedy show. The first series was slightly amusing, the second hilarious.\" (Phần 1 hơi buồn cười, phần 2 thì cực kỳ hài hước.) | Phân tích: B (nhiều thông tin), C (kỳ lạ), D (cập nhật) đều không thuộc trường nghĩa hài hước (comedy). Chỉ có A (amusing = vui nhộn/hài hước) cùng trường nghĩa. | Mẹo nhớ từ vựng: Hilarious = extremely funny / very amusing (cười nghiêng ngả). Nhớ thang cấp độ: slightly amusing (hơi vui) < funny (vui) < hilarious (cực kỳ hài).",
+            "vocab": ""
+          },
+          {
+            "num": 7,
+            "q": "The writer thinks that Joke-a-Cola is now",
+            "options": [
+              "more difficult to understand.",
+              "more popular with viewers.",
+              "funnier than before.",
+              "more like a sitcom."
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Đoạn 3: \"The first series was slightly amusing, the second hilarious.\" (Phần 1 hơi vui, phần 2 cực kỳ hài → ngày càng hài hơn trước.) | Phân tích: Loại A (chữ 'difficult' nằm ở câu 'Comedy is difficult to get right' — bẫy lặp từ!). Loại B không nói về độ phổ biến. Loại D sai vì 'sitcom' là nói về show khác (Oh! Those Kids!). | Mẹo giải: Khi thấy cấu trúc so sánh tiến triển (first = slightly amusing → second = hilarious), đáp án sẽ dùng dạng so sánh hơn (funnier than before).",
+            "vocab": ""
+          },
+          {
+            "num": 8,
+            "q": "Because of the various choice of entertainment",
+            "options": [
+              "people watch more television.",
+              "people move to areas with more facilities.",
+              "programme makers have to tell lies.",
+              "programmes have to be more exciting."
+            ],
+            "answer": 3,
+            "explain": "Dẫn chứng: Đoạn 4: \"There is so much choice of entertainment these days - TV, the cinema, the theatre, even the internet that they have to work hard to keep their audience. What they should be doing is making new, exciting programmes.\" | Phân tích: Loại A (ngược nghĩa — người ta bớt xem TV). Loại B bẫy từ 'live near a cinema'. Loại C không có trong bài. | Mẹo nhớ: 'so much choice of entertainment' = 'the various choice of entertainment'; 'should be making new, exciting programmes' = 'programmes have to be more exciting'.",
+            "vocab": ""
+          },
+          {
+            "num": 9,
+            "q": "The writer thinks that television",
+            "options": [
+              "will never be as popular as the theatre is.",
+              "should show more programmes about hobbies.",
+              "could lose its popularity in the future.",
+              "ought to provide more than just entertainment."
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Đoạn 5: \"Television has been popular for about 50-60 years but it might not be popular forever.\" (TV nổi tiếng 50-60 năm rồi nhưng có thể sẽ không nổi tiếng mãi mãi.) | Phân tích: Loại A (không so sánh TV không bao giờ bằng nhà hát). Loại B & D không có thông tin. | Mẹo nhớ Paraphrase: 'might not be popular forever' = 'could lose its popularity in the future' (might = could; not popular forever = lose popularity).",
+            "vocab": ""
+          },
+          {
+            "num": 10,
+            "q": "Which of the following channels would the author most probably recommend viewers to watch?",
+            "options": [
+              "SuperTV",
+              "Channel 9",
+              "BTV1",
+              "All of them"
+            ],
+            "answer": 1,
+            "explain": "Dẫn chứng: Đoạn 2: \"...it looks like Channel 9 could be the channel to watch this summer.\" (Có vẻ Channel 9 sẽ là kênh đáng xem nhất mùa hè này.) | Phân tích: Loại A (SuperTV bị chê thậm tệ), loại C (BTV1 có 1 show hay là Joke-a-Cola nhưng show Oh! Those Kids! bị chê là 'rubbish'), loại D sai. | Mẹo nhớ: Cụm 'the [noun] to watch' = thứ đáng xem nhất / nên xem nhất.",
+            "vocab": ""
+          }
+        ]
+      },
+      {
+        "id": "e3110-p3",
+        "part": "Passage 3",
+        "level": "Đề thật 31.10.2026 (Q21–30)",
+        "title": "ADVERTISING — ART OR POLLUTION?",
+        "paragraphs": [
+          "How many adverts do you think you'll see today? 10? 30? According to the market research firm Yankelovich, some of us see as many as 2,000-5,000 adverts a day! There are adverts all around us. Most of the time we're not even consciously aware of them. But think about your town or city. How many billboards, shop signs and posters does it have?",
+          "Tokyo, in Japan, takes urban advertising to the extreme. Although the city temples may still lay claim to being more impressive, the explosion of sound and colour in the commercial centre can take your breath away. Whether you find the overall effect stunning or nightmarish is a question of personal taste. However, it would be hard not to admire the advertisers' ingenuity. Recent innovations include interactive games projected onto walls for people to play. 'Smellvertising' is also catching on - that's the idea of using pleasant smells like chocolate to attract consumers' attention!",
+          "Innovations in Tokyo are of huge significance in the world of advertising because where Tokyo leads, other cities soon follow. Big cities from New York to London already have outdoor television screens. Although Tokyo is far from being universally admired, many urban authorities find its approach to advertising exciting and dynamic. So what's the problem?",
+          "'If every city copied Tokyo, it would be absolutely terrible!' exclaims Roberta Calvino of the advertising watchdog group, Ad Alert. 'At the moment, Tokyo's futuristic style sets it apart. It invites our attention because there's simply nothing like it. But we don't need 100 poor imitations. In many cities, advertising is as bad as litter or vandalism; it spoils our environment. Go beyond the city outskirts and you'll find that advertising is taking over the countryside, too. The world's biggest advert was actually in a field in Austria, below the flight path to Vienna airport. It was the size of 50 football pitches!'",
+          "According to Roberta, advertising can also influence the way we think and feel. 'Advertisers want to convince us that their products will make us happy or successful. Unfortunately, that's all an illusion - you can't simply \"buy\" a celebrity lifestyle at the shops! Nevertheless, advertisers work hard to get us to swallow this message. For instance, fashion brands prefer to advertise using images of glamorously made-up supermodels because they want \"ordinary\" girls to feel inadequate in comparison as the more dissatisfied we feel with our lives, the more we'll spend to cheer ourselves up! Although outdoor advertising may seem to make less of an immediate impression than TV commercials, its message can have greater force.'",
+          "In 2007, one Brazilian city made a radical protest. Gilberto Kassab, the mayor of São Paulo, ordered the removal of more than 15,000 adverts! In justification, he condemned urban advertising in very strong terms as 'visual pollution'. Unsurprisingly, this made many local businesses unhappy. One marketing executive argued that adverts 'are more like works of art, hiding grey office blocks and industrial estates,' However, a more typical response can be summed up in this statement from Isuara dos Santos, 19. 'If we'd known what a difference it would make, we'd have got rid of the adverts years ago. Now we can see the real Sào Paulo, and it's wonderful!'"
+        ],
+        "questions": [
+          {
+            "num": 21,
+            "q": "What is the main point of the first paragraph?",
+            "options": [
+              "We see more adverts than we realise.",
+              "Many people are annoyed by television advertising.",
+              "We do not pay enough attention to adverts.",
+              "Advertising has increased in towns and cities."
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 1: \"How many adverts do you think you'll see today? 10? 30? ... some of us see as many as 2,000-5,000 adverts a day! ... Most of the time we're not even consciously aware of them.\" | Phân tích: Loại B (không nói đến TV hay sự bực bội ở đoạn 1). Loại C (không nói chúng ta 'không chú ý đủ', mà là 'không nhận thức được số lượng'). Loại D không so sánh sự gia tăng theo thời gian. | Mẹo nhớ Paraphrase: 'not consciously aware of' = don't realise (không nhận ra). Ta nghĩ 10–30, thực tế 2.000–5.000 → nhiều hơn ta tưởng!",
+            "vocab": ""
+          },
+          {
+            "num": 22,
+            "q": "Yankelovich is",
+            "options": [
+              "A marketing company",
+              "A manufacturing company",
+              "A market research company",
+              "A consulting firm"
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Đoạn 1: \"According to the market research firm Yankelovich...\" | Phân tích: A (marketing), B (sản xuất), D (tư vấn) đều sai chi tiết. Chỉ C thay chữ 'firm' = 'company'. | Mẹo nhớ: firm = company = enterprise (công ty). Câu hỏi Detail siêu dễ ăn điểm, chỉ cần scan tên riêng Yankelovich!",
+            "vocab": ""
+          },
+          {
+            "num": 23,
+            "q": "What do we learn about the writer's opinion of advertising in Tokyo in the second paragraph?",
+            "options": [
+              "It lacks a personal appeal for him.",
+              "He thinks that it is very creative.",
+              "It seems excessive to him.",
+              "He thinks it is Tokyo's main attraction."
+            ],
+            "answer": 1,
+            "explain": "Dẫn chứng: Đoạn 2: \"Whether you find the overall effect stunning or nightmarish is a question of personal taste. However, it would be hard not to admire the advertisers' ingenuity. Recent innovations include interactive games... 'Smellvertising'...\" | Phân tích: Loại A (tác giả không nói nó thiếu sức hút với riêng mình, chỉ nói tùy gu mỗi người). Loại C (bẫy từ 'to the extreme' chỉ mang tính mô tả mức độ, câu chốt ý tác giả nằm sau 'However'). Loại D sai vì bài nói các ngôi đền (temples) vẫn có thể ấn tượng hơn. | Mẹo giải câu quan điểm tác giả: Luôn nhìn sau từ chuyển ý 'HOWEVER'! Cụm phủ định kép 'hard not to admire' = chắc chắn phải ngưỡng mộ; 'ingenuity' + 'innovations' = very creative (rất sáng tạo).",
+            "vocab": ""
+          },
+          {
+            "num": 24,
+            "q": "Why do advertisers see Tokyo as important?",
+            "options": [
+              "It sets trends which are often copied.",
+              "Its distinctive style is popular with everyone.",
+              "It reflects trends that are popular elsewhere.",
+              "Its style is imitated in every city."
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 3: \"Innovations in Tokyo are of huge significance in the world of advertising because where Tokyo leads, other cities soon follow.\" | Phân tích: Loại B vì sai hoàn toàn ('far from being universally admired' = không phải ai cũng thích). Loại C bị ĐẢO NGƯỢC (Tokyo dẫn đầu, không phải phản ánh xu hướng nơi khác). Loại D dính BẪY TỪ TUYỆT ĐỐI 'every city' (bài chỉ nói 'other cities'). | Mẹo nhớ: 'where X leads, others soon follow' = X tạo xu hướng (sets trends) để nơi khác bắt chước (copied). Luôn cảnh giác các từ tuyệt đối như every, all, always, never!",
+            "vocab": ""
+          },
+          {
+            "num": 25,
+            "q": "What does the writer mean by 'sets it apart' in line 16?",
+            "options": [
+              "makes it seem individual and different.",
+              "is something which visitors find very inviting",
+              "gives it something in common with other cities",
+              "lends it a highly unattractive appearance"
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 4: \"At the moment, Tokyo's futuristic style sets it apart. It invites our attention because there's simply nothing like it.\" | Phân tích: Loại B (bẫy câu kế tiếp 'invites our attention'). Loại C trái nghĩa ('in common' = giống nhau). Loại D trái sắc thái. | Mẹo đoán nghĩa cụm từ: Câu ngay sau giải thích nghĩa cụm trước: 'there's simply nothing like it' (không có gì giống nó cả) → set sth apart = làm cho nổi bật, khác biệt hẳn so với phần còn lại.",
+            "vocab": ""
+          },
+          {
+            "num": 26,
+            "q": "In the fourth paragraph, Roberta Calvino suggests that",
+            "options": [
+              "the largest adverts can usually be found in rural areas.",
+              "advertising is a particularly bad problem in Austria.",
+              "outdoor advertising extends beyond urban areas.",
+              "modern adverts are continuing to grow in size."
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Đoạn 4: \"Go beyond the city outskirts and you'll find that advertising is taking over the countryside, too. The world's biggest advert was actually in a field in Austria...\" | Phân tích: Loại A (bẫy từ 'usually' — bài chỉ đưa 1 ví dụ duy nhất ở Áo). Loại B (Áo chỉ là 1 ví dụ minh họa, không nói là nước bị nặng nhất). Loại D không nhắc chuyện quảng cáo đang tiếp tục to lên. | Mẹo nhớ Paraphrase: 'beyond the city outskirts + countryside' = 'extends beyond urban areas' (lan ra ngoài khu vực đô thị).",
+            "vocab": ""
+          },
+          {
+            "num": 27,
+            "q": "What does Roberta tell us about urban advertising in the fifth paragraph?",
+            "options": [
+              "It can be rather unconvincing.",
+              "It helps us to fulfil our dreams.",
+              "It particularly affects women.",
+              "It can lower our self-confidence."
+            ],
+            "answer": 3,
+            "explain": "Dẫn chứng: Đoạn 5: \"...they want 'ordinary' girls to feel inadequate in comparison as the more dissatisfied we feel with our lives, the more we'll spend to cheer ourselves up!\" | Phân tích: Loại A (trái nghĩa — nó rất có sức thuyết phục/làm ta tin). Loại B (bài nói đó chỉ là ảo tưởng 'illusion'). Loại C là BẪY VÍ DỤ: 'girls' chỉ là 1 ví dụ sau 'For instance', còn thông điệp chung dùng 'us / we' (mọi người). | Mẹo nhớ từ vựng: 'feel inadequate' (cảm thấy mình không đủ tốt/tự ti) = 'lower our self-confidence' (làm giảm sự tự tin).",
+            "vocab": ""
+          },
+          {
+            "num": 28,
+            "q": "What comparison does Roberta make between urban advertising and TV advertising?",
+            "options": [
+              "TV advertising is more effective in the long term.",
+              "It is easier to ignore urban advertising.",
+              "Urban advertising can have more impact.",
+              "There is greater variety in urban advertising."
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Đoạn 5 (câu cuối): \"Although outdoor advertising may seem to make less of an immediate impression than TV commercials, its message can have greater force.\" | Phân tích: Loại A (đảo ngược). Loại B & D không có thông tin so sánh này. | Mẹo nhớ cấu trúc 'Although A, B': Ý trọng tâm luôn nằm ở mệnh đề chính (B)! 'outdoor advertising' = urban advertising; 'greater force' = more impact (tác động mạnh hơn).",
+            "vocab": ""
+          },
+          {
+            "num": 29,
+            "q": "What did the mayor of São Paulo do in 2007?",
+            "options": [
+              "He ordered the removal of more than ten thousand adverts.",
+              "He encourages the establishment of advertising companies in the area.",
+              "He wrote an article about urban advertising.",
+              "He was strongly impressed by the development of advertising firms in the area."
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 6: \"In 2007... Gilberto Kassab, the mayor of São Paulo, ordered the removal of more than 15,000 adverts!\" | Phân tích: B, C, D đều sai hoàn toàn nội dung (thị trưởng cấm quảng cáo và gọi đó là ô nhiễm thị giác). | Mẹo bắt bẫy con số: 15,000 lớn hơn 10,000 → 'more than 15,000' được paraphrase thành 'more than ten thousand' (hơn 10 nghìn). Đừng vội loại đáp án A chỉ vì không thấy số 15,000!",
+            "vocab": ""
+          },
+          {
+            "num": 30,
+            "q": "What response did the mayor get when he removed advertising from Sao Paulo?",
+            "options": [
+              "The majority of private individuals and commercial people supported him.",
+              "Advertisers were willing to display fewer advertisements in the city.",
+              "Local artists were unsure how attractive the office blocks would look.",
+              "Most of the people who lived in the city welcomed his decision."
+            ],
+            "answer": 3,
+            "explain": "Dẫn chứng: Đoạn 6: \"Unsurprisingly, this made many local businesses unhappy... However, a more typical response can be summed up in this statement from Isuara dos Santos, 19... 'Now we can see the real São Paulo, and it's wonderful!'\" | Phân tích: Loại A vì giới kinh doanh ('commercial people / local businesses') KHÔNG ủng hộ ('unhappy'). Loại B & C sai chi tiết. | Mẹo nhớ Paraphrase: 'a more typical response' (phản ứng phổ biến hơn) = Most of the people; 'it's wonderful' = welcomed his decision.",
+            "vocab": ""
+          }
+        ]
+      }
+    ],
+    "writing": [],
+    "listening": [],
+    "tips": {
+      "vocabMnemonics": [
+        {
+          "word": "depressing / dreadful",
+          "meaning": "disappointing (gây thất vọng, tệ hại)",
+          "trick": "Dread (sợ hãi) + ful → tệ khủng khiếp",
+          "phrase": ""
+        },
+        {
+          "word": "the hit of the summer",
+          "meaning": "very successful (thành công vang dội)",
+          "trick": "Giống 'bài hát hit' = cực kỳ thành công",
+          "phrase": ""
+        },
+        {
+          "word": "hilarious (adj)",
+          "meaning": "extremely amusing / funny (cực hài hước)",
+          "trick": "Gắn với comedy show → vui hơn cả funny",
+          "phrase": ""
+        },
+        {
+          "word": "sitcom (n)",
+          "meaning": "situation comedy (phim hài tình huống)",
+          "trick": "Sit(uation) + Com(edy)",
+          "phrase": ""
+        },
+        {
+          "word": "turn off / turn on",
+          "meaning": "tắt TV (mất hứng) / bật TV (hào hứng)",
+          "trick": "Chơi chữ cuối bài: khiến khán giả tắt nhiều hơn bật",
+          "phrase": ""
+        },
+        {
+          "word": "cast / script",
+          "meaning": "dàn diễn viên / kịch bản",
+          "trick": "Cặp từ chuyên ngành phim ảnh hay ra thi VSTEP",
+          "phrase": ""
+        },
+        {
+          "word": "ingenuity (n)",
+          "meaning": "creativity / cleverness (sự khéo léo, sáng tạo)",
+          "trick": "Gần gốc với 'genius' (thiên tài) → sáng tạo",
+          "phrase": ""
+        },
+        {
+          "word": "set sth apart (phr.v)",
+          "meaning": "make unique/different (làm nổi bật, khác biệt)",
+          "trick": "Set (đặt) + apart (tách riêng ra) → khác biệt",
+          "phrase": ""
+        },
+        {
+          "word": "city outskirts (n)",
+          "meaning": "vùng ngoại ô, rìa thành phố",
+          "trick": "Out (ngoài) + skirts (viền) → vùng ven đô",
+          "phrase": ""
+        },
+        {
+          "word": "feel inadequate (adj)",
+          "meaning": "lack confidence (cảm thấy tự ti, không đủ tốt)",
+          "trick": "In (không) + adequate (đủ) → thấy mình kém cỏi",
+          "phrase": ""
+        },
+        {
+          "word": "greater force",
+          "meaning": "more impact (sức tác động lớn hơn)",
+          "trick": "Force = lực, sức mạnh ảnh hưởng",
+          "phrase": ""
+        },
+        {
+          "word": "visual pollution",
+          "meaning": "ô nhiễm thị giác (quá nhiều biển hiệu rối mắt)",
+          "trick": "Visual (thị giác) + pollution (ô nhiễm)",
+          "phrase": ""
+        }
+      ],
+      "paraphraseMap": [
+        {
+          "passage": "the hit of the summer (P1)",
+          "answer": "be successful (Câu 4)",
+          "tip": "hit = thành công vang dội"
+        },
+        {
+          "passage": "might not be popular forever (P1)",
+          "answer": "could lose its popularity (Câu 9)",
+          "tip": "might = could"
+        },
+        {
+          "passage": "hard not to admire ingenuity (P3)",
+          "answer": "very creative (Câu 23)",
+          "tip": "ingenuity cùng gốc với genius"
+        },
+        {
+          "passage": "beyond the city outskirts (P3)",
+          "answer": "extends beyond urban areas (Câu 26)",
+          "tip": "outskirts = rìa thành phố"
+        },
+        {
+          "passage": "greater force (P3)",
+          "answer": "more impact (Câu 28)",
+          "tip": "force = lực tác động"
+        },
+        {
+          "passage": "more than 15,000 adverts (P3)",
+          "answer": "more than ten thousand (Câu 29)",
+          "tip": "15,000 > 10,000 (bẫy số học)"
+        }
+      ],
+      "readingFormulas": [
+        "1. K — Keywords: Đọc câu hỏi trước khi đọc bài. Gạch chân tên riêng (SuperTV, Channel 9, Yankelovich, Tokyo, São Paulo), con số (2007, 15,000) hoặc từ để hỏi.",
+        "2. S — Scan in order: Câu hỏi Reading VSTEP luôn đi XUÔI theo thứ tự từ trên xuống dưới của bài đọc (trừ câu Main Idea/Purpose làm cuối cùng).",
+        "3. P — Paraphrase: Đáp án đúng hiếm khi chép y nguyên từ trong bài mà dùng từ đồng nghĩa. Đáp án lặp y hệt thường là BẪY!"
+      ],
+      "writingFormulas": []
+    }
+  },
+  {
+    "id": "exam-17-12-2026",
+    "title": "Đề thi 17.12.2026",
+    "subtitle": "Listening Part 1 (8 Thông báo ngắn, có Audio Drive + Transcript) & Reading (Extreme Environments: Q1–10)",
+    "passages": [
+      {
+        "id": "e1712-r1",
+        "part": "Reading",
+        "level": "Đề thật 17.12.2026 (Q1–10)",
+        "title": "What's it like to work in extreme environments?",
+        "paragraphs": [
+          "What’s it like to work in extreme environments?Four professionals share their experiences of working in some of the most challenging conditions on Earth.",
+          "Liam – Deep-Sea DiverDiving into the unknown is both exhilarating and terrifying. The deep sea is a world of darkness and pressure where few humans have ventured. My role often involves maintaining underwater pipelines and investigating shipwrecks. The most dangerous part of my job is decompression, which, if done incorrectly, can be fatal. But what makes it worth it are the rare moments when I witness marine life that most people will never see in their lifetime.",
+          "Emma – Antarctic ResearcherSpending months in Antarctica is a test of both physical and mental endurance. The cold here is unimaginable, and the isolation can be tough. My work focuses on studying climate change through ice core samples, which reveal Earth’s history. The lack of sunlight during winter months is challenging, but the breathtaking beauty of the landscape and the chance to contribute to vital research keep me motivated.",
+          "Raj – Wildlife PhotographerCapturing images of animals in their natural habitats often requires weeks of patience and incredible resilience. I’ve spent days in extreme heat waiting for a single shot of a lion. One of my most unforgettable experiences was photographing snow leopards in the Himalayas. The altitude and harsh conditions pushed me to my limits, but the reward of capturing such rare beauty made it all worthwhile.",
+          "Sofia – Emergency Relief WorkerResponding to natural disasters or conflicts around the world is both physically exhausting and emotionally draining. My team and I are often among the first to arrive, bringing supplies and medical aid. I’ve worked in flood zones, earthquake-hit regions, and war-torn areas. It’s heartbreaking to see people in such desperate situations, but being able to help even a little gives me a sense of purpose."
+        ],
+        "questions": [
+          {
+            "num": 1,
+            "q": "In the first paragraph, what does Liam mean by saying “Diving into the unknown is both exhilarating and terrifying”?",
+            "options": [
+              "He enjoys the danger of his job.",
+              "His job is exciting but can be dangerous.",
+              "He knows everything about his work environment.",
+              "His work involves studying marine species."
+            ],
+            "answer": 1,
+            "explain": "Dẫn chứng: Đoạn 1 (Liam): \"Diving into the unknown is both exhilarating and terrifying. The deep sea is a world of darkness and pressure...\" | Phân tích: Loại A (sai — anh ấy không 'tận hưởng sự nguy hiểm'). Loại C (trái nghĩa 'the unknown' = chưa biết). Loại D (công việc của anh là bảo trì đường ống & kiểm tra tàu đắm, không phải nghiên cứu sinh vật biển). | Mẹo nhớ cặp tính từ: exhilarating = very exciting (hào hứng tột độ); terrifying = frightening / dangerous (đáng sợ, nguy hiểm).",
+            "transcript": "Đoạn 1 (Liam): \"Diving into the unknown is both exhilarating and terrifying. The deep sea is a world of darkness and pressure...\"",
+            "vocab": ""
+          },
+          {
+            "num": 2,
+            "q": "What is the most dangerous aspect of Liam’s job?",
+            "options": [
+              "Repairing pipelines",
+              "Encountering marine life",
+              "Incorrect decompression",
+              "Investigating shipwrecks"
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Đoạn 1 (Liam): \"The most dangerous part of my job is decompression, which, if done incorrectly, can be fatal.\" | Phân tích: A (sửa đường ống) và D (kiểm tra tàu đắm) chỉ là nhiệm vụ thường ngày; B (gặp sinh vật biển) là phần thú vị nhất. | Mẹo nhớ từ vựng chuyên ngành: 'decompression' (giảm áp khi lặn sâu ngoi lên); 'fatal' = deadly (gây tử vong).",
+            "transcript": "Đoạn 1 (Liam): \"The most dangerous part of my job is decompression, which, if done incorrectly, can be fatal.\"",
+            "vocab": ""
+          },
+          {
+            "num": 3,
+            "q": "The word “isolation” in line 9 could best be replaced by",
+            "options": [
+              "separation",
+              "loneliness",
+              "remoteness",
+              "boredom"
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 2 (Emma): \"Spending months in Antarctica is a test of both physical and mental endurance. The cold here is unimaginable, and the isolation can be tough.\" | Phân tích: Xét nghĩa chuẩn từ điển: 'isolation' = sự tách biệt/cô lập khỏi con người và thế giới bên ngoài → đồng nghĩa sát nhất là 'separation' (sự tách biệt). Phân biệt bẫy: 'loneliness' (B) là CẢM XÚC cô đơn do isolation gây ra; 'remoteness' (C) nhấn vào khoảng cách địa lý xa xôi; 'boredom' (D) là sự buồn chán. | Mẹo nhớ phân biệt từ dễ nhầm: Isolation = Separation (trạng thái bị tách biệt) → gây ra Loneliness (cảm giác cô đơn).",
+            "transcript": "Đoạn 2 (Emma): \"Spending months in Antarctica is a test of both physical and mental endurance. The cold here is unimaginable, and the isolation can be tough.\"",
+            "vocab": ""
+          },
+          {
+            "num": 4,
+            "q": "What motivates Emma to continue working in Antarctica despite the challenges?",
+            "options": [
+              "The chance to study rare animals",
+              "The beauty of the environment and meaningful work",
+              "The opportunity to work in complete darkness",
+              "The satisfaction of living in a unique location"
+            ],
+            "answer": 1,
+            "explain": "Dẫn chứng: Đoạn 2 (Emma): \"...but the breathtaking beauty of the landscape and the chance to contribute to vital research keep me motivated.\" | Phân tích: Loại A (cô nghiên cứu mẫu lõi băng về biến đổi khí hậu, không phải động vật quý hiếm). Loại C (thiếu ánh sáng là thử thách, không phải động lực). Loại D không được nhắc tới. | Mẹo nhớ Paraphrase: 'breathtaking beauty of the landscape' = beauty of the environment; 'vital research' = meaningful work.",
+            "transcript": "Đoạn 2 (Emma): \"...but the breathtaking beauty of the landscape and the chance to contribute to vital research keep me motivated.\"",
+            "vocab": ""
+          },
+          {
+            "num": 5,
+            "q": "What does Raj emphasize about his work?",
+            "options": [
+              "The need for teamwork",
+              "The difficulty of traveling to remote areas",
+              "The patience and resilience required",
+              "The importance of preserving wildlife"
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Đoạn 3 (Raj): \"Capturing images of animals in their natural habitats often requires weeks of patience and incredible resilience.\" | Phân tích: A (teamwork), B (khó khăn di chuyển), D (bảo tồn động vật) đều không được Raj nhấn mạnh. | Mẹo nhớ từ vựng: patience (sự kiên nhẫn) + resilience (sự bền bỉ, khả năng chịu đựng/vượt khó).",
+            "transcript": "Đoạn 3 (Raj): \"Capturing images of animals in their natural habitats often requires weeks of patience and incredible resilience.\"",
+            "vocab": ""
+          },
+          {
+            "num": 6,
+            "q": "The word “altitude” in line 18 is closest in meaning to",
+            "options": [
+              "height",
+              "temperature",
+              "location",
+              "condition"
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 3 (Raj): \"One of my most unforgettable experiences was photographing snow leopards in the Himalayas. The altitude and harsh conditions pushed me to my limits...\" | Phân tích: Gợi ý ngữ cảnh cực rõ: 'Himalayas' (dãy núi cao nhất thế giới) → 'altitude' = độ cao so với mực nước biển = height. Loại B (nhiệt độ), C (vị trí), D (điều kiện). | Mẹo nhớ dễ thuộc: Phân biệt 2 từ nhìn na ná nhau: ALTitude = độ CAO (nhớ chữ A hình đỉnh núi cao); ATTitude = thái độ!",
+            "transcript": "Đoạn 3 (Raj): \"One of my most unforgettable experiences was photographing snow leopards in the Himalayas. The altitude and harsh conditions pushed me to my limits...\"",
+            "vocab": ""
+          },
+          {
+            "num": 7,
+            "q": "According to the passage, who frequently deals with life-threatening conditions?",
+            "options": [
+              "Liam",
+              "Emma",
+              "Raj",
+              "Sofia"
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 1 (Liam): \"My role often involves maintaining underwater pipelines and investigating shipwrecks. The most dangerous part of my job is decompression, which, if done incorrectly, can be fatal.\" | Phân tích: Dẫn chứng trực tiếp nhất: 'often' (= frequently) + 'can be fatal' (= life-threatening, đe dọa tính mạng). Lưu ý phân tích bẫy với D (Sofia): Sofia làm việc ở vùng lũ lụt, động đất, chiến tranh ('flood zones, earthquake-hit regions, war-torn areas') nghe rất nguy hiểm, nhưng bài đọc lại mô tả tác động lên Sofia là 'physically exhausting and emotionally draining' và 'heartbreaking', KHÔNG dùng từ nào về nguy cơ tử vong/đe dọa tính mạng như 'fatal' ở đoạn Liam. Trong Reading VSTEP, luôn ưu tiên phương án có từ khóa đồng nghĩa trực tiếp trong bài ('fatal' = 'life-threatening')! | Mẹo nhớ Paraphrase sống còn: fatal = deadly = life-threatening (gây chết người / đe dọa tính mạng).",
+            "transcript": "Đoạn 1 (Liam): \"My role often involves maintaining underwater pipelines and investigating shipwrecks. The most dangerous part of my job is decompression, which, if done incorrectly, can be fatal.\"",
+            "vocab": ""
+          },
+          {
+            "num": 8,
+            "q": "According to the passage, who works in a highly isolated environment?",
+            "options": [
+              "Liam",
+              "Emma",
+              "Raj",
+              "Sofia"
+            ],
+            "answer": 1,
+            "explain": "Dẫn chứng: Đoạn 2 (Emma): \"Spending months in Antarctica... and the isolation can be tough.\" | Phân tích: Emma là người duy nhất làm việc nhiều tháng ở Nam Cực (Antarctica) với từ khóa trực tiếp 'isolation' → tính từ 'isolated'. | Mẹo giải nhanh: Scan họ từ (word family): isolation (n) ↔ isolated (adj).",
+            "transcript": "Đoạn 2 (Emma): \"Spending months in Antarctica... and the isolation can be tough.\"",
+            "vocab": ""
+          },
+          {
+            "num": 9,
+            "q": "The word “heartbreaking” in line 23 refers to something that",
+            "options": [
+              "causes deep sadness",
+              "is physically exhausting",
+              "gives a sense of purpose",
+              "inspires hope"
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Đoạn 4 (Sofia): \"It's heartbreaking to see people in such desperate situations...\" (Thật đau lòng khi nhìn thấy mọi người trong hoàn cảnh tuyệt vọng như vậy.) | Phân tích: B (kiệt sức thể chất), C (tạo mục đích sống), D (truyền hy vọng) đều là các ý khác trong đoạn, không phải nghĩa của 'heartbreaking'. | Mẹo đoán nghĩa ghép từ: heart (trái tim) + breaking (tan vỡ) → tan nát cõi lòng = causes deep sadness.",
+            "transcript": "Đoạn 4 (Sofia): \"It's heartbreaking to see people in such desperate situations...\" (Thật đau lòng khi nhìn thấy mọi người trong hoàn cảnh tuyệt vọng như vậy.)",
+            "vocab": ""
+          },
+          {
+            "num": 10,
+            "q": "What is the main purpose of this passage?",
+            "options": [
+              "To describe the daily routines of professionals in extreme jobs.",
+              "To highlight the challenges and rewards of working in extreme environments.",
+              "To compare the environment that people with different types of extreme jobs have to work in.",
+              "To explain how people train for jobs in harsh conditions."
+            ],
+            "answer": 1,
+            "explain": "Dẫn chứng: Xuyên suốt cả 4 đoạn đều theo 1 công thức chung: Nêu thử thách (terrifying / tough / harsh conditions / exhausting) + từ \"but\" + Nêu phần thưởng/ý nghĩa (makes it worth it / keep me motivated / reward... worthwhile / sense of purpose). | Phân tích: Loại A (không kể lịch trình hằng ngày). Loại C (không so sánh giữa các môi trường). Loại D (không giải thích cách đào tạo/huấn luyện). | Mẹo làm câu Main Purpose: Tìm MẪU SỐ CHUNG lặp đi lặp lại ở tất cả các đoạn văn. Cả 4 đoạn đều có chữ 'but' nối giữa Khó khăn (challenges) và Phần thưởng (rewards)!",
+            "transcript": "Xuyên suốt cả 4 đoạn đều theo 1 công thức chung: Nêu thử thách (terrifying / tough / harsh conditions / exhausting) + từ \"but\" + Nêu phần thưởng/ý nghĩa (makes it worth it / keep me motivated / reward... worthwhile / sense of purpose).",
+            "vocab": ""
+          }
+        ]
+      }
+    ],
+    "listening": [
+      {
+        "id": "e1712-l1",
+        "part": "Listening Part 1",
+        "level": "8 Thông báo ngắn (Q1–8)",
+        "title": "Short Announcements & Instructions (Đề 17.12.2026)",
+        "audioDriveId": "11zKRYL-Ac4b69DxFDK0tykKn0b8Fmrgr",
+        "audioUrl": "https://drive.google.com/file/d/11zKRYL-Ac4b69DxFDK0tykKn0b8Fmrgr/view?usp=drivesdk",
+        "directions": "You will hear eight short announcements or instructions. There is one question for each announcement or instruction. Choose A, B, C, or D.",
+        "questions": [
+          {
+            "num": 1,
+            "q": "What time will the library close today?",
+            "options": [
+              "8:00 PM",
+              "7:00 PM",
+              "6:00 PM",
+              "9:00 PM"
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Transcript 01: \"Attention, all library visitors. Please note that today the library will close earlier than usual due to maintenance work. We will be shutting our doors at 6 p.m. Thank you for your understanding.\" | Phân tích: Thư viện đóng cửa sớm hơn thường lệ do bảo trì, sẽ 'shutting our doors' (= close) lúc 6 giờ chiều. | Mẹo nghe: 'shut our doors' = close. Bắt ngay con số duy nhất '6 p.m.'.",
+            "transcript": "Attention, all library visitors. Please note that today the library will close earlier than usual due to maintenance work. We will be shutting our doors at 6 p.m. Thank you for your understanding.",
+            "vocab": ""
+          },
+          {
+            "num": 2,
+            "q": "Which platform does the train to Brighton depart from?",
+            "options": [
+              "Platform 2",
+              "Platform 6",
+              "Platform 4",
+              "Platform 8"
+            ],
+            "answer": 1,
+            "explain": "Dẫn chứng: Transcript 02: \"Passengers traveling to Brighton, please proceed to platform 6. The train will depart in 10 minutes. Once again, the train to Brighton is now boarding at platform 6.\" | Phân tích: Thông báo nhắc lại 2 lần 'platform 6'. Bẫy dễ nhầm là số '10 minutes' (thời gian khởi hành, không phải số sân ga). | Mẹo nghe: Thông báo ở nhà ga/sân bay thường lặp lại thông tin quan trọng sau cụm 'Once again...' — đây là cơ hội chốt lại đáp án 100%.",
+            "transcript": "Passengers traveling to Brighton, please proceed to platform 6. The train will depart in 10 minutes. Once again, the train to Brighton is now boarding at platform 6.",
+            "vocab": ""
+          },
+          {
+            "num": 3,
+            "q": "What is the main purpose of the announcement?",
+            "options": [
+              "To warn about severe weather",
+              "To notify a road closure",
+              "To advertise a new event",
+              "To remind about safety regulations"
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Transcript 03: \"Severe weather conditions are expected in the area later today. Please take precautions, avoid unnecessary travel, and stay updated with the latest weather reports.\" | Phân tích: Ngay câu đầu tiên đã nêu 'Severe weather conditions' (thời tiết khắc nghiệt) và khuyên đề phòng (take precautions), tránh đi lại không cần thiết → mục đích là cảnh báo thời tiết xấu. Loại B (cấm đường), C (quảng cáo sự kiện), D (quy định an toàn chung chung). | Mẹo nghe câu Main Purpose: Tập trung tối đa vào 1–2 câu ĐẦU TIÊN của thông báo. 'Severe weather' + 'take precautions' = warn about severe weather.",
+            "transcript": "Severe weather conditions are expected in the area later today. Please take precautions, avoid unnecessary travel, and stay updated with the latest weather reports.",
+            "vocab": ""
+          },
+          {
+            "num": 4,
+            "q": "Where should students submit their project reports?",
+            "options": [
+              "Room 101",
+              "Room 303",
+              "Room 300",
+              "Room 404"
+            ],
+            "answer": 1,
+            "explain": "Dẫn chứng: Transcript 04: \"A reminder for students. Project reports should be submitted to room 303 by 5 p.m. today. Late submissions will not be accepted.\" | Phân tích: Bắt chính xác cụm 'submitted to room 303'. Cẩn thận nghe nhầm phát âm 'three-oh-three' (303) thành 'three hundred' (300). | Mẹo nghe số phòng: Chữ số 0 trong tiếng Anh hay đọc là 'oh' (/əʊ/). 303 = three-oh-three; 101 = one-oh-one; 404 = four-oh-four.",
+            "transcript": "A reminder for students. Project reports should be submitted to room 303 by 5 p.m. today. Late submissions will not be accepted.",
+            "vocab": ""
+          },
+          {
+            "num": 5,
+            "q": "What time does the concert start?",
+            "options": [
+              "5:30 PM",
+              "6:00 PM",
+              "6:30 PM",
+              "7:00 PM"
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Transcript 05: \"The evening concert at Central Hall will start at 6:30 p.m. sharp. Doors open 30 minutes before the performance. Please arrive early to secure your seats.\" | Phân tích: Câu hỏi hỏi giờ BẮT ĐẦU (start) → 6:30 p.m. sharp (đúng 6h30). Bẫy rất gắt là B (6:00 PM) — đó là giờ mở cửa (30 phút trước giờ diễn)! | Mẹo nghe: 'sharp' sau giờ = đúng giờ (6:30 p.m. sharp). Luôn phân biệt 'doors open' (mở cửa) với 'concert starts' (bắt đầu diễn).",
+            "transcript": "The evening concert at Central Hall will start at 6:30 p.m. sharp. Doors open 30 minutes before the performance. Please arrive early to secure your seats.",
+            "vocab": ""
+          },
+          {
+            "num": 6,
+            "q": "What is included in the monthly gym membership?",
+            "options": [
+              "Free yoga classes",
+              "Free swimming lessons",
+              "Complimentary personal training",
+              "Access to exclusive use of workout equipment"
+            ],
+            "answer": 2,
+            "explain": "Dẫn chứng: Transcript 06: \"Join our monthly gym membership and enjoy access to all equipment, as well as complimentary personal training sessions. Sign up today to begin your fitness journey.\" | Phân tích: Gói hội viên gồm: dùng tất cả thiết bị + buổi tập HLV cá nhân miễn phí ('complimentary personal training sessions'). Bẫy D sai vì tự thêm chữ 'exclusive use' (sử dụng độc quyền), trong bài chỉ là 'access to all equipment'. A (yoga) và B (bơi) không hề nhắc tới. | Mẹo nhớ từ vựng VSTEP cực hay thi: 'complimentary' = FREE (miễn phí, tặng kèm). Đừng nhầm với 'complementary' (bổ sung cho nhau)!",
+            "transcript": "Join our monthly gym membership and enjoy access to all equipment, as well as complimentary personal training sessions. Sign up today to begin your fitness journey.",
+            "vocab": ""
+          },
+          {
+            "num": 7,
+            "q": "How long will the maintenance work last?",
+            "options": [
+              "1 hour",
+              "2 hours",
+              "4 hours",
+              "3 hours"
+            ],
+            "answer": 3,
+            "explain": "Dẫn chứng: Transcript 07: \"Attention, all residents. Maintenance work on the water system will last approximately 3 hours. We apologize for the inconvenience and appreciate your patience.\" | Phân tích: Từ khóa 'last approximately 3 hours' (kéo dài khoảng 3 tiếng) khớp trực tiếp đáp án D. | Mẹo nghe: 'approximately' = about / around (khoảng chừng). Cụm 'apologize for the inconvenience' cũng dùng rất hay cho Writing Task 1!",
+            "transcript": "Attention, all residents. Maintenance work on the water system will last approximately 3 hours. We apologize for the inconvenience and appreciate your patience.",
+            "vocab": ""
+          },
+          {
+            "num": 8,
+            "q": "What should passengers do before boarding the bus?",
+            "options": [
+              "Validate their tickets",
+              "Show their ID cards",
+              "Check the seating chart",
+              "Confirm their destination"
+            ],
+            "answer": 0,
+            "explain": "Dẫn chứng: Transcript 08: \"Passengers boarding the bus, please ensure you validate your tickets before entering. Ticket machines are located near the entrance for your convenience.\" | Phân tích: Yêu cầu hành khách 'validate your tickets before entering' (quẹt/xác thực vé trước khi lên xe). B (ID cards), C (sơ đồ ghế), D (xác nhận điểm đến) không có trong bài. | Mẹo nhớ từ vựng: 'validate a ticket' = quẹt vé / dập vé hợp lệ; 'before entering' = 'before boarding' (trước khi lên xe).",
+            "transcript": "Passengers boarding the bus, please ensure you validate your tickets before entering. Ticket machines are located near the entrance for your convenience.",
+            "vocab": ""
+          }
+        ]
+      }
+    ],
+    "writing": [],
+    "tips": {
+      "vocabMnemonics": [
+        {
+          "word": "complimentary (adj)",
+          "meaning": "miễn phí, tặng kèm",
+          "trick": "= free of charge (khác complementary = bổ sung)",
+          "phrase": ""
+        },
+        {
+          "word": "validate (v)",
+          "meaning": "xác thực, quẹt vé hợp lệ",
+          "trick": "Valid (hợp lệ) + ate → làm cho hợp lệ",
+          "phrase": ""
+        },
+        {
+          "word": "take precautions",
+          "meaning": "thực hiện biện pháp phòng ngừa",
+          "trick": "Pre (trước) + caution (cẩn thận)",
+          "phrase": ""
+        },
+        {
+          "word": "exhilarating (adj)",
+          "meaning": "hào hứng, phấn khích tột độ",
+          "trick": "= thrilling / very exciting",
+          "phrase": ""
+        },
+        {
+          "word": "fatal (adj)",
+          "meaning": "gây chết người, chí mạng",
+          "trick": "= deadly / life-threatening",
+          "phrase": ""
+        },
+        {
+          "word": "endurance / resilience (n)",
+          "meaning": "sức bền / sự kiên cường vượt khó",
+          "trick": "Cặp danh từ hay đi cùng nhau trong bài Extreme",
+          "phrase": ""
+        },
+        {
+          "word": "altitude (n)",
+          "meaning": "độ cao (so với mực nước biển)",
+          "trick": "= height (nhớ chữ A giống ngọn núi)",
+          "phrase": ""
+        },
+        {
+          "word": "emotionally draining",
+          "meaning": "vắt kiệt tinh thần/cảm xúc",
+          "trick": "Drain = rút cạn nước → rút cạn năng lượng",
+          "phrase": ""
+        },
+        {
+          "word": "worthwhile (adj)",
+          "meaning": "xứng đáng (công sức bỏ ra)",
+          "trick": "Worth (đáng) + while (thời gian)",
+          "phrase": ""
+        }
+      ],
+      "paraphraseMap": [
+        {
+          "passage": "shutting our doors (L1)",
+          "answer": "close (Câu 1)",
+          "tip": "shut = close"
+        },
+        {
+          "passage": "complimentary personal training (L6)",
+          "answer": "free personal training (Câu 6)",
+          "tip": "complimentary = miễn phí"
+        },
+        {
+          "passage": "before entering (L8)",
+          "answer": "before boarding (Câu 8)",
+          "tip": "entering = boarding"
+        },
+        {
+          "passage": "exhilarating & terrifying (R1)",
+          "answer": "exciting but dangerous (Câu 1)",
+          "tip": "paraphrase cảm xúc"
+        },
+        {
+          "passage": "can be fatal (R1)",
+          "answer": "life-threatening (Câu 7)",
+          "tip": "fatal = deadly = đe dọa tính mạng"
+        },
+        {
+          "passage": "vital research (R2)",
+          "answer": "meaningful work (Câu 4)",
+          "tip": "vital = rất quan trọng"
+        }
+      ],
+      "readingFormulas": [
+        "Mẹo Listening Part 1: Đọc trước câu hỏi để bắt đúng loại thông tin (Giờ, Số phòng, Mục đích, Hành động).",
+        "Cảnh giác bẫy 2 mốc giờ (VD Câu 5: concert starts 6:30 vs doors open 6:00) và bẫy số phòng (303 = three-oh-three, không phải 300).",
+        "Mẹo câu Main Purpose (Reading Q10): Tìm mẫu số chung lặp ở cả 4 đoạn (khó khăn + \"but\" + phần thưởng/ý nghĩa)."
+      ],
+      "writingFormulas": []
     }
   }
 ];

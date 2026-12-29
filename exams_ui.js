@@ -1,8 +1,9 @@
 // Giao diện Luyện Giải Đề Reading & Writing VSTEP B1 (tối ưu iPhone 1 cột & iPad 2 cột, đồng bộ qua appState.examHistory)
 (() => {
   let activeExamId = 'exam-1';
-  let examMode = 'list'; // 'list' | 'reading' | 'writing' | 'tips'
+  let examMode = 'list'; // 'list' | 'reading' | 'listening' | 'writing' | 'tips'
   let activePassageIdx = 0;
+  let activeListeningIdx = 0;
   let activeWritingIdx = 0;
   let mobilePane = 'passage'; // 'passage' | 'questions' (chỉ dùng trên iPhone / màn nhỏ)
   let readingFontSize = 15; // px (cho phép A- / A+)
@@ -13,6 +14,7 @@
   let curFlags = {};      // { [passageId]: { [qNum]: true } }
   let curSubmitted = {};  // { [passageId]: true }
   let curOnlyWrong = {};  // { [passageId]: [qNum, ...] }
+  let showLisTranscript = {}; // { [qKey]: bool }
 
   // Timer
   let examTimerInterval = null;
@@ -30,9 +32,10 @@
 
   function ensureHistory() {
     if (!appState.examHistory || typeof appState.examHistory !== 'object') {
-      appState.examHistory = { reading: {}, writing: {} };
+      appState.examHistory = { reading: {}, listening: {}, writing: {} };
     }
     if (!appState.examHistory.reading) appState.examHistory.reading = {};
+    if (!appState.examHistory.listening) appState.examHistory.listening = {};
     if (!appState.examHistory.writing) appState.examHistory.writing = {};
   }
 
@@ -101,32 +104,46 @@
     return `
       <div class="space-y-4 animate-fade-in">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📝 Luyện Giải Đề Reading & Writing VSTEP B1</h2>
-          <p class="text-xs text-slate-500 mt-1">Gồm ${exams.length} bộ đề đầy đủ (12 bài đọc • 120 câu hỏi kèm giải thích & IPA • 6 bài Writing kèm bài mẫu & mẹo nhớ).</p>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📝 Luyện Giải Đề VSTEP (Reading • Listening • Writing)</h2>
+          <p class="text-xs text-slate-500 mt-1">Gồm ${exams.length} bộ đề kèm đáp án, giải thích chi tiết, từ vựng IPA, audio Google Drive & mẹo nhớ.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           ${exams.map(exam => {
-            const pCount = exam.passages.length;
-            const pDone = exam.passages.filter(p => appState.examHistory.reading[p.id]).length;
-            const totalCorrect = exam.passages.reduce((acc, p) => acc + (appState.examHistory.reading[p.id]?.bestCorrect || 0), 0);
-            const totalQs = exam.passages.reduce((acc, p) => acc + p.questions.length, 0);
-            const wDone = exam.writing.filter(w => countWords(appState.examHistory.writing[w.id]?.draft || '') >= 30).length;
+            const passages = exam.passages || [];
+            const listenings = exam.listening || [];
+            const writings = exam.writing || [];
+            const pDone = passages.filter(p => appState.examHistory.reading[p.id]).length;
+            const totalCorrect = passages.reduce((acc, p) => acc + (appState.examHistory.reading[p.id]?.bestCorrect || 0), 0);
+            const totalQs = passages.reduce((acc, p) => acc + p.questions.length, 0);
+            const lDone = listenings.filter(l => appState.examHistory.listening[l.id]).length;
+            const lBest = listenings.reduce((acc, l) => acc + (appState.examHistory.listening[l.id]?.bestCorrect || 0), 0);
+            const lTotal = listenings.reduce((acc, l) => acc + l.questions.length, 0);
+            const wDone = writings.filter(w => countWords(appState.examHistory.writing[w.id]?.draft || '') >= 30).length;
+
+            const statParts = [];
+            if (passages.length) statParts.push(`${pDone}/${passages.length} đọc`);
+            if (listenings.length) statParts.push(`${lDone}/${listenings.length} nghe`);
+            if (writings.length) statParts.push(`${wDone}/${writings.length} viết`);
 
             return `
               <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-2">
                     <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">VSTEP B1</span>
-                    <span class="text-[11px] font-bold text-slate-500">${pDone}/${pCount} bài đọc • ${wDone}/${exam.writing.length} bài viết</span>
+                    <span class="text-[11px] font-bold text-slate-500">${statParts.join(' • ')}</span>
                   </div>
                   <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(exam.title)}</h3>
                   <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(exam.subtitle)}</p>
-                  ${pDone > 0 ? `<div class="mt-3 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 inline-block">Điểm cao nhất Reading: ${totalCorrect}/${totalQs} (${((totalCorrect / Math.max(1, totalQs)) * 10).toFixed(2)}/10)</div>` : ''}
+                  <div class="mt-3 flex flex-wrap gap-1.5">
+                    ${pDone > 0 ? `<div class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1">Reading: ${totalCorrect}/${totalQs}</div>` : ''}
+                    ${lDone > 0 ? `<div class="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 rounded-xl px-2.5 py-1">Listening: ${lBest}/${lTotal}</div>` : ''}
+                  </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
-                  <button onclick="window.examOpen('${exam.id}', 'reading', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">📖 Giải Reading</button>
-                  <button onclick="window.examOpen('${exam.id}', 'writing', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">✍️ Giải Writing</button>
+                  ${listenings.length ? `<button onclick="window.examOpen('${exam.id}', 'listening', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition ${!passages.length && !writings.length ? 'col-span-2' : ''}">🎧 Giải Listening</button>` : ''}
+                  ${passages.length ? `<button onclick="window.examOpen('${exam.id}', 'reading', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition ${!listenings.length && !writings.length ? 'col-span-2' : ''}">📖 Giải Reading</button>` : ''}
+                  ${writings.length ? `<button onclick="window.examOpen('${exam.id}', 'writing', 0)" class="px-3 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">✍️ Giải Writing</button>` : ''}
                   <button onclick="window.examOpen('${exam.id}', 'tips', 0)" class="col-span-2 px-3 py-2 min-h-[40px] rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">💡 Mẹo nhớ hay & Bản đồ bẫy Paraphrase</button>
                 </div>
               </div>
@@ -369,6 +386,152 @@
     `;
   }
 
+  function renderListening() {
+    ensureHistory();
+    const exam = getExams().find(e => e.id === activeExamId) || getExams()[0];
+    const listenings = exam?.listening || [];
+    if (!exam || !listenings.length) return renderList();
+    const l = listenings[activeListeningIdx] || listenings[0];
+    const sel = curSelections[l.id] || {};
+    const flags = curFlags[l.id] || {};
+    const isSubmitted = !!curSubmitted[l.id];
+    const saved = appState.examHistory.listening[l.id];
+    const onlyWrongList = curOnlyWrong[l.id] || null;
+
+    const visibleQuestions = onlyWrongList
+      ? l.questions.filter(q => onlyWrongList.includes(q.num))
+      : l.questions.filter(q => {
+          if (!isSubmitted || reviewFilter === 'all') return true;
+          if (reviewFilter === 'wrong') return sel[q.num] !== q.answer;
+          if (reviewFilter === 'flagged') return !!flags[q.num];
+          return true;
+        });
+
+    const answeredCount = l.questions.filter(q => sel[q.num] !== undefined).length;
+    const correctCount = isSubmitted ? l.questions.reduce((acc, q) => acc + (sel[q.num] === q.answer ? 1 : 0), 0) : 0;
+    const pct = l.questions.length ? (correctCount / l.questions.length) * 100 : 0;
+    const band = scoreBandText(pct);
+    const previewUrl = l.audioDriveId ? `https://drive.google.com/file/d/${l.audioDriveId}/preview` : '';
+
+    return `
+      <div class="space-y-4 animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <button onclick="window.examBackToList()" class="px-3 py-2 min-h-[40px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">← Danh sách đề</button>
+              <span class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(exam.title)} — ${escapeHtml(l.part)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 min-h-[40px]">
+              <span class="text-xs">⏱️</span>
+              <span id="exam-timer-val" class="font-mono text-xs sm:text-sm font-bold text-slate-800 w-12 text-center">${formatMMSS(examTimerLeft)}</span>
+              <button id="exam-timer-btn" onclick="window.examToggleTimer()" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold">${examTimerRunning ? 'Tạm dừng' : 'Bắt đầu'}</button>
+              <button onclick="window.examResetTimer(10)" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">↺</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${(exam.passages || []).length ? `<button onclick="window.examOpen('${exam.id}', 'reading', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold">📖 Chuyển sang Reading</button>` : ''}
+            <button onclick="window.examOpen('${exam.id}', 'tips', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">💡 Mẹo nhớ</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <!-- Cột trái: Trình phát Audio Google Drive -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm vstep-sticky-panel space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold">${escapeHtml(l.part)}</span>
+              <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(l.level)}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(l.title)}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(l.directions || '')}</p>
+            ${previewUrl ? `
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                <iframe src="${previewUrl}" class="w-full h-24 sm:h-28" allow="autoplay" title="Audio Listening"></iframe>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <a href="${escapeHtml(l.audioUrl)}" target="_blank" rel="noopener" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold inline-flex items-center gap-1.5">↗ Mở Audio trên Google Drive</a>
+              </div>
+              <p class="text-[11px] text-slate-500">Mẹo trên iPhone/iPad: Nếu khung phát bên trên chưa lên tiếng, bấm <b>Mở Audio trên Google Drive</b> hoặc nghe lại từng câu bằng nút <b>🔊 Nghe transcript</b> sau khi nộp bài.</p>
+            ` : ''}
+          </div>
+
+          <!-- Cột phải: Câu hỏi Listening -->
+          <div class="space-y-3.5">
+            ${isSubmitted ? `
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="text-base font-extrabold text-slate-900">Kết quả: ${correctCount}/${l.questions.length} câu đúng (${((correctCount / l.questions.length) * 10).toFixed(1)}/10)</div>
+                    ${saved ? `<div class="text-[11px] text-slate-500">Kỷ lục bài này: ${saved.bestCorrect}/${l.questions.length}</div>` : ''}
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${band.cls}">${band.label}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="window.examSetReviewFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${reviewFilter === 'all' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200'}">Tất cả</button>
+                  <button onclick="window.examSetReviewFilter('wrong')" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${reviewFilter === 'wrong' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200'}">Chỉ câu sai (${l.questions.length - correctCount})</button>
+                  <button onclick="window.examSetReviewFilter('flagged')" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${reviewFilter === 'flagged' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200'}">🚩 Đã gắn cờ</button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${l.questions.length - correctCount > 0 ? `<button onclick="window.examRetryWrongLis('${l.id}')" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">↺ Chỉ làm lại câu sai</button>` : ''}
+                  <button onclick="window.examResetLis('${l.id}')" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Làm lại cả bài</button>
+                </div>
+              </div>
+            ` : ''}
+
+            ${visibleQuestions.map(item => {
+              const picked = sel[item.num];
+              const flagged = !!flags[item.num];
+              const tKey = `${l.id}-${item.num}`;
+              const showT = !!showLisTranscript[tKey] || isSubmitted;
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <p class="text-sm font-bold text-slate-900"><span class="text-sky-600">Q${item.num}.</span> ${escapeHtml(item.q)}</p>
+                    <button type="button" onclick="window.examToggleFlag('${l.id}', ${item.num})" class="shrink-0 px-2 py-1 rounded-lg text-xs font-bold border ${flagged ? 'bg-amber-100 border-amber-400 text-amber-800' : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-amber-600'}">🚩</button>
+                  </div>
+                  <div class="space-y-2">
+                    ${item.options.map((opt, oi) => {
+                      const isPicked = picked === oi;
+                      const isRight = item.answer === oi;
+                      let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-sky-50 hover:border-sky-300';
+                      if (!isSubmitted && isPicked) cls = 'bg-sky-600 border-sky-600 text-white';
+                      if (isSubmitted) {
+                        if (isRight) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900';
+                        else if (isPicked && !isRight) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+                        else cls = 'bg-slate-50 border-slate-200 text-slate-500';
+                      }
+                      return `<button type="button" ${isSubmitted ? 'disabled' : ''} onclick="window.examSelectOpt('${l.id}', ${item.num}, ${oi})" class="w-full text-left px-3.5 py-2.5 min-h-[44px] rounded-xl border text-sm font-medium transition ${cls}">
+                        <span class="font-bold mr-1.5">${'ABCD'[oi]}.</span>${escapeHtml(opt)}
+                      </button>`;
+                    }).join('')}
+                  </div>
+                  ${item.transcript ? `
+                    <div class="mt-2.5 flex flex-wrap gap-2">
+                      <button type="button" data-say="${escapeHtml(item.transcript)}" onclick="speakText(this.dataset.say)" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold">🔊 Nghe câu này (TTS)</button>
+                      ${!isSubmitted ? `<button type="button" onclick="window.examToggleLisTranscript('${tKey}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">${showT ? 'Ẩn transcript' : 'Xem transcript'}</button>` : ''}
+                    </div>
+                  ` : ''}
+                  ${showT && item.transcript ? `<div class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 italic leading-relaxed">"${escapeHtml(item.transcript)}"</div>` : ''}
+                  ${isSubmitted ? `
+                    <div class="mt-2.5 p-3 rounded-xl border text-xs ${picked === item.answer ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900' : 'bg-rose-50/70 border-rose-200 text-rose-900'}">
+                      <b>${picked === item.answer ? '✅ Đúng' : `❌ Sai (Đáp án đúng: ${'ABCD'[item.answer]})`}:</b> ${escapeHtml(item.explain)}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+
+            ${!isSubmitted ? `
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                <span class="text-xs font-bold text-slate-600">Đã trả lời: <b>${answeredCount}/${l.questions.length}</b> câu</span>
+                <button onclick="window.examSubmitListening('${l.id}')" class="px-6 py-3 min-h-[44px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm">✅ Nộp bài & Xem đáp án</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderTips() {
     const exam = getExams().find(e => e.id === activeExamId) || getExams()[0];
     if (!exam || !exam.tips) return renderList();
@@ -381,9 +544,10 @@
             <button onclick="window.examBackToList()" class="px-3 py-2 min-h-[40px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">← Danh sách đề</button>
             <span class="text-sm sm:text-base font-extrabold text-slate-900">💡 Mẹo nhớ hay — ${escapeHtml(exam.title)}</span>
           </div>
-          <div class="flex gap-2">
-            <button onclick="window.examOpen('${exam.id}', 'reading', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-indigo-600 text-white text-xs font-bold">📖 Reading</button>
-            <button onclick="window.examOpen('${exam.id}', 'writing', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-emerald-600 text-white text-xs font-bold">✍️ Writing</button>
+          <div class="flex flex-wrap gap-2">
+            ${(exam.listening || []).length ? `<button onclick="window.examOpen('${exam.id}', 'listening', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-sky-600 text-white text-xs font-bold">🎧 Listening</button>` : ''}
+            ${(exam.passages || []).length ? `<button onclick="window.examOpen('${exam.id}', 'reading', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-indigo-600 text-white text-xs font-bold">📖 Reading</button>` : ''}
+            ${(exam.writing || []).length ? `<button onclick="window.examOpen('${exam.id}', 'writing', 0)" class="px-3 py-2 min-h-[40px] rounded-xl bg-emerald-600 text-white text-xs font-bold">✍️ Writing</button>` : ''}
           </div>
         </div>
 
@@ -395,7 +559,7 @@
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-1">
                   <div class="font-extrabold text-indigo-800">${escapeHtml(m.word)} — <span class="text-emerald-700">${escapeHtml(m.meaning)}</span></div>
                   <p class="text-slate-700 leading-relaxed">${escapeHtml(m.trick)}</p>
-                  <p class="text-slate-500 italic">Ghim nhớ: "${escapeHtml(m.phrase)}"</p>
+                  ${m.phrase ? `<p class="text-slate-500 italic">Ghim nhớ: "${escapeHtml(m.phrase)}"</p>` : ''}
                 </div>
               `).join('')}
             </div>
@@ -418,7 +582,7 @@
 
         ${t.readingFormulas.length ? `
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
-            <h3 class="text-base font-extrabold text-slate-900">3. Công thức giải nhanh Reading</h3>
+            <h3 class="text-base font-extrabold text-slate-900">3. Công thức giải nhanh</h3>
             ${t.readingFormulas.map(r => `<p class="text-xs text-slate-700 leading-relaxed bg-indigo-50/50 border border-indigo-100 rounded-xl p-3">${escapeHtml(r)}</p>`).join('')}
           </div>
         ` : ''}
@@ -437,6 +601,7 @@
 
   window.renderMockExams = function () {
     if (examMode === 'reading') return renderReading();
+    if (examMode === 'listening') return renderListening();
     if (examMode === 'writing') return renderWriting();
     if (examMode === 'tips') return renderTips();
     return renderList();
@@ -451,6 +616,9 @@
       activePassageIdx = idx;
       mobilePane = 'passage';
       examTimerLeft = 15 * 60;
+    } else if (mode === 'listening') {
+      activeListeningIdx = idx;
+      examTimerLeft = 10 * 60;
     } else if (mode === 'writing') {
       activeWritingIdx = idx;
       const exam = getExams().find(e => e.id === examId);
@@ -605,5 +773,57 @@
       if (panel && panel.classList.contains('hidden') && typeof toggleQuickChat === 'function') toggleQuickChat();
       sendQuickChatMessage(prompt);
     }
+  };
+
+  window.examToggleLisTranscript = (tKey) => {
+    showLisTranscript[tKey] = !showLisTranscript[tKey];
+    renderMainContent();
+  };
+
+  window.examSubmitListening = (lId) => {
+    ensureHistory();
+    stopExamTimer();
+    const exam = getExams().find(e => e.id === activeExamId);
+    const l = (exam?.listening || []).find(x => x.id === lId);
+    if (!l) return;
+    const sel = curSelections[lId] || {};
+    const correct = l.questions.reduce((acc, q) => acc + (sel[q.num] === q.answer ? 1 : 0), 0);
+    const prevBest = appState.examHistory.listening[lId]?.bestCorrect || 0;
+    appState.examHistory.listening[lId] = {
+      bestCorrect: Math.max(prevBest, correct),
+      lastCorrect: correct,
+      total: l.questions.length,
+      updatedAt: new Date().toISOString()
+    };
+    curSubmitted[lId] = true;
+    curOnlyWrong[lId] = null;
+    if (typeof recordStudyActivity === 'function') recordStudyActivity();
+    saveState();
+    updateProgressUI();
+    renderMainContent();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.examResetLis = (lId) => {
+    curSelections[lId] = {};
+    curSubmitted[lId] = false;
+    curOnlyWrong[lId] = null;
+    reviewFilter = 'all';
+    setExamTimer(10);
+    renderMainContent();
+  };
+
+  window.examRetryWrongLis = (lId) => {
+    const exam = getExams().find(e => e.id === activeExamId);
+    const l = (exam?.listening || []).find(x => x.id === lId);
+    if (!l) return;
+    const sel = curSelections[lId] || {};
+    const wrongNums = l.questions.filter(q => sel[q.num] !== q.answer).map(q => q.num);
+    if (!wrongNums.length) return;
+    curOnlyWrong[lId] = wrongNums;
+    wrongNums.forEach(qn => { if (curSelections[lId]) delete curSelections[lId][qn]; });
+    curSubmitted[lId] = false;
+    reviewFilter = 'all';
+    renderMainContent();
   };
 })();
