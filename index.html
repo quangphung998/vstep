@@ -2285,6 +2285,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             else if (tab === 'review') updateHeaderTitle('Ôn hôm nay');
             else if (tab === 'vocab-bank') updateHeaderTitle('Kho Từ Vựng');
             else if (tab === 'vstep-skills') updateHeaderTitle('4 Kỹ Năng VSTEP');
+            else if (tab === 'mock-exams') updateHeaderTitle('Luyện Đề R&W');
             else if (tab === 'extra-practice') updateHeaderTitle('Luyện AI');
             else updateHeaderTitle('');
 
@@ -2296,6 +2297,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                     ${main('day-' + lastDay, 'Bài học', inLesson)}
                     ${main('vocab-bank', 'Từ vựng', tab === 'vocab-bank')}
                     ${main('vstep-skills', '4 kỹ năng', tab === 'vstep-skills')}
+                    ${main('mock-exams', 'Luyện đề', tab === 'mock-exams')}
                     ${main('extra-practice', 'Luyện AI', tab === 'extra-practice')}
                 </div>
                 ${inLesson ? `<div class="flex flex-wrap items-center gap-1.5 mt-2">
@@ -3034,6 +3036,10 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 container.innerHTML = typeof window.renderVstep4Skills === 'function'
                     ? window.renderVstep4Skills()
                     : '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-600">Đang tải module 4 kỹ năng VSTEP...</div>';
+            } else if (appState.activeTab === 'mock-exams') {
+                container.innerHTML = typeof window.renderMockExams === 'function'
+                    ? window.renderMockExams()
+                    : '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-600">Đang tải bộ đề thi VSTEP...</div>';
             } else if (appState.activeTab === 'extra-practice') {
                 container.innerHTML = renderExtraPractice();
             } else {
@@ -3134,6 +3140,8 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
     <script src="week2.js"></script>
     <script src="week3.js"></script>
     <script src="vstep4skills.js"></script>
+    <script src="exams_data.js"></script>
+    <script src="exams_ui.js"></script>
     <script src="sync.js"></script>
 </body>
 </html>
