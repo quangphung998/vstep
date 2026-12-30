@@ -2032,7 +2032,9 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
             const val = (inputEl ? inputEl.value : '').trim();
             if (!val) return;
 
-            const isCorrect = val.toLowerCase() === current.word.toLowerCase();
+            const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            const accepted = [current.word, ...(Array.isArray(current.alts) ? current.alts : [])].map(norm);
+            const isCorrect = accepted.includes(norm(val));
             schedule('w:' + current.id, { type: 'w', word: current.word, meaning: current.meaning, explain: current.ipa }, isCorrect);
             if (isCorrect) {
                 writeStreak++;
@@ -2696,7 +2698,8 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 // Write Vocab Mode
                 if (writeQueue.length === 0) initWritePractice(filtered);
                 const item = writeQueue[writeIndex % writeQueue.length];
-                const blankExample = item.example.replace(new RegExp(`\\b${item.word}\\w*`, 'i'), '________');
+                const escRe = s => String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const blankExample = item.example.replace(new RegExp(escRe(item.word) + '\\w*', 'i'), '________');
                 const hintStr = writeHintLevel > 0 ? item.word.slice(0, writeHintLevel) + '_'.repeat(Math.max(0, item.word.length - writeHintLevel)) : '';
 
                 bodyHtml = `
@@ -2722,7 +2725,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                         </div>
 
                         <form onsubmit="checkWriteVocabSubmit(event)" class="space-y-3">
-                            <input id="write-vocab-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="Gõ từ tiếng Anh rồi nhấn Enter..." class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-indigo-500 text-center text-base font-bold outline-none">
+                            <input id="write-vocab-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="Gõ từ / cụm từ tiếng Anh rồi nhấn Enter..." class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-indigo-500 text-center text-base font-bold outline-none">
                             <div class="flex flex-wrap items-center justify-center gap-2">
                                 <button type="submit" class="px-6 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">
                                     ${writeLastFeedback && writeLastFeedback.correct ? 'Từ tiếp theo (Enter) →' : '✅ Kiểm tra (Enter)'}
@@ -2742,12 +2745,19 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                 `;
             }
 
+            const priorityTopicSet = new Set((window.VOCAB_627_TOPICS || []).filter(x => x.priority).map(x => x.label));
+            const sortedTopics = [
+                'all',
+                ...topics.filter(t => t !== 'all' && priorityTopicSet.has(t)),
+                ...topics.filter(t => t !== 'all' && !priorityTopicSet.has(t))
+            ];
+
             return `
                 <div class="space-y-4">
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-xl font-extrabold text-slate-900">📚 Kho Từ Vựng Cốt Lõi B1 VSTEP & IPA (${COURSE_DATA.vocab.length} từ)</h2>
-                            <p class="text-xs text-slate-500 mt-1">Mỗi ngày học đúng 10 từ • Chọn theo ngày hoặc chủ đề để học & luyện viết.</p>
+                            <h2 class="text-xl font-extrabold text-slate-900">📚 Kho Từ Vựng Trọng Tâm B1 VSTEP (${COURSE_DATA.vocab.length} từ)</h2>
+                            <p class="text-xs text-slate-500 mt-1">Lộ trình <b>15 từ / ngày</b> • Ưu tiên 10 chủ đề tần suất cao (#01, #02, #03, #04, #05, #07, #10, #12, #20, #22).</p>
                         </div>
                         <div class="flex flex-wrap gap-1.5">
                             <button onclick="setVocabMode('list')" class="px-3.5 py-2 min-h-[40px] rounded-xl text-xs font-bold transition ${vocabMode === 'list' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">📋 Danh sách</button>
@@ -2756,15 +2766,16 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                         </div>
                     </div>
 
-                    <!-- Bộ lọc theo NGÀY (rất tiện khi học & luyện viết 10 từ mỗi ngày) -->
+                    <!-- Bộ lọc theo NGÀY (15 từ mỗi ngày) -->
                     <div class="bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center gap-2.5">
-                        <label for="vocab-day-select" class="text-xs font-extrabold text-slate-700 whitespace-nowrap">📅 Chọn ngày:</label>
+                        <label for="vocab-day-select" class="text-xs font-extrabold text-slate-700 whitespace-nowrap">📅 Chọn ngày (15 từ/ngày):</label>
                         <select id="vocab-day-select" onchange="setVocabDayFilter(this.value)" class="h-10 px-3 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800 shrink-0">
                             <option value="all" ${vocabFilterDay === 'all' ? 'selected' : ''}>Tất cả các ngày (${COURSE_DATA.vocab.length} từ)</option>
                             ${availableDays.map(d => {
                                 const dayList = COURSE_DATA.vocab.filter(v => Number(v.day) === d);
                                 const doneCount = dayList.filter(v => masteredSet.has(v.id)).length;
-                                return `<option value="${d}" ${Number(vocabFilterDay) === d ? 'selected' : ''}>Ngày ${d} — ${doneCount}/${dayList.length} từ thuộc viết</option>`;
+                                const dayTopics = [...new Set(dayList.filter(v => v.topicNum).map(v => '#' + String(v.topicNum).padStart(2, '0')))].join(', ');
+                                return `<option value="${d}" ${Number(vocabFilterDay) === d ? 'selected' : ''}>Ngày ${d}${dayTopics ? ` [${dayTopics}]` : ''} — ${doneCount}/${dayList.length} thuộc</option>`;
                             }).join('')}
                         </select>
                         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 flex-1">
@@ -2779,13 +2790,27 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
                         </div>
                     </div>
 
-                    <!-- Bộ lọc theo CHỦ ĐỀ -->
-                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                        ${topics.map(t => `
-                            <button onclick="setVocabTopicFilter('${escapeHtml(t)}')" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${vocabFilterTopic === t && vocabFilterDay === 'all' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
-                                ${t === 'all' ? `Tất cả chủ đề (${COURSE_DATA.vocab.length})` : escapeHtml(t)}
-                            </button>
-                        `).join('')}
+                    <!-- Bộ lọc theo CHỦ ĐỀ (10 chủ đề ưu tiên đứng đầu có dấu ⭐) -->
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center gap-2.5">
+                        <label for="vocab-topic-select" class="text-xs font-extrabold text-slate-700 whitespace-nowrap">🏷️ Chủ đề:</label>
+                        <select id="vocab-topic-select" onchange="setVocabTopicFilter(this.value)" class="h-10 px-3 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800 shrink-0 max-w-full sm:max-w-[270px]">
+                            ${sortedTopics.map(t => {
+                                const cnt = t === 'all' ? COURSE_DATA.vocab.length : COURSE_DATA.vocab.filter(v => v.topic === t).length;
+                                const star = priorityTopicSet.has(t) ? '⭐ ' : '';
+                                return `<option value="${escapeHtml(t)}" ${vocabFilterTopic === t && vocabFilterDay === 'all' ? 'selected' : ''}>${t === 'all' ? `Tất cả chủ đề (${cnt})` : `${star}${escapeHtml(t)} (${cnt})`}</option>`;
+                            }).join('')}
+                        </select>
+                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 flex-1">
+                            ${sortedTopics.map(t => {
+                                const isPrio = priorityTopicSet.has(t);
+                                const active = vocabFilterTopic === t && vocabFilterDay === 'all';
+                                return `
+                                    <button onclick="setVocabTopicFilter('${escapeHtml(t)}')" class="px-3 py-1.5 min-h-[36px] rounded-full text-xs font-bold whitespace-nowrap border transition ${active ? 'bg-slate-900 text-white border-slate-900' : isPrio ? 'bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                                        ${t === 'all' ? `Tất cả (${COURSE_DATA.vocab.length})` : `${isPrio ? '⭐ ' : ''}${escapeHtml(t)}`}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
                     </div>
 
                     ${bodyHtml}
@@ -3151,6 +3176,7 @@ ${avoidList ? `\nDanh sách các câu đã làm gần đây (TUYỆT ĐỐI KHÔ
     </script>
     <script src="week2.js"></script>
     <script src="week3.js"></script>
+    <script src="vocab627.js"></script>
     <script src="vstep4skills.js"></script>
     <script src="exams_data.js"></script>
     <script src="exams_ui.js"></script>

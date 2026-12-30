@@ -1,10 +1,11 @@
 // Service Worker cho B1 VSTEP Portal (hỗ trợ học offline trên iPhone/iPad)
-const CACHE_NAME = 'b1-vstep-cache-v12';
+const CACHE_NAME = 'b1-vstep-cache-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
   './week2.js',
   './week3.js',
+  './vocab627.js',
   './vstep4skills.js',
   './exams_data.js',
   './exams_ui.js',
